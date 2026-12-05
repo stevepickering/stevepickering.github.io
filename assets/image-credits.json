@@ -1,0 +1,112 @@
+{
+  "audited": "2026-12-05",
+  "note": "Attribution is not permission. Unverified reuse rights require confirmation or replacement. This records findings for existing imagery only; no new images are licensed by this audit.",
+  "images": {
+    "article_seaweed.jpg": {
+      "credit": "SES – Seaweed Solutions",
+      "url": "https://www.vliz.be/imisdocs/publications/411827.pdf#page=6",
+      "status": "Identified source; reuse rights unverified",
+      "evidence": "Exact photograph in the 2024 Qualisea report, page III (PDF page 6), credited to SES – Seaweed Solutions."
+    },
+    "hebf_hands.jpg": {
+      "credit": "Neil Palmer / CIAT",
+      "url": "https://cgspace.cgiar.org/server/api/core/bitstreams/38d570f6-f702-4116-bd89-da321b1d2330/content#page=2",
+      "status": "Identified photographer; reuse rights unverified",
+      "evidence": "Exact photograph and credit in IWMI 2014–15 highlights, PDF page 2. Related IWMI article credits Neil Palmer/IWMI: https://archive.iwmi.org/wle/news/making-wealth-waste/."
+    },
+    "organic_food_conversation_crop.jpg": {
+      "credit": "Akarawut / Shutterstock",
+      "url": "https://uk.finance.yahoo.com/news/choosing-buy-organic-food-depends-112454981.html",
+      "status": "Identified source; stock licence unverified",
+      "evidence": "Matching photograph in syndication of The Conversation organic-food article; credit found in Yahoo syndication. The Yahoo page was not accessible on a repeat check."
+    },
+    "religion_vaccination.jpg": {
+      "credit": "Damian Dovarganes / AP",
+      "url": "https://www.latimes.com/california/story/2021-09-23/religious-exemption-covid-vaccine-explained",
+      "status": "Identified photographer; reuse rights unverified",
+      "evidence": "Exact photo of protest sign 'I FEAR GOD NOT COVID', with AP credit in Los Angeles Times."
+    },
+    "academic_freedom.jpg": {
+      "credit": "Curioso.Photography / Adobe Stock",
+      "url": "https://stock.adobe.com/",
+      "status": "Identified contributor; stock licence unverified",
+      "evidence": "Embedded XMP Credit and Source fields in original JPEG: Curioso.Photography – stock.adobe.com; asset 865918480. This is not the different image used on The Conversation article."
+    },
+    "trust_doctors_scientists.jpg": {
+      "credit": "Monty & Liz Rakusen / Cultura Allies / Adobe Stock",
+      "url": "https://stock.adobe.com/",
+      "status": "Identified photographers; stock licence unverified",
+      "evidence": "Original JPEG XMP creator Monty & Liz Rakusen, rights Monty Rakusen, credit Cultura Allies – stock.adobe.com; asset 456583066."
+    },
+    "japan_election.jpg": {
+      "credit": "RKB Mainichi Broadcasting / TBS NEWS DIG",
+      "creditJa": "RKB毎日放送 / TBS NEWS DIG",
+      "url": "https://newsdig.tbs.co.jp/articles/-/383911",
+      "status": "Identified broadcaster; reuse rights unverified",
+      "evidence": "Matching news still of election poster board installation, Fukuoka, 17 March 2023."
+    },
+    "bbc_nhk_logos.jpg": {
+      "credit": "Steve Pickering (composite)",
+      "creditJa": "Steve Pickering（合成画像）",
+      "url": "https://trusttracker.org/",
+      "status": "Composite by site owner; third-party logo rights separate",
+      "evidence": "Site owner explicitly identified this as his BBC/NHK composite. Marks belong to respective holders."
+    },
+    "parliament_group.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/events.php",
+      "status": "Source known; photographer and reuse rights unverified",
+      "evidence": "TrustTracker Parliament event, March 2023."
+    },
+    "wfh_distress_japan.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/",
+      "status": "Photographer and rights unverified",
+      "evidence": "No conclusive creator metadata or original source identified."
+    },
+    "bbc_1000_815.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/",
+      "status": "Photographer and rights unverified",
+      "evidence": "No conclusive creator metadata or original source identified."
+    },
+    "price_inflation.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/in_progress.php",
+      "status": "Photographer and rights unverified",
+      "evidence": "No conclusive creator metadata or original source identified."
+    },
+    "police_miller_arcade.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/publications.php",
+      "status": "Photographer and rights unverified",
+      "evidence": "Mounted police at Miller Arcade, Preston; no exact credited original established."
+    },
+    "trust_ai_keyboard.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/publications.php",
+      "status": "Photographer and rights unverified",
+      "evidence": "Hands on HP laptop, ChatGPT on screen; no creator metadata or exact credited original."
+    },
+    "education_strikes.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/publications.php",
+      "status": "Photographer and rights unverified",
+      "evidence": "NEU march; similar press images are not the same photograph."
+    },
+    "immigration.jpg": {
+      "credit": "TrustTracker · photographer unconfirmed",
+      "creditJa": "TrustTracker · 撮影者未確認",
+      "url": "https://trusttracker.org/publications.php",
+      "status": "Photographer and rights unverified",
+      "evidence": "Same image appears at https://note.com/yukina_shimo/n/nbae30c00c8ea but original photographer and licence not established."
+    }
+  }
+}
