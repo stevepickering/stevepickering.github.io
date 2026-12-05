@@ -1,6 +1,6 @@
 # Steve Pickering — personal website
 
-First editorial prototype, 5 December 2026. Review before publishing. The initial site is deliberately dependency-free static HTML, CSS and JavaScript. GitHub Pages can serve it directly from main / root, without a build or FTP. As the site grows, split content into article pages and a structured bibliography; Quarto can be introduced when R-backed articles merit an automated build. 
+Multi-page academic website, 5 December 2026. The site uses dependency-free static HTML, CSS and JavaScript. GitHub Pages can serve it directly from main / root, without a build or FTP. Quarto can be introduced when R-backed articles merit an automated build. 
 
 ## Maintenance
 - Use the repository as the source of truth for website files. Commit changes with informative messages.
@@ -14,3 +14,13 @@ First editorial prototype, 5 December 2026. Review before publishing. The initia
 Create a dedicated public GitHub repository under stevepickering, grant the ChatGPT GitHub connection access, and commit the site files. In Settings > Pages, choose Deploy from a branch, main, / (root). Verify the GitHub-hosted site before configuring the custom domain. Verify the domain under account Pages settings before changing DNS. Configure the custom domain in Pages and follow GitHub's official DNS instructions; preserve existing MX/TXT records. Enforce HTTPS after certificate provisioning.
 
 References for initial content: UvA profile https://www.uva.nl/en/profile/s.d.pickering ; Google Scholar https://scholar.google.com/citations?hl=en&user=uG7Lh70AAAAJ ; linked DOI records and UK Parliament evidence in index.html. No analytics, cookies, external fonts or trackers included.
+
+## Site structure
+- index.html: homepage and highlights
+- research/, japan/, education/, impact/, about/: dedicated sections
+- publications/: searchable selected bibliography, including public replication datasets
+- writing/: article index and standalone explainers; preserve permanent URLs
+- assets/site.css: shared styles; assets/portrait.svg: user-supplied teaching portrait with student faces cropped/obscured
+- CNAME: custom domain, do not change without explicit request
+
+Use concrete evidence of leadership and impact rather than claims of causal policy influence. Link original committee documents and official video recordings; do not imply parliamentary endorsement. Do not upload student group photographs without appropriate consent. Parliamentary footage reuse requires attention to applicable terms; link to official recording rather than rehosting by default. Keep the public academic record accurate and distinct from confidential promotion materials, unpublished work and internal programme documents.
