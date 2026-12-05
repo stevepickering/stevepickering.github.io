@@ -24,3 +24,8 @@ References for initial content: UvA profile https://www.uva.nl/en/profile/s.d.pi
 - CNAME: custom domain, do not change without explicit request
 
 Use concrete evidence of leadership and impact rather than claims of causal policy influence. Link original committee documents and official video recordings; do not imply parliamentary endorsement. Do not upload student group photographs without appropriate consent. Parliamentary footage reuse requires attention to applicable terms; link to official recording rather than rehosting by default. Keep the public academic record accurate and distinct from confidential promotion materials, unpublished work and internal programme documents.
+
+## Bilingual publishing
+The English site and Japanese mirror under /ja/ are equal editorial editions. Keep all ten page pairs in sync; new public pages and articles should have a corresponding Japanese version, reciprocal language-switch links, canonical URLs, hreflang en/ja/x-default annotations, and sitemap entries. Preserve original publication titles, DOI links, numerics and academic titles; localise navigation, descriptions, captions, and filters. Japanese prose should be natural and reviewed for terminology. Do not equate academic ranks between systems without evidence.
+
+The portrait uses contain and a bounded width, not cover, to avoid cropping on mobile; do not reintroduce fixed-height face cropping. Fish-and-chips photograph: Joedinator, Wikimedia Commons, CC0, https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg . Currently referenced from Wikimedia's image CDN, with attribution on the pages; self-host an appropriately licensed copy when convenient.
