@@ -4,3 +4,22 @@
 
 /* Photo-led editorial cards, with stable proportions and no portrait cropping. */
 .portrait{max-width:440px}.portrait img,.hero .portrait img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}.tile-photo{margin:-24px -24px 18px;background:#e8e7e1;overflow:hidden}.tile-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.tile-photo--logos img{object-fit:contain;background:#d9d9d9}.tile-photo--classroom img{object-position:center 55%}.tile-photo figcaption{font-size:11px;line-height:1.4;padding:6px 12px;color:#4b606c}.metrics .tile-photo{margin:-22px -22px 15px}.feature .tile-photo{margin:-32px -32px 18px}.feature .tile-photo figcaption,.feature .tile-photo figcaption a{color:#384c58}.metrics .metric{font-size:clamp(31px,4vw,48px);overflow-wrap:anywhere}.tile{overflow:hidden}.tile .media-photo{overflow:hidden}@media(max-width:650px){.portrait{max-width:360px}.tile-photo{margin:-20px -20px 16px}.metrics .tile-photo{margin:-22px -22px 14px}.feature .tile-photo{margin:-32px -32px 16px}}
+
+/* Editorial cards: explicit image height overrides intrinsic HTML dimensions. */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:transparent;border:0;align-items:stretch}
+.metrics>div,.grid>.tile{min-width:0;background:#fff;border:1px solid var(--line);padding:24px;overflow:hidden;display:flex;flex-direction:column}
+.metrics>div>.tile-photo,.grid>.tile>.tile-photo,.grid>.tile>.media-photo{margin:-24px -24px 18px}
+.tile-photo,.media-photo{overflow:hidden;background:#efede7}
+.tile-photo img,.media-photo img{display:block;width:100%;height:clamp(150px,16vw,205px);max-height:205px;aspect-ratio:auto;object-fit:cover;object-position:center}
+.tile-photo--logos img{object-fit:contain;background:#e4e4e4}
+.tile-photo--classroom img{object-position:center 64%}
+.tile-photo img[src*="parliament_group.jpg"]{object-position:center 65%}
+.tile-photo figcaption,.media-photo figcaption{box-sizing:border-box;display:block;height:56px;min-height:56px;max-height:56px;overflow:auto;padding:7px 12px;font-size:11px;line-height:1.35;color:#4b606c;background:#f1efea}
+.tile-photo figcaption a,.media-photo figcaption a,.feature .tile-photo figcaption a{color:inherit;font-weight:400;text-decoration:underline}
+.tile-photo figcaption .photo-credit,.media-photo figcaption .photo-credit{display:block}
+.metrics .metric{margin:8px 0 12px;font-size:clamp(29px,3.8vw,46px);line-height:1.12}
+.metrics>div>p,.grid>.tile>p{margin-bottom:16px}
+.metrics>div>a:last-child,.grid>.tile>a:last-child{margin-top:auto;align-self:flex-start}
+@media(min-width:651px) and (max-width:930px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics>div{padding:18px}.metrics>div>.tile-photo{margin:-18px -18px 16px}.metrics .metric{font-size:clamp(25px,3.7vw,34px)}}
+@media(max-width:650px){.metrics{grid-template-columns:1fr;gap:18px}.metrics>div,.grid>.tile{padding:20px}.metrics>div>.tile-photo,.grid>.tile>.tile-photo,.grid>.tile>.media-photo{margin:-20px -20px 16px}.tile-photo img,.media-photo img{height:clamp(170px,48vw,205px);max-height:205px}.tile-photo figcaption,.media-photo figcaption{height:auto;min-height:42px;max-height:none;overflow:visible}.feature .tile-photo{margin:-32px -32px 16px}}
+/* The main classroom portrait is deliberately excluded from the card crop. */
