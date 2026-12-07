@@ -41,3 +41,21 @@ main.wrap > .metrics > div{border:1px solid var(--line);background:#fff}
 .home-highlights > .tile > p{color:var(--ink)}
 .home-highlights > .tile > a:last-child{font-weight:400}
 @media(min-width:651px) and (max-width:930px){.grid.home-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}.home-highlights > .tile{padding:18px}.home-highlights > .tile > .tile-photo{margin:-18px -18px 16px}.home-highlights .metric{font-size:clamp(25px,3.7vw,34px)}}
+
+/* Featured press coverage: standalone photographs must not inherit tile bleed or crop. */
+.press-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,38px);align-items:start}
+.press-feature>figure,.press-feature>div{min-width:0;margin:0}
+.press-feature figure{background:#f1efea;border:1px solid var(--line);overflow:hidden}
+.press-feature figure>a{display:block}
+.press-feature img{display:block;width:100%;height:auto;aspect-ratio:1200/675;object-fit:contain;background:#e8e7e1}
+.press-feature figcaption{height:auto;min-height:0;padding:9px 12px;font-size:12px;line-height:1.45}
+.press-feature figcaption .photo-credit{display:block}
+.press-feature .eyebrow{margin:0 0 10px}
+.press-feature h3{margin:0 0 14px;font-size:clamp(24px,2.7vw,34px);line-height:1.2}
+.press-feature h3 a{text-decoration:none;font-weight:500}
+.press-feature h3 a:hover{text-decoration:underline}
+.press-feature p{color:var(--muted);font-size:16px;margin:0 0 14px}
+.press-feature p:last-child{margin-bottom:0}
+.press-feature .press-research{font-size:14px;font-weight:650}
+html[lang=ja] .press-feature h3{font-size:clamp(22px,2.5vw,29px);line-height:1.5}
+@media(max-width:760px){.press-feature{grid-template-columns:1fr;gap:20px}.press-feature h3{font-size:27px}}
