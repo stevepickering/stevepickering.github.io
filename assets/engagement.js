@@ -1,1 +1,96 @@
-(async()=>{const el=document.getElementById('engagement-records'),q=document.getElementById('engagement-search'),k=document.getElementById('engagement-kind'),y=document.getElementById('engagement-year'),count=document.getElementById('engagement-count'),ja=document.documentElement.lang==='ja';try{const response=await fetch('/assets/engagement.json');if(!response.ok)throw Error('load');const data=await response.json(),r=data.records;for(const n of document.querySelectorAll('[data-engagement-metric]')){const key=n.dataset.engagementMetric,v=data.metrics?.[key];if(Number.isFinite(v))n.textContent=(key.endsWith('_approx')?'~':'')+v.toLocaleString(ja?'ja-JP':'en-GB')}for(const n of document.querySelectorAll('[data-engagement-date]')){if(/^\d{4}-\d{2}-\d{2}$/.test(data.as_of))n.textContent=new Date(data.as_of+'T00:00:00Z').toLocaleDateString(ja?'ja-JP':'en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}const labels={'Media coverage':'メディア掲載','Interview':'インタビュー','Public scholarship':'一般向け記事・解説','Policy research':'政策関連の研究活用','Parliamentary evidence':'議会への証言・資料','Research discussion':'研究の紹介','International engagement':'国際交流'};for(const [select,values] of [[k,[...new Set(r.map(x=>x.category))].sort()],[y,[...new Set(r.map(x=>x.date.slice(0,4)))].sort().reverse()]])for(const value of values){const o=document.createElement('option');o.value=value;o.textContent=ja?(labels[value]||value):value;select.append(o)}function node(tag,txt,cls){const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n}function render(){const rows=r.filter(x=>(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&Object.values(x).join(' ').toLowerCase().includes(q.value.trim().toLowerCase()));el.replaceChildren();for(const x of rows){const a=node('article','','article');a.append(node('div',x.date+' · '+x.org+' · '+(ja?(labels[x.category]||x.category):x.category),'eyebrow'));const h=node('h3',''),l=node('a',x.title+' ↗');l.href=x.url;h.append(l);a.append(h,node('p',x.detail));if(x.doi){const l=node('a',ja?'原論文 →':'Related research →');l.href='https://doi.org/'+x.doi;a.append(l)}el.append(a)}count.textContent=rows.length+(ja?' 件':' records')}[q,k,y].forEach(x=>x.addEventListener(x===q?'input':'change',render));render()}catch(e){count.textContent=ja?'一覧を読み込めませんでした。下のデータリンクをご利用ください。':'Could not load the archive. Use the data link below.'}})();
+(async () => {
+  const el = document.getElementById('engagement-records');
+  const featured = document.getElementById('engagement-featured');
+  const q = document.getElementById('engagement-search');
+  const k = document.getElementById('engagement-kind');
+  const y = document.getElementById('engagement-year');
+  const count = document.getElementById('engagement-count');
+  const ja = document.documentElement.lang === 'ja';
+  const labels = {'Media coverage':'メディア掲載','Interview':'インタビュー','Public scholarship':'一般向け記事・解説','Policy research':'政策関連の研究活用','Parliamentary evidence':'議会への証言・資料','Research discussion':'研究の紹介','International engagement':'国際交流'};
+  const symbols = {'Media coverage':'news','Interview':'audio','Public scholarship':'writing','Policy research':'document','Parliamentary evidence':'document','Research discussion':'writing','International engagement':'globe'};
+  const descriptions = {'Article photograph':'記事の写真','Existing personal-site image':'個人サイト掲載画像','Illustrative BBC photograph':'BBCの参考写真','Illustrative NHS photograph':'NHSの参考写真','Illustrative policing photograph':'警察の参考写真','Related research photograph':'関連研究の写真','Illustrative Parliament photograph':'英国議会の参考写真','House of Lords research coverage':'英国貴族院の研究紹介','Parliamentary evidence session':'議会での証言','Illustrative Japanese election photograph':'日本の選挙の参考写真','Publisher report cover':'発行元の報告書表紙','Illustrative fish and chips photograph':'フィッシュ・アンド・チップスの参考写真','Image used in the media archive':'メディア掲載画像'};
+  function node(tag, txt='', cls='') {
+    const n = document.createElement(tag);
+    n.textContent = txt;
+    if (cls) n.className = cls;
+    return n;
+  }
+  function urlOK(s) { return typeof s==='string' && (/^https:\/\//.test(s)|| /^\/(?!\/)/.test(s)); }
+  function label(s) {return ja?(labels[s]||s):s;}
+  function fallback(x) {
+    const n = node('div','','engagement-fallback engagement-fallback--'+(symbols[x.category]||'document'));
+    n.setAttribute('aria-hidden','true');
+    n.append(node('span',label(x.category),'engagement-fallback-type'),node('strong',x.org,'engagement-fallback-org'),node('span',x.date.slice(0,4),'engagement-fallback-year'));
+    return n;
+  }
+  function card(x) {
+    const a = node('article','','engagement-card');
+    const visual = node('div','','engagement-visual');
+    const cover = node('a','','engagement-cover');
+    cover.href=x.url;
+    cover.setAttribute('aria-label',x.title);
+    const thumb=x.thumbnail;
+    const noImage=fallback(x);
+    if(thumb && urlOK(thumb.url)) {
+      const img=node('img');
+      img.alt='';
+      img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+      if(thumb.fit==='contain')visual.classList.add('engagement-visual--contain');
+      img.addEventListener('error',()=>{cover.replaceChildren(noImage);visual.classList.remove('engagement-visual--contain');const c=visual.querySelector('.engagement-credit');if(c)c.remove();},{once:true});
+      cover.append(img);
+      img.src=thumb.url;
+    } else cover.append(noImage);
+    visual.append(cover);
+    if(thumb&&urlOK(thumb.url)){
+      const credit=node('div','','engagement-credit');
+      const desc=ja?(descriptions[thumb.description]||thumb.description):thumb.description;
+      if(desc)credit.append(document.createTextNode(desc+' · '));
+      if(thumb.credit){
+        const c=node(urlOK(thumb.source)?'a':'span',thumb.credit);
+        if(urlOK(thumb.source))c.href=thumb.source;
+        credit.append(c);
+      }
+      visual.append(credit);
+    }
+    const body=node('div','','engagement-card-body');
+    body.append(node('div',label(x.category),'eyebrow'),node('p',x.org+' · '+x.date,'engagement-meta'));
+    const h=node('h3'), l=node('a',x.title);l.href=x.url;h.append(l);
+    body.append(h,node('p',x.detail,'engagement-detail'));
+    const links=node('div','','engagement-links');
+    const read=node('a',ja?'原資料を読む →':'Read source →');read.href=x.url;links.append(read);
+    if(x.doi){const l=node('a',ja?'原論文 →':'Related research →');l.href='https://doi.org/'+x.doi;links.append(l);}
+    body.append(links);a.append(visual,body);return a;
+  }
+  try {
+    const response=await fetch('/assets/engagement.json');
+    if(!response.ok)throw Error('load');
+    const data=await response.json(),r=data.records;
+    for(const n of document.querySelectorAll('[data-engagement-metric]')) {
+      const key=n.dataset.engagementMetric,v=data.metrics?.[key];
+      if(Number.isFinite(v))n.textContent=(key.endsWith('_approx')?'~':'')+v.toLocaleString(ja?'ja-JP':'en-GB');
+    }
+    for(const n of document.querySelectorAll('[data-engagement-date]')) {
+      if(/^\d{4}-\d{2}-\d{2}$/.test(data.as_of))n.textContent=new Date(data.as_of+'T00:00:00Z').toLocaleDateString(ja?'ja-JP':'en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+    }
+    for(const [select,values] of [[k,[...new Set(r.map(x=>x.category))].sort()],[y,[...new Set(r.map(x=>x.date.slice(0,4)))].sort().reverse()]]) {
+      for(const value of values){const o=node('option',label(value));o.value=value;select.append(o);}
+    }
+    if(featured) {
+      const selection=(data.featured||[]).map(id=>r.find(x=>x.id===id)).filter(Boolean);
+      featured.replaceChildren(...selection.map(card));
+      if(!selection.length)featured.closest('section').hidden=true;
+    }
+    function render() {
+      const query=q.value.trim().toLowerCase();
+      const rows=r.filter(x=>(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&[x.title,x.org,x.category,label(x.category),x.detail,x.scope,x.date,x.doi].join(' ').toLowerCase().includes(query));
+      el.replaceChildren(...rows.map(card));
+      count.textContent=rows.length+(ja?' 件':(rows.length===1?' record':' records'));
+      if(!rows.length)el.append(node('p',ja?'該当する記録はありません。':'No matching records. Try another search or filter.','engagement-empty'));
+    }
+    [q,k,y].forEach(x=>x.addEventListener(x===q?'input':'change',render));
+    render();
+  } catch(e) {
+    count.textContent=ja?'一覧を読み込めませんでした。下のデータリンクをご利用ください。':'Could not load the archive. Use the data link below.';
+    if(featured)featured.closest('section').hidden=true;
+  }
+})();
