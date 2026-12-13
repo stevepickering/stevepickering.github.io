@@ -559,7 +559,14 @@
       "category": "International engagement",
       "detail": "University report of an invited geospatial methods workshop.",
       "scope": "Career-wide",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://www.waseda.jp/inst/sgu/assets/uploads/2023/02/IMG_8831-610x458.jpg",
+        "description": "Article photograph",
+        "credit": "Waseda University",
+        "fit": "cover",
+        "source": "https://www.waseda.jp/inst/sgu/news-en/2023/02/06/21021/"
+      }
     },
     {
       "id": "eng-034",
@@ -772,7 +779,14 @@
       "category": "Research discussion",
       "detail": "Independent discussion of Gleditsch and Pickering’s war-frequency research.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1111/1468-0289.12002"
+      "doi": "10.1111/1468-0289.12002",
+      "thumbnail": {
+        "url": "https://ericposner.com/wp-content/uploads/2014/03/wars.png",
+        "description": "Graph from the research, reproduced in the article",
+        "credit": "Gleditsch & Pickering (2013), via Eric Posner",
+        "fit": "contain",
+        "source": "https://ericposner.com/have-the-use-of-force-rules-reduced-the-frequency-of-war/"
+      }
     }
   ],
   "featured": [
