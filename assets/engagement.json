@@ -22,7 +22,14 @@
       "category": "Interview",
       "detail": "Steve Pickering discusses exemptions in Germany and Japan.",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "/assets/ipaper-bbc-breakfast.webp",
+        "description": "Article photograph",
+        "credit": "Existing personal-site image",
+        "fit": "cover",
+        "source": "/writing/"
+      }
     },
     {
       "id": "eng-001",
@@ -33,7 +40,14 @@
       "category": "Interview",
       "detail": "Interview with Yosuke Sunahara · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/532570.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-002",
@@ -44,7 +58,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/Indkob-kunder-butik--Foto-Moment-Studio.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-003",
@@ -55,7 +76,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/media_organic_food_article.jpg?v=c8a18aa",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-004",
@@ -66,7 +94,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/japan_times_ai.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-005",
@@ -77,7 +112,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/media_academic_freedom_article.jpg?v=c8a18aa",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-044",
@@ -88,7 +130,14 @@
       "category": "Policy research",
       "detail": "Section 4.8 and reference 111 discuss the religion and vaccination study.",
       "scope": "TrustTracker-associated",
-      "doi": "10.1016/j.vaccine.2024.04.006"
+      "doi": "10.1016/j.vaccine.2024.04.006",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/covid_vaccine_church.jpg",
+        "description": "Related research photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-045",
@@ -99,7 +148,14 @@
       "category": "Parliamentary evidence",
       "detail": "Written evidence submitted by Steve Pickering and Martin Ejnar Hansen.",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/parliament_trust.jpg",
+        "description": "Illustrative Parliament photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-006",
@@ -110,7 +166,14 @@
       "category": "Interview",
       "detail": "Interview with Steve Pickering · Audio",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/bbc_1000_815.jpg",
+        "description": "Illustrative BBC photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-007",
@@ -121,7 +184,14 @@
       "category": "Public scholarship",
       "detail": "Commentary by Steve Pickering · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/bbc_newsweek.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-008",
@@ -132,7 +202,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/media_prefer_not_to_say_lse_article.jpg?v=c8a18aa",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-009",
@@ -143,7 +220,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/trump_spiegel.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-010",
@@ -154,7 +238,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/media_bbc_trust_article.jpg?v=c8a18aa",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-011",
@@ -165,7 +256,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/ai_parliament_conversation.png",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-042",
@@ -176,7 +274,14 @@
       "category": "Policy research",
       "detail": "Paragraph 91 and note 129 cite Steve’s oral evidence; paragraph 98 recommends further research. Multiple contributors informed the report.",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/wfh_hol.jpg",
+        "description": "House of Lords research coverage",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-012",
@@ -187,7 +292,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/media_bbc_nhk_article.jpg?v=c8a18aa",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-037",
@@ -209,7 +321,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/seaweed_conversation.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-043",
@@ -220,7 +339,14 @@
       "category": "Parliamentary evidence",
       "detail": "Oral evidence by Steve Pickering; written evidence with Martin Hansen and Yosuke Sunahara.",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/hbwc.jpg",
+        "description": "Parliamentary evidence session",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-031",
@@ -231,7 +357,14 @@
       "category": "Media coverage",
       "detail": "Philip Cowley discusses the Geoforum research with Seiki Tanaka.",
       "scope": "Outside TrustTracker",
-      "doi": "10.1016/j.geoforum.2025.104236"
+      "doi": "10.1016/j.geoforum.2025.104236",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-041",
@@ -242,7 +375,14 @@
       "category": "Policy research",
       "detail": "Figure 10, printed page 17, reproduces predicted trust by gender and London residence; note 24. This documents use, not endorsement of recommendations.",
       "scope": "TrustTracker-associated",
-      "doi": "10.1080/10439463.2024.2334009"
+      "doi": "10.1080/10439463.2024.2334009",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/police_miller_arcade.jpg",
+        "description": "Illustrative policing photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-014",
@@ -253,7 +393,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/muck_spreading_1000.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-015",
@@ -264,7 +411,14 @@
       "category": "Interview",
       "detail": "Interview with Thomas Scotto · Audio",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/ambulance_queue.jpg",
+        "description": "Illustrative NHS photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-016",
@@ -275,7 +429,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/covid_vaccine_church.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-017",
@@ -286,7 +447,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/ne_snhs.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-018",
@@ -297,7 +465,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/nurses_nhs.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-019",
@@ -308,7 +483,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Video",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/police_miller_arcade.jpg",
+        "description": "Illustrative policing photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-020",
@@ -319,7 +501,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/police_daily_mail.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-021",
@@ -330,7 +519,14 @@
       "category": "Media coverage",
       "detail": "Coverage of research · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/police_guardian.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-038",
@@ -374,7 +570,14 @@
       "category": "Policy research",
       "detail": "Cites the urban-conflict study. English and French editions treated as one report.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.polgeo.2021.102357"
+      "doi": "10.1016/j.polgeo.2021.102357",
+      "thumbnail": {
+        "url": "https://www.oecd.org/adobe/dynamicmedia/deliver/dm-aid--4226a17f-1020-4e96-8f70-ab0091de3096/3fc68183-en.jpg?preferwebp=true&quality=80",
+        "description": "Publisher report cover",
+        "credit": "OECD",
+        "fit": "contain",
+        "source": "https://www.oecd.org/en/publications/urbanisation-and-conflicts-in-north-and-west-africa_3fc68183-en.html"
+      }
     },
     {
       "id": "eng-022",
@@ -385,7 +588,14 @@
       "category": "Public scholarship",
       "detail": "Research commentary · Article",
       "scope": "TrustTracker-associated",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/gas_coins.jpg",
+        "description": "Image used in the media archive",
+        "credit": "TrustTracker media catalogue",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-040",
@@ -396,7 +606,14 @@
       "category": "Parliamentary evidence",
       "detail": "Written evidence by other researchers including a co-author cites the city-tourism paper; not a committee conclusion.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.tmp.2021.100851"
+      "doi": "10.1016/j.tmp.2021.100851",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/parliament_trust.jpg",
+        "description": "Illustrative Parliament photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-036",
@@ -407,7 +624,14 @@
       "category": "Policy research",
       "detail": "Cites the urban-conflict study (p. 21, note 97); independent research funded by the UK FCDO.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.polgeo.2021.102357"
+      "doi": "10.1016/j.polgeo.2021.102357",
+      "thumbnail": {
+        "url": "https://hcss.nl/wp-content/uploads/2022/03/Unpacking-Climate-Security-Nexus.png.webp",
+        "description": "Publisher report cover",
+        "credit": "HCSS",
+        "fit": "contain",
+        "source": "https://hcss.nl/report/unpacking-the-climate-security-nexus/"
+      }
     },
     {
       "id": "eng-030",
@@ -418,7 +642,14 @@
       "category": "Media coverage",
       "detail": "Lisa Hilton discusses the restaurant research in a cultural essay.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.geoforum.2025.104236"
+      "doi": "10.1016/j.geoforum.2025.104236",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-033",
@@ -440,7 +671,14 @@
       "category": "Public scholarship",
       "detail": "Video explanation of the preliminary research.",
       "scope": "Pre-TrustTracker",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-023",
@@ -451,7 +689,14 @@
       "category": "Media coverage",
       "detail": "Coverage by Tim Pilgrim",
       "scope": "Pre-TrustTracker",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-027",
@@ -462,7 +707,14 @@
       "category": "Public scholarship",
       "detail": "Original public analysis; later developed with Seiki Tanaka into a Geoforum article.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.geoforum.2025.104236"
+      "doi": "10.1016/j.geoforum.2025.104236",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-028",
@@ -473,7 +725,14 @@
       "category": "Media coverage",
       "detail": "Coverage of the preliminary constituency analysis.",
       "scope": "Pre-TrustTracker",
-      "doi": "10.1016/j.geoforum.2025.104236"
+      "doi": "10.1016/j.geoforum.2025.104236",
+      "thumbnail": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Fish_and_chips_%28January_15%2C_2026%29.jpg/960px-Fish_and_chips_%28January_15%2C_2026%29.jpg",
+        "description": "Illustrative fish and chips photograph",
+        "credit": "Wikimedia Commons",
+        "fit": "cover",
+        "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_(January_15,_2026).jpg"
+      }
     },
     {
       "id": "eng-039",
@@ -495,7 +754,14 @@
       "category": "Public scholarship",
       "detail": "Co-authored with Seiki Tanaka and Kyohei Yamada; archived at Good Authority.",
       "scope": "Pre-TrustTracker",
-      "doi": ""
+      "doi": "",
+      "thumbnail": {
+        "url": "https://trusttracker.org/p/japan_election.jpg",
+        "description": "Illustrative Japanese election photograph",
+        "credit": "TrustTracker image collection",
+        "fit": "cover",
+        "source": "https://trusttracker.org/media_main.php"
+      }
     },
     {
       "id": "eng-026",
@@ -508,5 +774,11 @@
       "scope": "Pre-TrustTracker",
       "doi": "10.1111/1468-0289.12002"
     }
-  ]
+  ],
+  "featured": [
+    "eng-034",
+    "eng-031",
+    "eng-014"
+  ],
+  "thumbnail_note": "Thumbnail objects may reference existing site images or publisher report covers. Illustrative photographs are identified as such; missing or failed images use a typographic source card. Image credits on original pages remain applicable."
 }
