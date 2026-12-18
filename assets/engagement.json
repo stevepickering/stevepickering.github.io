@@ -1,6 +1,12 @@
 {
   "as_of": "2026-12-13",
   "note": "Selected public evidence; not a comprehensive bibliography. Scope labels identify the research programme or timing, not a claim of funding. Sources include existing site records and the December 2026 audit.",
+  "featured": [
+    "eng-034",
+    "eng-031",
+    "eng-014"
+  ],
+  "thumbnail_note": "Thumbnail objects may reference existing site images or publisher report covers. Illustrative photographs are identified as such; missing or failed images use a typographic source card. Image credits on original pages remain applicable.",
   "metrics": {
     "conversation_reads": 78558,
     "conversation_articles": 10,
@@ -13,6 +19,19 @@
     "spatialgridbuilder_end": "2026-12-01"
   },
   "records": [
+    {
+      "id": "eng-046",
+      "date": "2026-12-16",
+      "org": "The Conversation",
+      "title": "Everyone will have to pay for the BBC, but can it really become a broadcaster for all?",
+      "url": "https://theconversation.com/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all-299299",
+      "category": "Public scholarship",
+      "detail": "New survey and experimental evidence suggests that people across political divides share expectations of impartial news, even when they disagree about trust in the BBC and funding.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "BBCの受信料は全世帯負担へ――本当にすべての人のための公共放送になれるのか？",
+      "detail_ja": "英国の世論調査と実験から、BBCへの信頼や財源をめぐる意見は分かれていても、公平・中立な報道への期待には政治的立場を超えた共通点が見られました。"
+    },
     {
       "id": "eng-024",
       "date": "2026-12-07",
@@ -29,7 +48,48 @@
         "credit": "Existing personal-site image",
         "fit": "cover",
         "source": "/writing/"
-      }
+      },
+      "title_ja": "BBC受信料の負担軽減制度はどうなるのか、誰が対象になるのか",
+      "detail_ja": "スティーブ・ピカリングが、ドイツと日本の公共放送受信料の免除制度を紹介し、給付金の受給資格に基づく免除と、家計の状況に応じた段階的な負担のあり方についてコメントしました。"
+    },
+    {
+      "id": "search-07",
+      "date": "2026-07-14",
+      "org": "House of Commons Business and Trade Committee",
+      "title": "AI, business and the future of the workforce (AIB0017)",
+      "url": "https://committees.parliament.uk/writtenevidence/164592/html/",
+      "category": "Parliamentary evidence",
+      "detail": "Steven Pickering, Martin Hansen and Yosuke Sunahara submitted written evidence on public attitudes to AI.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "AIと労働の未来に関する英国下院への意見書",
+      "detail_ja": "ピカリング、ハンセン、砂原の3名が、AIに対する市民の意識について英国下院に書面で意見を提出しました。"
+    },
+    {
+      "id": "audit-24",
+      "date": "2026-04-17",
+      "org": "Diario Nutrición",
+      "title": "Pagar más por alimentos ecológicos depende más de la confianza que del precio",
+      "url": "https://www.diarionutricion.com/t/5848510/pagar-alimentos-ecologicos-depende-confianza-precio",
+      "category": "Public scholarship",
+      "detail": "Spanish translation of the article on organic food and consumer trust.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "有機食品の購入と消費者の信頼",
+      "detail_ja": "有機食品と消費者の信頼についての解説のスペイン語訳です。"
+    },
+    {
+      "id": "search-16",
+      "date": "2026-04-15",
+      "org": "Agriture",
+      "title": "Organic certification and consumer trust in Japan",
+      "url": "https://agriture.jp/industry_news/organic-food-trust-government-certification-2026/",
+      "category": "Media coverage",
+      "detail": "Agriture discusses the UK–Japan findings in the context of Japan’s organic JAS certification.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "有機JAS認証と消費者の信頼",
+      "detail_ja": "日英比較の結果を日本の有機JAS認証との関連で紹介しています。"
     },
     {
       "id": "eng-001",
@@ -47,7 +107,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.japantimes.co.jp/news/2026/04/01/japan/science-health/trust-correlation-organic-foods/"
-      }
+      },
+      "title_ja": "有機食品の普及と公的認証への信頼",
+      "detail_ja": "砂原庸介によるコメントを通じて、制度への信頼や認証が、日本と英国の有機食品への選好にどう関わるかを紹介しています。"
     },
     {
       "id": "eng-002",
@@ -65,7 +127,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://okonu.dk/mad-og-marked/tillid-er-mere-afgoerende-end-smagen-naar-du-vaelger-at-koebe-oekologisk"
-      }
+      },
+      "title_ja": "有機食品を選ぶ際の信頼の重要性",
+      "detail_ja": "行政への信頼やリスクを取る姿勢と、有機食品の選択との関係を取り上げたデンマークの報道です。"
     },
     {
       "id": "eng-003",
@@ -83,7 +147,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/choosing-to-buy-organic-food-depends-more-on-trust-than-taste-what-our-new-study-in-the-uk-and-japan-shows-275163"
-      }
+      },
+      "title_ja": "有機食品に高い価格を払う理由と信頼",
+      "detail_ja": "有機食品に追加の価格を支払うかどうかを判断する際、信頼がなぜ重要なのかを解説します。"
     },
     {
       "id": "eng-004",
@@ -101,7 +167,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.japantimes.co.jp/news/2026/03/02/japan/society/ai-awareness-japan-jobs/"
-      }
+      },
+      "title_ja": "AIへの期待と労働者の利用経験",
+      "detail_ja": "Eric Margolisによる記事が、TrustTrackerの研究をもとに、日本のAIへの期待と労働者の利用経験の隔たりを取り上げています。"
     },
     {
       "id": "eng-005",
@@ -119,7 +187,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/political-leanings-affect-views-on-academic-freedom-new-research-273408"
-      }
+      },
+      "title_ja": "学問の自由への支持と政治的立場",
+      "detail_ja": "政治的立場や専門知への信頼が、学問の自由への支持にどう関連するかを解説します。"
     },
     {
       "id": "eng-044",
@@ -137,7 +207,9 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "宗教とワクチン接種の研究が公的なエビデンスレビューに引用",
+      "detail_ja": "宗教とワクチン接種に関する研究が、英国健康安全保障庁の予防接種に関する健康格差監査で引用されています。"
     },
     {
       "id": "eng-045",
@@ -155,7 +227,35 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "BBCの特許状見直しに関する意見書",
+      "detail_ja": "英国下院にBBCの特許状見直しに関する意見書を提出しました。"
+    },
+    {
+      "id": "audit-21",
+      "date": "2025-12-07",
+      "org": "Forbes México",
+      "title": "La confianza en la BBC está estrechamente ligada a la identidad política",
+      "url": "https://forbes.com.mx/la-confianza-en-la-bbc-esta-estrechamente-ligada-a-la-identidad-politica/",
+      "category": "Public scholarship",
+      "detail": "Forbes México published a Spanish translation of the article on political identity and trust in the BBC.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "BBCへの信頼と政治的立場",
+      "detail_ja": "政治的立場とBBCへの信頼についての解説のスペイン語訳です。"
+    },
+    {
+      "id": "audit-19",
+      "date": "2025-12",
+      "org": "FleishmanHillard",
+      "title": "Corporate Affairs Trends for 2026",
+      "url": "https://fleishmanhillard.cz/wp-content/uploads/sites/6/2025/12/FleishmanHillard-Corporate-Affairs-Trends-for-2026.pdf#page=19",
+      "category": "Policy research",
+      "detail": "Page 19 cites Pickering and colleagues on differences in audience trust.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "企業広報の動向と視聴者の信頼",
+      "detail_ja": "19ページで視聴者の信頼度の違いに関する研究を引用しています。"
     },
     {
       "id": "eng-006",
@@ -173,14 +273,16 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "BBCへの信頼をめぐるインタビュー",
+      "detail_ja": "Suzanne HillがSteve Pickeringに、BBCへの信頼と公共放送への示唆について聞いています。"
     },
     {
       "id": "eng-007",
       "date": "2025-11-18",
       "org": "Newsweek Japan",
       "title": "What the BBC Lacks: The Crucial Difference Between Britain’s Troubled Broadcaster and Japan’s NHK",
-      "url": "https://www.newsweekjapan.jp/stories/world/2025/11/579004.php",
+      "url": "https://www.newsweekjapan.jp/articles/-/57426",
       "category": "Public scholarship",
       "detail": "Commentary by Steve Pickering · Article",
       "scope": "TrustTracker-associated",
@@ -191,7 +293,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.newsweekjapan.jp/stories/world/2025/11/579004.php"
-      }
+      },
+      "title_ja": "BBCとNHKの違いから公共放送の正当性を考える",
+      "detail_ja": "Steve Pickeringが、BBCとNHKの比較を通じて、BBCの正当性をめぐる問題を論じています。"
     },
     {
       "id": "eng-008",
@@ -209,7 +313,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://blogs.lse.ac.uk/religionglobalsociety/2025/11/why-those-who-prefer-not-to-say-trust-experts-the-least-faith-science-and-silence/"
-      }
+      },
+      "title_ja": "宗教を「回答したくない」人々と専門家への信頼",
+      "detail_ja": "宗教、専門家への信頼、宗教について回答しない人々の特徴的な態度を検討します。"
     },
     {
       "id": "eng-009",
@@ -227,7 +333,22 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.spiegel.de/politik/deutschland/donald-trump-und-der-bbc-skandal-weniger-moral-und-empoerung-bitte-a-8bf079ce-4807-4ac2-89a4-06e6388f7aca"
-      }
+      },
+      "title_ja": "BBCへの信頼と政治的アイデンティティ",
+      "detail_ja": "Sabine Rennefanzが、本研究の知見を用いて、政治的アイデンティティ、信頼、BBCをめぐる論争を論じています。"
+    },
+    {
+      "id": "audit-16",
+      "date": "2025-11-11",
+      "org": "Liberal.gr",
+      "title": "Το BBC, ο Τραμπ και η ώρα για αμεροληψία",
+      "url": "https://www.liberal.gr/skoyras/bbc-o-tramp-kai-i-ora-gia-amerolipsia",
+      "category": "Media coverage",
+      "detail": "Alexandros Skouras cites survey findings on differences in BBC trust by party.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "BBCと公平性をめぐるギリシャの論説",
+      "detail_ja": "英国の支持政党別のBBCへの信頼度を紹介したギリシャの論説です。"
     },
     {
       "id": "eng-010",
@@ -245,7 +366,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/trust-in-the-bbc-is-heavily-tied-to-political-identity-269434"
-      }
+      },
+      "title_ja": "BBCへの信頼は政治的立場と強く結びつく",
+      "detail_ja": "BBCへの信頼と政治的アイデンティティの強い関連について解説します。"
     },
     {
       "id": "eng-011",
@@ -263,7 +386,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/is-it-ok-for-politicians-to-use-ai-survey-shows-where-the-public-draws-the-line-268728"
-      }
+      },
+      "title_ja": "政治家によるAI利用を、人々はどこまで認めるか",
+      "detail_ja": "AIによる政治家の支援と、政治家に代わる意思決定に対して、世論がどのような線引きをしているかを紹介します。"
     },
     {
       "id": "eng-042",
@@ -281,7 +406,9 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "在宅勤務に関する英国貴族院の報告書への研究貢献",
+      "detail_ja": "TrustTrackerの研究は、在宅勤務の実態と効果を検討した英国貴族院の調査にエビデンスを提供しています。"
     },
     {
       "id": "eng-012",
@@ -299,7 +426,48 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/the-bbc-is-a-partisan-battleground-why-does-japans-public-broadcaster-escape-the-same-fate-266315"
-      }
+      },
+      "title_ja": "なぜBBCは政治的対立の焦点になるのか：NHKとの比較",
+      "detail_ja": "BBCとNHKの比較から、公共放送が政治的争点となる仕組みを検討します。"
+    },
+    {
+      "id": "audit-13",
+      "date": "2025-09-27",
+      "org": "食力 foodNEXT",
+      "title": "為何日本人愛海藻、西方卻排斥？研究揭飲食文化隔閡",
+      "url": "https://www.foodnext.net/life/culture/paper/6851110846",
+      "category": "Media coverage",
+      "detail": "The Taiwanese food magazine discusses the UK–Japan study of seaweed consumption.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "海藻をめぐる食文化の違い",
+      "detail_ja": "台湾の食品専門誌が海藻の消費に関する日英比較研究を紹介しました。"
+    },
+    {
+      "id": "eng-047",
+      "date": "2025-09-18",
+      "org": "The Sutton Trust",
+      "title": "Research on police trust cited in Elitist Britain 2025",
+      "url": "https://elitistbritain.suttontrust.com/",
+      "category": "Policy research",
+      "detail": "The Sutton Trust cites our research on social inequalities in trust in the police in Elitist Britain 2025.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "警察への信頼の研究がSutton Trustの報告書に引用",
+      "detail_ja": "警察への信頼と社会的不平等に関する研究が、Elitist Britain 2025で引用されています。"
+    },
+    {
+      "id": "search-12",
+      "date": "2025-09-14",
+      "org": "GIGAZINE",
+      "title": "なぜ西洋人は海藻をあまり食べないのか？日本とイギリスを比較した研究が発表される",
+      "url": "https://gigazine.net/news/20250914-seaweed-in-japan-and-uk/",
+      "category": "Media coverage",
+      "detail": "GIGAZINE explores why people in Japan and Britain differ in their willingness to eat seaweed.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "なぜ西洋人は海藻をあまり食べないのか？日本とイギリスを比較した研究が発表される",
+      "detail_ja": "日本と英国で海藻を食べることへの抵抗感が異なる理由を紹介しています。"
     },
     {
       "id": "eng-037",
@@ -311,6 +479,19 @@
       "detail": "Cites the collaborative urban-conflict research.",
       "scope": "Pre-TrustTracker",
       "doi": "10.1016/j.polgeo.2021.102357"
+    },
+    {
+      "id": "audit-12",
+      "date": "2025-08-20",
+      "org": "Atlantico",
+      "title": "Ces facteurs psychologiques et culturels qui poussent les Occidentaux à se priver des bienfaits nutritifs des algues",
+      "url": "https://atlantico.fr/article/decryptage/facteurs-psychologiques-et-culturels-poussent-occidentaux-a-se-priver-bienfaits-nutritifs-algues-alimentation-repas-nourriture",
+      "category": "Public scholarship",
+      "detail": "French translation of Steve Pickering’s article on seaweed consumption.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "欧米で海藻があまり食べられない理由",
+      "detail_ja": "海藻の消費についての解説のフランス語訳です。"
     },
     {
       "id": "eng-013",
@@ -328,7 +509,22 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/why-are-westerners-so-reluctant-to-eat-seaweed-our-new-study-reveals-the-social-and-psychological-reasons-263002"
-      }
+      },
+      "title_ja": "なぜ欧米では海藻をあまり食べないのか",
+      "detail_ja": "日本とイングランドで、海藻を食べる際の文化的、社会的、心理的な障壁について解説します。"
+    },
+    {
+      "id": "eng-048",
+      "date": "2025-05-21",
+      "org": "UK Parliament",
+      "title": "Trust, public engagement and UK Parliament",
+      "url": "https://doi.org/10.58248/PB66",
+      "category": "Policy research",
+      "detail": "Our survey findings feature in POSTbrief 66, a parliamentary briefing on trust and public engagement.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "英国議会の市民参加と信頼に関するブリーフィング",
+      "detail_ja": "TrustTrackerの調査結果が、信頼と市民参加を扱う英国議会のPOSTbrief 66で取り上げられています。"
     },
     {
       "id": "eng-043",
@@ -346,7 +542,22 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "在宅勤務について英国貴族院で証言",
+      "detail_ja": "Steve Pickeringが、在宅勤務と不平等について英国貴族院の委員会で証言しました。"
+    },
+    {
+      "id": "search-00",
+      "date": "2025-05",
+      "org": "London Drugs Commission",
+      "title": "The Cannabis Conundrum",
+      "url": "https://www.london.gov.uk/sites/default/files/2025-05/FINAL%20LDC%20REPORT%20-%20The%20Cannabis%20Conundrum%2028-5-25.pdf#page=228",
+      "category": "Policy research",
+      "detail": "Footnote 638 cites the London police trust study.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "ロンドンの大麻政策に関する報告書",
+      "detail_ja": "脚注638でロンドンの警察への信頼に関する研究を引用しています。"
     },
     {
       "id": "eng-031",
@@ -368,12 +579,12 @@
     },
     {
       "id": "eng-041",
-      "date": "2025-03",
+      "date": "2025-03-29",
       "org": "Onward",
       "title": "Policing in Peril",
       "url": "https://ukonward.com/wp-content/uploads/2025/03/Policing-in-Peril-VF.pdf#page=18",
       "category": "Policy research",
-      "detail": "Figure 10, printed page 17, reproduces predicted trust by gender and London residence; note 24. This documents use, not endorsement of recommendations.",
+      "detail": "Figure 10 on page 17 reproduces predicted trust by gender and London residence. Note 24 identifies the study.",
       "scope": "TrustTracker-associated",
       "doi": "10.1080/10439463.2024.2334009",
       "thumbnail": {
@@ -382,7 +593,48 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "英国の警察への信頼と男女差",
+      "detail_ja": "図10（17ページ）で、性別と居住地別の警察への信頼の予測値を再掲しています。"
+    },
+    {
+      "id": "search-03",
+      "date": "2024-11",
+      "org": "UNDP and IFPRI",
+      "title": "The Socioeconomic Impact of Armed Conflict on Sudanese Urban Households",
+      "url": "https://www.undp.org/sites/g/files/zskgke326/files/2024-11/the_socioeconomic_impact_of_armed_conflict_on_sudanese_urban_hh_1.pdf",
+      "category": "Policy research",
+      "detail": "The report cites research by Gizelis, Pickering and Urdal on population pressure and urban unrest.",
+      "scope": "Outside TrustTracker",
+      "doi": "",
+      "title_ja": "武力紛争によるスーダンの都市世帯への影響",
+      "detail_ja": "人口圧力と都市の社会不安に関する共同研究を引用しています。"
+    },
+    {
+      "id": "audit-08",
+      "date": "2024-08-25",
+      "org": "Mundo Agropecuario",
+      "title": "El estiércol humano como fertilizante: una alternativa sostenible",
+      "url": "https://mundoagropecuario.com/el-estiercol-humano-o-excremento-nocturno-es-un-excelente-fertilizante-para-los-cultivos-pero-las-actitudes-hacia-los-productos-cultivados-con-heces-difieren-drasticamente/",
+      "category": "Public scholarship",
+      "detail": "Spanish translation of the article on attitudes to human-derived fertiliser.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "人由来の肥料と持続可能な農業",
+      "detail_ja": "人由来の肥料に対する意識についての解説のスペイン語訳です。"
+    },
+    {
+      "id": "audit-07",
+      "date": "2024-08-24",
+      "org": "Sustenare",
+      "title": "Fezes humanas são um ótimo fertilizante para as plantações",
+      "url": "https://sustenare.com.br/fezes-humanas-sao-um-otimo-fertilizante-para-as-plantacoes/",
+      "category": "Public scholarship",
+      "detail": "Portuguese translation of the article on human-derived fertiliser.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "人由来の肥料についての解説（ポルトガル語）",
+      "detail_ja": "人由来の肥料についての解説のポルトガル語訳です。"
     },
     {
       "id": "eng-014",
@@ -400,7 +652,22 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/human-manure-or-nightsoil-makes-great-crop-fertiliser-but-attitudes-to-poo-grown-produce-differ-drastically-237098"
-      }
+      },
+      "title_ja": "し尿由来の肥料で育てた作物を人々はどう見るか",
+      "detail_ja": "し尿由来の肥料に対する受容を、イングランドと日本で比較して解説します。"
+    },
+    {
+      "id": "search-01",
+      "date": "2024-07-22",
+      "org": "Institute for Government",
+      "title": "Fixing public services: Priorities for the new Labour government",
+      "url": "https://www.instituteforgovernment.org.uk/publication/fixing-public-services-labour-government",
+      "category": "Policy research",
+      "detail": "Chapter 4, note 10 cites the finding that the gender gap in police trust reverses in London.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "英国の公共サービス改革と警察への信頼",
+      "detail_ja": "第4章の注10で、警察への信頼の男女差がロンドンでは逆転するという結果を紹介しています。"
     },
     {
       "id": "eng-015",
@@ -418,7 +685,35 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "NHSの待機リストと医療への信頼",
+      "detail_ja": "Oli DugmoreがThomas Scottoに、NHSの待機リストと医療への信頼について聞いています。"
+    },
+    {
+      "id": "search-08",
+      "date": "2024-05-30",
+      "org": "South West Londoner",
+      "title": "Women’s trust in the Metropolitan Police",
+      "url": "https://www.swlondoner.co.uk/life/30052024-progress-or-political-virtue-signalling-as-met-fail-to-regain-trust-from-london-women",
+      "category": "Media coverage",
+      "detail": "The article quotes Steve Pickering on the gender gap in trust in London’s police.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "ロンドン警視庁への女性の信頼",
+      "detail_ja": "ロンドンの警察に対する信頼の男女差について、ピカリングのコメントを掲載しています。"
+    },
+    {
+      "id": "search-09",
+      "date": "2024-04-26",
+      "org": "StopWatch",
+      "title": "Why do Londoners back stop and search?",
+      "url": "https://www.stop-watch.org/news-opinion/why-do-londoners-back-stop-and-search/",
+      "category": "Media coverage",
+      "detail": "StopWatch compares the survey methods used in studies of public attitudes to policing.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "title_ja": "ロンドン市民と職務質問・所持品検査",
+      "detail_ja": "警察に対する市民の意識を調べた研究の調査方法を比較しています。"
     },
     {
       "id": "eng-016",
@@ -436,7 +731,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/religion-and-covid-19-methodists-and-church-of-england-followers-more-likely-to-have-been-vaccinated-than-muslims-and-pentecostals-228539"
-      }
+      },
+      "title_ja": "宗教による新型コロナワクチン接種の違い",
+      "detail_ja": "イングランドにおける宗教的帰属とワクチン接種の違いについて解説します。"
     },
     {
       "id": "eng-017",
@@ -454,7 +751,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.theneweuropean.co.uk/sorry-sunak-britain-still-trusts-the-nhs/"
-      }
+      },
+      "title_ja": "英国のNHSへの信頼",
+      "detail_ja": "NHSの待ち時間と医療への信頼に関する研究を取り上げた報道です。"
     },
     {
       "id": "eng-018",
@@ -472,7 +771,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/sky-high-waiting-times-dont-make-people-trust-the-nhs-any-less-why-thats-potentially-bad-news-for-rishi-sunak-228037"
-      }
+      },
+      "title_ja": "長い待ち時間はNHSへの不信に直結するか",
+      "detail_ja": "長い待ち時間が必ずしもNHSへの信頼低下につながらない理由について解説します。"
     },
     {
       "id": "eng-019",
@@ -490,7 +791,9 @@
         "credit": "TrustTracker image collection",
         "fit": "cover",
         "source": "https://trusttracker.org/media_main.php"
-      }
+      },
+      "title_ja": "英国で警察への信頼は失われているか",
+      "detail_ja": "イングランドの警察への信頼、とくにジェンダーによる違いについて取り上げたWIONの報道です。"
     },
     {
       "id": "eng-020",
@@ -508,7 +811,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.dailymail.co.uk/news/article-13322651/met-police-trusted-force-england-women-sarah-everard.html"
-      }
+      },
+      "title_ja": "女性から見たロンドン警視庁への信頼",
+      "detail_ja": "Jon Bradyが、女性のロンドン警視庁への信頼に関する本研究の知見を紹介しています。"
     },
     {
       "id": "eng-021",
@@ -526,7 +831,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://www.theguardian.com/uk-news/2024/apr/18/only-40-of-people-in-england-trust-their-police-force-research-reveals"
-      }
+      },
+      "title_ja": "イングランドの警察への信頼と地域差",
+      "detail_ja": "Vikram Doddが、ロンドンに注目しながら、イングランドの警察への信頼の違いを報じています。"
     },
     {
       "id": "eng-038",
@@ -602,7 +909,9 @@
         "credit": "TrustTracker media catalogue",
         "fit": "cover",
         "source": "https://theconversation.com/britains-energy-price-cap-left-many-people-confused-especially-conservative-voters-193985"
-      }
+      },
+      "title_ja": "英国のエネルギー価格上限と人々の理解",
+      "detail_ja": "エネルギー価格上限制度をめぐる誤解が、政治的立場とどのように関連しているかを解説します。"
     },
     {
       "id": "eng-040",
@@ -788,11 +1097,5 @@
         "source": "https://ericposner.com/have-the-use-of-force-rules-reduced-the-frequency-of-war/"
       }
     }
-  ],
-  "featured": [
-    "eng-034",
-    "eng-031",
-    "eng-014"
-  ],
-  "thumbnail_note": "Thumbnail objects may reference existing site images or publisher report covers. Illustrative photographs are identified as such; missing or failed images use a typographic source card. Image credits on original pages remain applicable."
+  ]
 }
