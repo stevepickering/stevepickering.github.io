@@ -64,7 +64,7 @@
   try {
     const response=await fetch('/assets/engagement.json');
     if(!response.ok)throw Error('load');
-    const data=await response.json(),r=data.records;
+    const data=await response.json(),r=data.records.map(x=>ja ? {...x,title:x.title_ja||x.title,detail:x.detail_ja||x.detail,originalTitle:x.title} : x);
     for(const n of document.querySelectorAll('[data-engagement-metric]')) {
       const key=n.dataset.engagementMetric,v=data.metrics?.[key];
       if(Number.isFinite(v))n.textContent=(key.endsWith('_approx')?'~':'')+v.toLocaleString(ja?'ja-JP':'en-GB');
@@ -82,7 +82,7 @@
     }
     function render() {
       const query=q.value.trim().toLowerCase();
-      const rows=r.filter(x=>(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&[x.title,x.org,x.category,label(x.category),x.detail,x.scope,x.date,x.doi].join(' ').toLowerCase().includes(query));
+      const rows=r.filter(x=>(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&[x.title,x.originalTitle,x.org,x.category,label(x.category),x.detail,x.scope,x.date,x.doi].join(' ').toLowerCase().includes(query));
       el.replaceChildren(...rows.map(card));
       count.textContent=rows.length+(ja?' 件':(rows.length===1?' record':' records'));
       if(!rows.length)el.append(node('p',ja?'該当する記録はありません。':'No matching records. Try another search or filter.','engagement-empty'));
