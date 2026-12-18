@@ -8,7 +8,7 @@
   const ja = document.documentElement.lang === 'ja';
   const labels = {'Media coverage':'メディア掲載','Interview':'インタビュー','Public scholarship':'一般向け記事・解説','Policy research':'政策関連の研究活用','Parliamentary evidence':'議会への証言・資料','Research discussion':'研究の紹介','International engagement':'国際交流'};
   const symbols = {'Media coverage':'news','Interview':'audio','Public scholarship':'writing','Policy research':'document','Parliamentary evidence':'document','Research discussion':'writing','International engagement':'globe'};
-  const descriptions = {'Article photograph':'記事の写真','Existing personal-site image':'個人サイト掲載画像','Illustrative BBC photograph':'BBCの参考写真','Illustrative NHS photograph':'NHSの参考写真','Illustrative policing photograph':'警察の参考写真','Related research photograph':'関連研究の写真','Illustrative Parliament photograph':'英国議会の参考写真','House of Lords research coverage':'英国貴族院の研究紹介','Parliamentary evidence session':'議会での証言','Illustrative Japanese election photograph':'日本の選挙の参考写真','Publisher report cover':'発行元の報告書表紙','Illustrative fish and chips photograph':'フィッシュ・アンド・チップスの参考写真','Image used in the media archive':'メディア掲載画像','Graphic from the original 2019 research':'2019年の研究の図表','Illustrative photograph of a Cornish chip shop':'コーンウォールのフィッシュ・アンド・チップス店（参考写真）','Illustrative Thai meal':'タイ料理の参考写真','Video thumbnail':'動画のサムネイル'};
+  const descriptions = {'Illustrative photograph':'イメージ写真','Article photograph':'記事の写真','Existing personal-site image':'個人サイト掲載画像','Illustrative BBC photograph':'BBCの参考写真','Illustrative NHS photograph':'NHSの参考写真','Illustrative policing photograph':'警察の参考写真','Related research photograph':'関連研究の写真','Illustrative Parliament photograph':'英国議会の参考写真','House of Lords research coverage':'英国貴族院の研究紹介','Parliamentary evidence session':'議会での証言','Illustrative Japanese election photograph':'日本の選挙の参考写真','Publisher report cover':'発行元の報告書表紙','Illustrative fish and chips photograph':'フィッシュ・アンド・チップスの参考写真','Image used in the media archive':'メディア掲載画像','Graphic from the original 2019 research':'2019年の研究の図表','Illustrative photograph of a Cornish chip shop':'コーンウォールのフィッシュ・アンド・チップス店（参考写真）','Illustrative Thai meal':'タイ料理の参考写真','Video thumbnail':'動画のサムネイル'};
   const params=new URLSearchParams(location.search);
   const language=document.getElementById('evidence-language');
   const role=document.getElementById('evidence-role');
@@ -42,7 +42,7 @@
       img.alt='';
       img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
       if(thumb.fit==='contain')visual.classList.add('engagement-visual--contain');
-      img.addEventListener('error',()=>{cover.replaceChildren(noImage);visual.classList.remove('engagement-visual--contain');const c=visual.querySelector('.engagement-credit');if(c)c.remove();},{once:true});
+      img.addEventListener('error',()=>{if(!img.dataset.retried&&urlOK(thumb.original)&&img.src!==thumb.original){img.dataset.retried='1';img.src=thumb.original;return;}cover.replaceChildren(noImage);visual.classList.remove('engagement-visual--contain');const c=visual.querySelector('.engagement-credit');if(c)c.remove();});
       cover.append(img);
       img.src=thumb.url;
     } else cover.append(noImage);
@@ -55,6 +55,10 @@
         const c=node(urlOK(thumb.source)?'a':'span',thumb.credit);
         if(urlOK(thumb.source))c.href=thumb.source;
         credit.append(c);
+        if(thumb.license&&urlOK(thumb.license_url)){
+          const license=node('a',thumb.license);license.href=thumb.license_url;
+          credit.append(document.createTextNode(' · '),license);
+        }
       }
       visual.append(credit);
     }
