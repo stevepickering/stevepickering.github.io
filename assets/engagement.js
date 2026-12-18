@@ -73,7 +73,7 @@
     body.append(links);a.append(visual,body);return a;
   }
   try {
-    const response=await fetch('/assets/engagement.json');
+    const response=await fetch('/assets/engagement.json', {cache:'no-cache'});
     if(!response.ok)throw Error('load');
     const data=await response.json(),r=data.records.map(x=>ja ? {...x,title:x.title_ja||x.title,detail:x.detail_ja||x.detail,originalTitle:x.title} : x);
     for(const n of document.querySelectorAll('[data-engagement-metric]')) {
