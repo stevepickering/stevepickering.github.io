@@ -197,10 +197,7 @@ insert('writing/',promo('Essays & interviews','Seriously Curious','What can a ta
 insert('about/',promo('Academic profile','CV and biographies','Three versions of my CV, research and teaching partnerships, and biographies for event organisers.',[('Download a CV','/cv/'),('Biographies','/media/'),('Leadership','/leadership/')]))
 insert('research/',promo('Research library','From a question to the data',grant,[('Study summaries','/studies/'),('Data and software','/open-research/'),('Grants and roles','/research/funding/'),('Historical comparisons',tt+'archive.php')]))
 insert('publications/','<p>'+link('/studies/','Study summaries and citations')+' · '+link('/open-research/','Data and software')+' · '+link('/cv/','Academic CV')+'</p>','</div><p')
-s=Path('index.html').read_text().replace('What do people believe, and why does it matter?','Who do we trust, and what happens when we don’t?').replace('<a class="button alt" href="/impact/">Policy and public engagement</a>','<a class="button alt" href="/media/">Interviews and speaking</a><a href="/cv/">CV and profile</a>')
-s=s.replace('href="/publications/#brexit"','href="/research/brexit-finality/"')
-write('index.html',s)
-insert('', '<div class="actions" style="padding:0 0 2rem">'+ ' '.join(link(u,t) for t,u in [('Academic leadership','/leadership/'),('Case studies','/cases/'),('Data and software','/open-research/'),('Seriously Curious','/writing/seriously-curious/')])+'</div>','<section',True)
+# The two homepages own their editorial content. Shared navigation is applied below.
 yr=max(p['year'] for p in pubs if p['kind']=='article')
 yearly=[p for p in pubs if p['year']==yr]
 yearbody=''
