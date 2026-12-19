@@ -209,6 +209,8 @@ for title,kinds in [('Research publications',['article','chapter','book','review
  if group:yearbody+=section(title+' ('+str(len(group))+')',''.join('<article class="record">'+mark(p['outlet'])+link(p.get('page',p['url']),p['title'])+'</article>' for p in group))
 page('cv/annual','Annual record  /  '+yr,'Selected work in '+yr,'A year-by-year view of the latest publication year in my public catalogue. Counts refer to listed records, including independent coverage, and do not measure readership.',yearbody)
 sitemap=Path('sitemap.xml').read_text()
+if '<loc>'+base+'/engagement/</loc>' not in sitemap:
+ sitemap=sitemap.replace('</urlset>',''.join('<url><loc>'+base+path+'</loc></url>\n' for path in ['/engagement/','/ja/engagement/'])+'</urlset>')
 sitemap=re.sub('<!--portfolio-->.*?<!--/portfolio-->','',sitemap,flags=re.S)
 write('sitemap.xml',sitemap.replace('</urlset>','<!--portfolio-->\n'+''.join('  <url><loc>'+u+'</loc></url>\n' for u in urls)+'<!--/portfolio--></urlset>'))
 # The PDFs use the same public data as the web pages. No private CV or register is an input.
@@ -305,7 +307,8 @@ def narrative(d):
  d.h('Editorial service');d.text('I edited Political Studies Review from 2018 to 2024 and joined the editorial board of Conflict Management and Peace Science in 2014. I also served as Chief External Examiner at Coventry University from 2017 to 2022.');d.href('Editorial · 2019',source('1478929919830835'));d.href('Editorial · 2024',source('14789299241292570'))
  d.href('Public engagement record','/engagement/')
 for title,k in titles:
- d=Document('cv/'+k+'.pdf',title+' | Steve Pickering')
+ from latex_cv import CV
+ d=CV(k,title+' | Steve Pickering',stamp)
  if k=='profile':cover(d);second(d)
  else:narrative(d)
  if k=='academic':
@@ -324,15 +327,9 @@ for title,k in titles:
    for when,what in career[key]:d.text(when+'   '+what,11,after=9)
   d.h('Teaching qualifications')
   d.text('University of Amsterdam, BKO (2024). Fellow of the Higher Education Academy (2018). Lancaster University, Postgraduate Certificate of Achievement in Learning and Teaching in Higher Education (2009) and Associate Teacher Programme (2008).')
+  d.start('Selected public record','Publications and other outputs')
   for label,kinds in [('Journal articles',['article']),('Books and chapters',['book','chapter']),('Editorials and reviews',['editorial','review']),('Data and software',['data','software']),('Media and public writing',['media']),('Policy and evidence',['impact'])]:
-   def begin():
-    d.start('Selected public record   /   Linked sources',label)
-    d.text('Titles link to the original records. Media entries include coverage and commentary.' if 'media' in kinds else 'Titles link to the original records. This list reflects the website catalogue.',9,colour=teal)
-   begin()
-   for p in pubs:
-    if p['kind'] not in kinds:continue
-    line='  ·  '.join(filter(None,[p['year'],p['outlet'],p['by']]))
-    cost=len(simpleSplit(line,'Sans',9,W-92))*13+len(simpleSplit(p['title'],'Bold',10,W-92))*15+18
-    if d.y-cost<58:begin()
-    d.text(line,9,'Sans',bronze,after=2);d.text(p['title'],10,'Bold',ink,p['url'],after=12)
+   d.records(label,[p for p in pubs if p['kind'] in kinds])
  d.save()
+from navigation import apply
+apply()
