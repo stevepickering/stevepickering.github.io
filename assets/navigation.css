@@ -1,33 +1,33 @@
-.sp-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:17px;position:relative;z-index:20;color:#172d40;font:600 14px/1.45 system-ui,sans-serif}
+.sp-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;color:#172d40;font:600 14px/1.45 system-ui,sans-serif}
 .sp-nav .brand{white-space:nowrap;font-size:22px;font-weight:750;text-decoration:none}
-.sp-nav nav{display:flex;align-items:center;flex-wrap:wrap;gap:1px;font:inherit}
-.sp-nav details{position:relative}
-.sp-nav a,.sp-nav summary{color:inherit;text-decoration:none;cursor:pointer}
-.sp-nav summary,.sp-nav nav>a,.sp-nav .sp-lang{display:flex;align-items:center;min-height:44px;padding:8px 10px;white-space:nowrap;border-radius:4px}
-.sp-nav summary{list-style:none;gap:8px}
-.sp-nav summary::-webkit-details-marker{display:none}
-.sp-nav summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.sp-nav details[open] summary:after{transform:translateY(2px) rotate(225deg)}
-.sp-nav nav>a{font-weight:750;color:#774819}
-.sp-nav .sp-lang{padding-inline:10px;font-size:13px;border-left:1px solid #d6d3cc;border-radius:0}
-.sp-nav details>div{position:absolute;top:100%;left:0;min-width:247px;background:#fff;border:1px solid #ddd9ce;border-top:3px solid #87602c;box-shadow:0 10px 24px #172d401a;padding:6px;z-index:3}
-.sp-nav details:nth-of-type(n+4)>div{left:auto;right:0}
-.sp-nav details a{display:block;min-height:42px;padding:11px 12px;font-weight:500;line-height:1.45}
-.sp-nav [aria-current],.sp-nav .sp-current summary{text-decoration:underline;text-underline-offset:5px}
-.sp-nav a:hover,.sp-nav details[open] summary,.sp-nav summary:hover{background:#efece3;color:#704313}
-.sp-nav :focus-visible{outline:3px solid #0a6578;outline-offset:1px}
-@media(max-width:1050px){
-.sp-nav{flex-wrap:wrap;gap:3px;padding-block:10px}
-.sp-nav nav{width:100%;order:3}
-.sp-nav nav details{position:static}
-.sp-nav nav details>div,.sp-nav nav details:nth-of-type(n+4)>div{left:0;right:0;min-width:0;max-height:58vh;overflow:auto}
-.sp-nav summary,.sp-nav nav>a{padding:7px 9px}
+.sp-nav nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:2px;font:inherit}
+.sp-nav a{color:inherit;text-decoration:none}
+.sp-nav nav>a,.sp-nav .sp-lang{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px clamp(6px,.8vw,13px);white-space:nowrap}
+.sp-nav nav a:is([href="/cv/"],[href="/media/"]){font-weight:750;color:#774819}
+.sp-nav .sp-lang{font-size:13px;border-left:1px solid #d6d3cc}
+.sp-nav [aria-current],.sp-directory [aria-current],.sp-directory a:hover{text-decoration:underline;text-underline-offset:4px}
+.sp-nav a:hover{background:#efece3;color:#704313}
+:is(.sp-nav,.sp-directory) a:focus-visible{outline:3px solid #0a6578;outline-offset:1px}
+nav.sp-directory{display:block;background:#f1efe9;color:#172d40;border-top:1px solid #ddd9ce;font:400 14px/1.45 system-ui,sans-serif}
+.sp-directory+footer{margin-top:0}
+.sp-directory .wrap{display:grid;grid-template-columns:1.2fr 1.1fr 1.05fr 1fr 1fr;gap:24px;padding-block:36px}
+.sp-directory strong{display:block;font-size:16px;margin-bottom:8px}
+.sp-directory a{display:block;padding:5px 0;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:980px){
+.sp-nav{flex-wrap:wrap;gap:2px;padding-block:5px}
+.sp-nav nav{width:100%;order:3;justify-content:space-between;border-top:1px solid #ddd9ce}
+.sp-directory .wrap{grid-template-columns:repeat(3,1fr)}
 }
-@media(max-width:580px){
-.sp-nav{padding-inline:14px;font-size:13px}
+@media(max-width:640px){
+.sp-nav{padding-inline:14px;font-size:14px}
 .sp-nav .brand{font-size:19px}
-.sp-nav .sp-lang{font-size:12px;padding:5px}
-.sp-nav nav{justify-content:flex-start;column-gap:4px}
-.sp-nav summary,.sp-nav nav>a{padding:6px;gap:6px}
+.sp-nav nav{justify-content:center;gap:0}
+.sp-nav nav>a{padding:4px 2px;box-sizing:border-box;flex:1 0 25%}
+.sp-nav nav>a:nth-last-child(-n+3){flex-basis:33.33%}
+.sp-directory .wrap{grid-template-columns:1fr 1fr;gap:20px;padding:26px 18px}
+.sp-directory a{padding:10px 0}
 }
-@media print{.sp-nav nav,.sp-nav .sp-lang{display:none}}
+@media(max-width:400px){.sp-nav nav{font-size:12px}.sp-directory .wrap{gap:14px}}
+@media print{.sp-nav nav,.sp-nav .sp-lang,nav.sp-directory{display:none}}
+
+@media(max-width:335px){.sp-nav nav>a,.sp-nav nav>a:nth-last-child(-n+3){flex:1 0 auto}}

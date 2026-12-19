@@ -1,4 +1,4 @@
-"""Generate crawlable menus, including for the standalone essays."""
+"""Generate direct links and an expanded site directory, including for the standalone essays."""
 from pathlib import Path
 from html import escape
 import re
@@ -27,17 +27,22 @@ def apply():
    suffix=' (英語)' if ja and h.startswith('/') and not h.startswith('/ja/') else ''
    return f'<a href="{h}"{active}>{label(en,jp)}{suffix}</a>'
   brand='<a class="brand" href="'+url('')+'">Steve Pickering<b>.</b></a>'
-  menu=''
+  primary=[('research/','Research','研究'),('education/','Teaching','教育'),('impact/','Impact','社会的貢献'),('writing/','Writing','記事'),('publications/','Publications','研究業績'),('cv/','CV','経歴書'),('media/','Press','取材')]
+  menu=''.join(alink(*item) for item in primary)
+  directory='<nav class="sp-directory" aria-label="'+label('Site directory','サイトマップ')+'"><div class="wrap">'
   for en,jp,items in groups:
-   children=''.join(alink(*item) for item in items)
-   active=' class="sp-current"' if 'aria-current' in children else ''
-   menu+=f'<details{active}><summary>{label(en,jp)}</summary><div>{children}</div></details>'
+   directory+='<div><strong>'+label(en,jp)+'</strong>'+''.join(alink(*item) for item in items)+'</div>'
+  directory+='</div></nav>'
+  s=re.sub('<nav class="sp-directory".*?</nav>', '',s,flags=re.S)
+  s=s.replace('<footer>',directory+'<footer>',1)
   plain=path.removeprefix('ja/')
   lang='<a class="sp-lang" lang="en" href="/'+plain+'">English</a>' if ja else '<a class="sp-lang" lang="ja" href="/ja/'+(plain if 'ja/'+plain in pages else '')+'">'+('日本語' if 'ja/'+plain in pages else '日本語トップ')+'</a>'
-  nav='<nav aria-label="'+label('Main navigation','メインナビゲーション')+'">'+menu+alink('cv/','CV','経歴書')+alink('media/','Press','取材')+'</nav>'
+  nav='<nav aria-label="'+label('Main navigation','メインナビゲーション')+'">'+menu+'</nav>'
   new='<header><div class="wrap sp-nav">'+brand+nav+lang+'</div></header>'
   s=re.sub('<header>.*?</header>',lambda _:new,s,count=1,flags=re.S)
-  if '/assets/navigation.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/navigation.css"><script defer src="/assets/navigation.js"></script></head>',1)
+  s=s.replace('<script defer src="/assets/navigation.js"></script>','')
+  if '/assets/navigation.css'  not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/navigation.css"></head>',1)
+  s=s.replace('/assets/navigation.css"', '/assets/navigation.css?v=2"')
   if 'href="/favicon.ico"' not in s:
    icons='<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
    s=s.replace('</head>',icons+'</head>',1)
