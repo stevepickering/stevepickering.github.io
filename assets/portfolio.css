@@ -1,0 +1,21 @@
+.portfolio{overflow-wrap:anywhere;padding-bottom:3rem}
+.portfolio .pagehead{max-width:970px}
+.portfolio .pagehead h1{font-size:clamp(35px,4.6vw,61px);text-wrap:balance}
+.portfolio section>p,.portfolio article>p{max-width:72ch}
+.portfolio section{padding:32px 0}
+.portfolio .routes{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 1.6rem}
+.portfolio .routes a{font-size:16px;font-weight:650;color:#724719}
+.portfolio aside{border-top:2px solid #172d40;margin-top:3rem;padding-top:1.6rem}
+.portfolio .tile{border-top:3px solid #a87b41}
+.portfolio .tile h3{margin-top:.7em}
+.portfolio .tile a{text-decoration:underline;text-decoration-thickness:1px}
+.portfolio .tile h3 a{text-decoration:none}
+.portfolio .tile:hover h3 a{text-decoration:underline}
+.portfolio input{box-sizing:border-box;width:100%;margin:12px 0 24px;padding:14px;font:inherit;border:1px solid #536571;background:white}
+.portfolio [hidden]{display:none!important}
+.portfolio .record{border-top:1px solid #c9c8bf;padding:1rem 0}
+.portfolio .record strong{display:block;max-width:75ch}
+.portfolio .figure{padding:1.5rem;background:#fff;margin:1.5rem 0}
+.portfolio .figure div{border-bottom:7px solid #226175;margin:.9rem 0;white-space:nowrap;max-width:100%}
+.portfolio .figure span{display:inline-block;min-width:120px}
+@media(max-width:650px){.portfolio .columns{grid-template-columns:1fr}.portfolio .routes{display:grid}.portfolio .tile{padding:17px}}

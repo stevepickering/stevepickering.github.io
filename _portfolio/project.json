@@ -1,0 +1,275 @@
+{
+  "studies": {
+    "10.1057/s41293-026-00319-7": {
+      "id": "brexit_closure",
+      "blurb": "Only 4.9% of survey respondents in England considered Brexit completely finished; 82.7% thought it still had a long way to go.",
+      "citation": "Pickering, S. D., Hansen, M. E., Dorussen, H., Reifler, J., Scotto, T. J., Sunahara, Y., & Yen, D. (2026). Is Brexit Really Done? Political Trust, Referendum Divisions and Perceived Brexit Finality. British Politics. https://doi.org/10.1057/s41293-026-00319-7",
+      "data_url": "https://doi.org/10.7910/DVN/EUP0IL"
+    },
+    "10.1016/j.jadr.2026.101215": {
+      "id": "wfh_distress_japan",
+      "blurb": "Increased home working was associated with severe distress among health and welfare workers in Japan; the same pattern was not evident in other sectors.",
+      "citation": "Pickering, S. D., Hansen, M. E. & Sunahara, Y. (2026). Increased working from home and severe psychological distress in Japan: A comparison of health and welfare service-sector workers and workers in other sectors. Journal of Affective Disorders Reports , Article 101215. doi:10.1016/j.jadr.2026.101215 .",
+      "data_url": "https://doi.org/10.7910/DVN/FWICSU"
+    },
+    "10.1007/s00146-026-03312-2": {
+      "id": "ai_trust",
+      "blurb": "Trust in government, scientists and other people helps explain public trust in AI, alongside optimism, fear and confidence in using the technology.",
+      "citation": "Pickering, S. D., Hansen, M. E. & Sunahara, Y. (2026). Beyond the Machine: Risk, Fear, Optimism and the Foundations of Public Trust in AI. AI & Society .",
+      "data_url": "https://doi.org/10.7910/DVN/75AK75"
+    },
+    "10.1080/17457289.2026.2695789": {
+      "id": "elections_trust_japan",
+      "blurb": "High-salience elections can strengthen political trust. Evidence from Japan explores what changes when an election takes place.",
+      "citation": "Sunahara, Y., Pickering, S. D. & Hansen, M. E. (2026). Beyond winners and losers: trust and the occurrence of elections in a quasi-experimental setting. Journal of Elections, Public Opinion and Parties , OnlineFirst.",
+      "data_url": "https://doi.org/10.7910/DVN/RXNSMD"
+    },
+    "10.1007/s10902-026-01057-9": {
+      "id": "happy_to_chat",
+      "blurb": "Can a simple “Happy to Chat” badge encourage conversations between strangers? We examine a small intervention with implications for social connection.",
+      "citation": "Yen, D. A., Jang, J. M., Yang, J., Jen, M-Y. & Victor, C. (2026). The Nudge Effect of “Happy to Chat” Badges: Evidence from England. Journal of Happiness Studies 27: 81.",
+      "data_url": null
+    },
+    "10.1177/0143831x261464376": {
+      "id": "education_strikes",
+      "blurb": "Political ideology shapes support for strikes by school teachers and university lecturers in England.",
+      "citation": "Pickering, S. D., Hansen, M. E., Dorussen, H., Reifler, J., Scotto, T., Sunahara, Y. & Yen, D. (2026). Whose side are you on? Ideology and support for educational strikes in England. Economic and Industrial Democracy , OnlineFirst.",
+      "data_url": "https://doi.org/10.7910/DVN/KMSYIN"
+    },
+    "10.1371/journal.pone.0349884": {
+      "id": "nhs_ethnicity",
+      "blurb": "Ethnic differences in trust and patient satisfaction reveal how experiences of healthcare vary across communities in England.",
+      "citation": "Pickering, S. D., Hansen, M. E., Dorussen, H., Reifler, J., Scotto, T., Sunahara, Y. & Yen, D. Ethnic Differences in Healthcare Trust and Patient Satisfaction in England: A Cross-Sectional Survey. PLoS One 21(5): e0349884.",
+      "data_url": "https://doi.org/10.7910/DVN/U099DY"
+    },
+    "10.1080/01900692.2026.2667201": {
+      "id": "ai_public_admin",
+      "blurb": "Who supports AI in public administration? We compare how trust and individual characteristics shape attitudes in the UK and Japan.",
+      "citation": "Pickering, S. D., Hansen, M. E., & Sunahara, Y. Support for AI in Public Administration: A Comparative Study of the United Kingdom and Japan. International Journal of Public Administration .",
+      "data_url": null
+    },
+    "10.1007/s13165-026-00547-7": {
+      "id": "organic_food",
+      "blurb": "Trust in government and willingness to take risks help explain attitudes towards organic food in the UK and Japan.",
+      "citation": "Pickering, S. D., Hansen, M. E., & Sunahara, Y. Trust, risk and organic food: Evidence from the UK and Japan. Organic Agriculture .",
+      "data_url": "https://doi.org/10.7910/DVN/Q8KOW8"
+    },
+    "10.1111/polp.70115": {
+      "id": "academic_freedom",
+      "blurb": "Academic freedom is a contested public good: ideology and trust shape public support in the UK and Japan.",
+      "citation": "Pickering, S. D., Hansen, M. E., & Sunahara, Y. Academic Freedom as a Contested Public Good: Ideology, Trust and Public Attitudes in the UK and Japan. Politics & Policy .",
+      "data_url": "https://doi.org/10.7910/DVN/SYXK30"
+    },
+    "10.1515/commun-2024-0184": {
+      "id": "bbc_nhk",
+      "blurb": "Trust in the BBC is sharply divided by political identity. Trust in Japan’s NHK follows a different pattern.",
+      "citation": "Pickering, S. D., & Sunahara, Y., & Hansen, M. E. (2025). Examining Trust in Public Service News Providers: A comparison of the BBC and NHK. Communications .",
+      "data_url": "https://doi.org/10.7910/DVN/AUE81C"
+    },
+    "10.1016/j.foodqual.2025.105650": {
+      "id": "seaweed",
+      "blurb": "Seaweed offers nutritional and environmental benefits. We compare the barriers and motivations behind eating it in Japan and the UK.",
+      "citation": "Pickering, S. D., & Iwasaki, M., & Masita, G., & Roskam, A., & Hansen, M. E., & Sunahara, Y. (2025). Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom. Food Quality and Preference , 128, 105650.",
+      "data_url": "https://doi.org/10.7910/DVN/LXCCIG"
+    },
+    "10.1080/1369183x.2025.2545432": {
+      "id": "immigration",
+      "blurb": "Which prospective immigrants do people favour? A conjoint experiment compares preferences in England and Japan.",
+      "citation": "Kawakami, R., Scotto, T. J., Dorussen, H., Pickering, S., Reifler, J., Sunahara, Y., Tago, A., & Yen, D. (2025). Who gets in? A conjoint analysis of labour market demand and immigration preferences in England and Japan. Journal of Ethnic and Migration Studies .",
+      "data_url": "https://doi.org/10.7910/DVN/2GMCMX"
+    },
+    "10.1080/10439463.2025.2529300": {
+      "id": "police_england",
+      "blurb": "Trust in the police varies across intersecting social groups. We examine the inequalities behind national averages.",
+      "citation": "Tura, F., Pickering, S., Hansen, M. E., & Hunter, J. (2025). Intersectional inequalities in trust in the police in England. Policing and Society , 1-15.",
+      "data_url": null
+    },
+    "10.1080/10439463.2024.2334009": {
+      "id": "police_london",
+      "blurb": "Women in London report lower trust in the police than men. We examine how gender and place combine to shape confidence.",
+      "citation": "Pickering, S. D., & Dorussen, H., & Hansen, M. E., & Reifler, J., & Scotto, T., & Sunahara, Y., & Yen, D. (2024). London, you have a problem with women: Trust towards the police in England. Policing & Society, 34 8, 747–762. In press.",
+      "data_url": "https://doi.org/10.7910/DVN/2XLCM0"
+    },
+    "10.1016/j.vaccine.2024.04.006": {
+      "id": "religion_vaccine",
+      "blurb": "Religious affiliation is associated with COVID-19 vaccine uptake in England. We explore differences between groups.",
+      "citation": "Hansen, M. E., & Pickering, S. D. (2024). The role of religion and COVID-19 vaccine uptake in England. Vaccine (42) 13: 3215-3219.",
+      "data_url": "https://doi.org/10.7910/DVN/VGA0BK"
+    },
+    "10.1111/nin.12637": {
+      "id": "doctors_nurses",
+      "blurb": "Public support for NHS industrial action connects questions of trust, politics and the roles of doctors and nurses.",
+      "citation": "Hansen, M. E., & Pickering, S. D. (2024). From Plaster Casts to Picket Lines: Public Support for Industrial Action in the National Health Service in England. Nursing Inquiry, 31 (3), e12637.",
+      "data_url": "https://doi.org/10.7910/DVN/SZJSOF"
+    },
+    "10.1016/j.puhip.2024.100484": {
+      "id": "waiting_times",
+      "blurb": "Waiting times and sociopolitical factors help explain public trust in the NHS in England.",
+      "citation": "Dorussen, H., & Hansen, M. E., & Pickering, S. D., & Reifler, J., & Scotto, T., & Sunahara, Y., & Yen, D. (2024). The Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England. Public Health in Practice, 7 (100484), 1-7.",
+      "data_url": "https://doi.org/10.7910/DVN/AQYYNK"
+    },
+    "10.1016/j.wmb.2024.08.002": {
+      "id": "hebf",
+      "blurb": "Could human excretion-based fertiliser become an acceptable alternative? Attitudes differ between England and Japan, and by how it would be used.",
+      "citation": "Pickering, S., & Gökçe, Ö., & Hanna, D., & Knell, M., & Lee, D., & Scales, M., & Zeinalabidin, M. & Sunahara, Y., & Hansen, M. E. (2024). Public perceptions of human excretion-based fertiliser in England and Japan. Waste Management Bulletin (2) 4: 11-20.",
+      "data_url": "https://doi.org/10.7910/DVN/0VNQPP"
+    },
+    "10.12968/bjhc.2024.0056": {
+      "id": "health_data",
+      "blurb": "Willingness to share health records depends on the recipient and the wording used. Anonymisation alone does not necessarily reassure people.",
+      "citation": "Yen, D., & Dorussen, H., & Pickering, S., & Hansen, M. E., & Scotto, T., & Reifler, J. (2025). Public attitudes towards disclosing personal and anonymous health-related data and information. British Journal of Healthcare Management (31) 1.",
+      "data_url": null
+    },
+    "10.1093/pa/gsaf050": {
+      "id": "ai_parliament",
+      "blurb": "People distinguish between AI supporting politicians and AI taking decisions for them. We compare attitudes in the UK and Japan.",
+      "citation": "Pickering, S. D., & Hansen, M. E. & Sunahara, Y. (2025). Democracy by Algorithm? Public Attitudes Towards AI in Parliamentary Decision-Making in the UK and Japan. Parliamentary Affairs .",
+      "data_url": "https://doi.org/10.7910/DVN/D7OETJ"
+    },
+    "10.1177/09636625251386562": {
+      "id": "doctors_scientists",
+      "blurb": "Faith, political identity, education and gender help explain differences in trust in doctors and scientists.",
+      "citation": "Pickering, S. D., & Hansen, M. E., & Dorussen, H., & Reifler, J., & Scotto, T. J., & Sunahara, Y., & Yen, D. (2025). Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender. Public Understanding of Science .",
+      "data_url": "https://doi.org/10.7910/DVN/Z7A1GC"
+    },
+    "10.1111/irj.70021": {
+      "id": "tracks_of_solidarity",
+      "blurb": "Political identity and ideology shape support for railway worker strikes. We examine who stands with striking workers in England.",
+      "citation": "Pickering, S. D., & Hansen, M. E. (2025). Tracks of Solidarity: Public Opinion and Railway Worker Strikes. Industrial Relations Journal . https://doi.org/10.1111/irj.70021",
+      "data_url": "https://doi.org/10.7910/DVN/UKYKIQ"
+    }
+  },
+  "cases": [
+    {
+      "id": "home-working",
+      "title": "Bringing comparative evidence into the home-working inquiry",
+      "organisation": "House of Lords",
+      "summary": "Written and oral evidence contributed to the inquiry; the final report cites Steve Pickering on gaps in mental-health evidence.",
+      "question": "What evidence should inform decisions about remote and hybrid work?",
+      "contribution": "Steve Pickering, Martin Hansen and Yosuke Sunahara submitted comparative evidence from England and Japan in March 2025. Steve also gave oral evidence to the committee in May. The submission examined who worked from home, motivations, and differences between the two settings.",
+      "use": "The committee’s final report, Is working from home working?, cites Steve’s evidence on the need for better mental-health data in paragraph 91 (footnote 129). Paragraph 98 recommends government funding for research into the mental-health implications of remote and hybrid working.",
+      "meaning": "This documents a contribution to parliamentary scrutiny and a published evidence gap. The recommendation reflects the committee’s assessment of evidence from many contributors; it should not be attributed to TrustTracker alone.",
+      "steps": [
+        [
+          "20 March 2025",
+          "Written evidence submitted"
+        ],
+        [
+          "19 May 2025",
+          "Oral evidence to the committee"
+        ],
+        [
+          "13 November 2025",
+          "Final report published"
+        ]
+      ],
+      "sources": [
+        [
+          "Read the written evidence",
+          "https://committees.parliament.uk/writtenevidence/139377/html/"
+        ],
+        [
+          "Oral evidence session",
+          "https://committees.parliament.uk/event/24283/formal-meeting-oral-evidence-session/"
+        ],
+        [
+          "Final report: paragraphs 91 and 98",
+          "https://publications.parliament.uk/pa/ld5901/ldselect/ldhomework/196/19605.htm"
+        ]
+      ],
+      "related_publications": [
+        "wfh_distress_japan"
+      ],
+      "research_note": "The 2026 Japanese sector study is a later publication from this research programme, not the source of the committee’s 2025 recommendation.",
+      "checked": "2026-11-15",
+      "image": "p/hbwc.jpg",
+      "image_alt": "House of Lords home-based working evidence session"
+    },
+    {
+      "id": "vaccination-equity",
+      "title": "Religion and vaccination research in a national evidence audit",
+      "organisation": "UK Health Security Agency",
+      "summary": "Our England study is cited and discussed in the national immunisation health equity audit’s section on religion or belief.",
+      "question": "How can vaccination inequalities be understood across different communities?",
+      "contribution": "Our Vaccine paper analysed survey responses from more than 12,000 people in England. It examined associations between religious identification and COVID-19 vaccination, accounting for other characteristics including age, education and trust.",
+      "use": "UKHSA’s National immunisation programme health equity audit 2025 discusses the study in section 4.8, Religion or belief, and lists the paper as reference 111. The audit uses it as part of a wider review of evidence on vaccination inequalities.",
+      "meaning": "The documented use is inclusion in a national public-health evidence synthesis. It gives the findings a route to practitioners and policymakers; it does not establish that the study changed vaccination policy or uptake.",
+      "steps": [
+        [
+          "2024",
+          "Vaccine paper published"
+        ],
+        [
+          "2025 audit",
+          "Study included in the religion-or-belief evidence review"
+        ],
+        [
+          "19 October 2026",
+          "Current audit page updated by UKHSA"
+        ]
+      ],
+      "sources": [
+        [
+          "Read the audit: section 4.8 and reference 111",
+          "https://www.gov.uk/government/publications/national-immunisation-programme-health-equity-audit-2025/national-immunisation-programme-health-equity-audit-2025"
+        ],
+        [
+          "Read the original paper",
+          "https://doi.org/10.1016/j.vaccine.2024.04.006"
+        ]
+      ],
+      "related_publications": [
+        "religion_vaccine"
+      ],
+      "research_note": "Religious-group differences are associations in survey data. The study does not show that religious belief itself caused different vaccination decisions.",
+      "checked": "2026-11-15",
+      "image": "p/covid_vaccine_church.jpg",
+      "image_alt": "Illustrative photograph from the vaccination and religion research coverage"
+    },
+    {
+      "id": "policing-trust-onward",
+      "title": "Police-trust estimates reproduced in a policy report",
+      "organisation": "Onward",
+      "summary": "Figure 10 of Policing in Peril reproduces predicted police trust by gender and London residence from our research.",
+      "question": "How does public trust in policing vary across gender and geography?",
+      "contribution": "Our collaborative Policing & Society study examines differences in trust in the police across England, including the interaction between gender and residence in London.",
+      "use": "Onward’s 2025 report Policing in Peril reproduces predicted values in Figure 10 (printed page 17, note 24). The figure identifies Pickering et al. as its source.",
+      "meaning": "The reproduction documents external use of our empirical findings in a policy-facing report. It does not imply endorsement of Onward’s recommendations or establish a change in policing policy.",
+      "steps": [
+        [
+          "2024",
+          "Peer-reviewed police-trust study published"
+        ],
+        [
+          "March 2025",
+          "Onward report published"
+        ],
+        [
+          "13 December 2026",
+          "Figure verified against the original report"
+        ]
+      ],
+      "sources": [
+        [
+          "Read Figure 10 (printed p. 17)",
+          "https://ukonward.com/wp-content/uploads/2025/03/Policing-in-Peril-VF.pdf#page=18"
+        ],
+        [
+          "Read the report landing page",
+          "https://ukonward.com/reports/policing-in-peril/"
+        ],
+        [
+          "Read the original study",
+          "https://doi.org/10.1080/10439463.2024.2334009"
+        ]
+      ],
+      "related_publications": [
+        "police_london"
+      ],
+      "research_note": "Predicted values show associations in survey data, not causal effects. The figure caption dates the underlying work to 2023; the journal article appeared in 2024.",
+      "checked": "2026-12-13",
+      "image": "p/police_miller_arcade.jpg",
+      "image_alt": "Mounted police officers in England"
+    }
+  ]
+}
