@@ -38,5 +38,8 @@ def apply():
   new='<header><div class="wrap sp-nav">'+brand+nav+lang+'</div></header>'
   s=re.sub('<header>.*?</header>',lambda _:new,s,count=1,flags=re.S)
   if '/assets/navigation.css' not in s:s=s.replace('</head>','<link rel="stylesheet" href="/assets/navigation.css"><script defer src="/assets/navigation.js"></script></head>',1)
+  if 'href="/favicon.ico"' not in s:
+   icons='<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">'
+   s=s.replace('</head>',icons+'</head>',1)
   p.write_text(s)
 if __name__=='__main__':apply()

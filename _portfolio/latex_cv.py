@@ -41,7 +41,6 @@ class CV:
   self.n=0
  def start(self,k,title):
   self.n+=1
-  if self.n==2:self.lines.append(r'\vfill\begin{center}\footnotesize Typeset in \LaTeX\end{center}')
   if self.n==1:
    self.lines.append(r"""\thispagestyle{plain}
 \begin{center}
