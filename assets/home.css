@@ -68,3 +68,10 @@ html[lang=ja] .front .story-pair h3{font-size:clamp(23px,2.2vw,29px)}
 html[lang=ja] .front .intro h1{font-size:clamp(23px,6.85vw,38px)}
 }
 .front .question a{text-decoration-color:#aa8250;text-decoration-thickness:1px}
+.front .record-band .place{margin:0 0 18px}
+.front .place img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.front .place figcaption{font-size:12px;line-height:1.45;color:#e3eaf0;padding-top:7px;min-height:44px}
+.front .place .photo-credit{display:block}
+.front .record-band .place a{font-size:11px;color:inherit;font-weight:400}
+.front .record-band h2{text-wrap:balance}
+@media(min-width:761px) and (max-width:970px){.front .place figcaption{min-height:64px}}
