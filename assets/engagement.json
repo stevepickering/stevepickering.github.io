@@ -7,9 +7,10 @@
     "eng-014"
   ],
   "thumbnail_note": "Thumbnail objects may reference existing site images or publisher report covers. Illustrative photographs are identified as such; missing or failed images use a typographic source card. Image credits on original pages remain applicable.",
+  "conversation_as_of": "2026-12-19",
   "metrics": {
-    "conversation_reads": 78558,
-    "conversation_articles": 10,
+    "conversation_reads": 82927,
+    "conversation_articles": 11,
     "medium_views_approx": 5600,
     "medium_reads_approx": 2200,
     "youtube_views_approx": 57800,
@@ -45,6 +46,28 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1515/commun-2024-0184"
+      ],
+      "editions": [
+        {
+          "label": "Lektikos",
+          "url": "https://www.lektikos.eu/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all/"
+        },
+        {
+          "label": "MENAFN",
+          "url": "https://menafn.com/1112127432/Everyone-Will-Have-To-Pay-For-The-BBC-But-Can-It-Really-Become-A-Broadcaster-For-All"
+        },
+        {
+          "label": "inkl",
+          "url": "https://www.inkl.com/news/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all"
+        },
+        {
+          "label": "FreeTidings",
+          "url": "https://www.freetidings.com/politics/9153.html"
+        },
+        {
+          "label": "ReleaseTiding",
+          "url": "https://www.releasetiding.com/politics/33928.html"
+        }
       ]
     },
     {
@@ -230,6 +253,12 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1007/s13165-026-00547-7"
+      ],
+      "editions": [
+        {
+          "label": "inkl",
+          "url": "https://www.inkl.com/news/choosing-to-buy-organic-food-depends-more-on-trust-than-taste-what-our-new-study-in-the-uk-and-japan-shows"
+        }
       ]
     },
     {
@@ -280,6 +309,12 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1111/polp.70115"
+      ],
+      "editions": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-01-political-affect-views-academic-freedom.html"
+        }
       ]
     },
     {
@@ -336,6 +371,34 @@
       "relationship": "Submission",
       "related_dois": [
         "10.1515/commun-2024-0184"
+      ]
+    },
+    {
+      "id": "eng-051",
+      "date": "2026",
+      "org": "Book学术",
+      "title": "机器之外：风险、恐惧、乐观以及公众对人工智能信任的基础",
+      "url": "https://m.booksci.cn/literaturecn/149428217.htm",
+      "category": "Research discussion",
+      "detail": "Book学术 provides a machine translation of the abstract of our UK–Japan study of trust in AI. The page links the Chinese summary to the original paper in AI & Society.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Typing_hands.jpg/960px-Typing_hands.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Typing_hands.jpg",
+        "credit": "Medea7",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Typing_hands.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "AIへの信頼をめぐる日英比較研究の中国語要旨",
+      "detail_ja": "Book学术は、AIへの信頼に関する日英比較研究の要旨を簡体字中国語に機械翻訳し、原著論文の書誌情報とともに掲載しています。",
+      "language": "Simplified Chinese",
+      "relationship": "Translated abstract",
+      "related_dois": [
+        "10.1007/s00146-026-03312-2"
       ]
     },
     {
@@ -573,6 +636,12 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1093/pa/gsaf050"
+      ],
+      "editions": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2025-11-politicians-ai-survey-line.html"
+        }
       ]
     },
     {
@@ -621,6 +690,12 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1515/commun-2024-0184"
+      ],
+      "editions": [
+        {
+          "label": "inkl",
+          "url": "https://www.inkl.com/news/the-bbc-is-a-partisan-battleground-why-does-japan-s-public-broadcaster-escape-the-same-fate"
+        }
       ]
     },
     {
@@ -649,6 +724,12 @@
       "relationship": "Editorial coverage",
       "related_dois": [
         "10.1016/j.foodqual.2025.105650"
+      ],
+      "editions": [
+        {
+          "label": "健康遠見",
+          "url": "https://health.gvm.com.tw/article/126768"
+        }
       ]
     },
     {
@@ -705,6 +786,12 @@
       "relationship": "Editorial coverage",
       "related_dois": [
         "10.1016/j.foodqual.2025.105650"
+      ],
+      "editions": [
+        {
+          "label": "livedoor News",
+          "url": "https://news.livedoor.com/article/detail/29572018/"
+        }
       ]
     },
     {
@@ -784,6 +871,20 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1016/j.foodqual.2025.105650"
+      ],
+      "editions": [
+        {
+          "label": "inkl",
+          "url": "https://www.inkl.com/news/why-are-westerners-so-reluctant-to-eat-seaweed-our-new-study-reveals-the-social-and-psychological-reasons"
+        },
+        {
+          "label": "Medical Xpress",
+          "url": "https://medicalxpress.com/news/2025-08-westerners-reluctant-seaweed-reveals-social.html"
+        },
+        {
+          "label": "one5c",
+          "url": "https://one5c.com/western-seaweed-taste-aversion-137208565"
+        }
       ]
     },
     {
@@ -915,6 +1016,90 @@
       ]
     },
     {
+      "id": "search-04",
+      "date": "2025-03",
+      "org": "JUSTICE",
+      "title": "Crime and Policing Bill · House of Commons second reading",
+      "url": "https://files.justice.org.uk/wp-content/uploads/2025/04/24110031/JUSTICE-Crime-and-Policing-Bill-HOC-Second-Reading-Briefing-March-2025.pdf#page=15",
+      "category": "Policy research",
+      "detail": "In its briefing for MPs, JUSTICE cites The Guardian’s coverage of our survey when discussing police accountability and public confidence (paragraph 55, note 48).",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg",
+        "credit": "UK Parliament",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:UK_Commons_Chamber_2012.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "犯罪・警察法案の下院第2読会向け資料",
+      "detail_ja": "JUSTICEは下院議員向け資料で警察の説明責任と市民の信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（第55段落、注48）。",
+      "language": "English",
+      "relationship": "Indirect citation",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
+      "id": "eng-056",
+      "date": "2025-03",
+      "org": "End Violence Against Women Coalition",
+      "title": "No Small Change: Making Halving VAWG a Reality",
+      "url": "https://www.endviolenceagainstwomen.org.uk/wp-content/uploads/2025/03/Snapshot-report-2025-web.pdf#page=34",
+      "category": "Policy research",
+      "detail": "The coalition’s annual report cites The Guardian’s coverage of our police survey in its analysis of public confidence and violence against women and girls (note 148).",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg",
+        "credit": "Canley",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Met_Police_Blue_Lamp.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "女性と少女への暴力を半減させるために",
+      "detail_ja": "女性への暴力の根絶を目指す英国の連合団体は、年次報告書で警察への信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（注148）。",
+      "language": "English",
+      "relationship": "Indirect citation",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
+      "id": "eng-052",
+      "date": "2025",
+      "org": "Молодёжь и наука",
+      "title": "Профессиональные реалии деятельности полиции Великобритании",
+      "url": "https://min.urgau.ru/images/2025/10-2025/4-10-2025.pdf",
+      "category": "Research discussion",
+      "detail": "A. V. Derkachëv discusses trust in the Metropolitan Police using the London survey figure reported by Vikram Dodd in The Guardian (reference 2).",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/New_Scotland_Yard_sign.jpg/960px-New_Scotland_Yard_sign.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/9/92/New_Scotland_Yard_sign.jpg",
+        "credit": "Matt Brown",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:New_Scotland_Yard_sign.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "英国の警察活動の実情",
+      "detail_ja": "A・V・デルカチョフは、ガーディアン紙のヴィクラム・ドッド記者が報じたロンドンの調査結果を基に、ロンドン警視庁への信頼を論じています（文献2）。",
+      "language": "Russian",
+      "relationship": "Indirect citation",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
       "id": "search-03",
       "date": "2024-11",
       "org": "UNDP and IFPRI",
@@ -940,6 +1125,34 @@
       "relationship": "Citation",
       "related_dois": [
         "10.1016/j.polgeo.2021.102357"
+      ]
+    },
+    {
+      "id": "eng-057",
+      "date": "2024-09-23",
+      "org": "Neighbourhood Watch Network",
+      "title": "Solutions-focused policing at the Crime and Community Conference",
+      "url": "https://www.ourwatch.org.uk/sites/default/files/documents/2024-09/Solutions%20Focused%20Policing.pdf#page=3",
+      "category": "International engagement",
+      "detail": "At the Manchester conference, Ruwan Uduwerage-Perera used The Guardian’s account of our findings on trust in the police in England and the gender gap in London (slide 3).",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/a/a1/London_Skyline_purple_sunset.jpg",
+        "credit": "flapcats",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:London_Skyline_purple_sunset.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "マンチェスターの地域防犯会議での調査結果の紹介",
+      "detail_ja": "ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。",
+      "language": "English",
+      "relationship": "Indirect citation",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
       ]
     },
     {
@@ -1021,6 +1234,16 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1016/j.wmb.2024.08.002"
+      ],
+      "editions": [
+        {
+          "label": "inkl",
+          "url": "https://www.inkl.com/news/human-manure-or-nightsoil-makes-great-crop-fertiliser-but-attitudes-to-poo-grown-produce-differ-drastically"
+        },
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2024-08-human-manure-nightsoil-great-crop.html"
+        }
       ]
     },
     {
@@ -1045,6 +1268,34 @@
       },
       "title_ja": "英国の公共サービス改革と警察への信頼",
       "detail_ja": "第4章の注10で、警察への信頼の男女差がロンドンでは逆転するという結果を紹介しています。",
+      "language": "English",
+      "relationship": "Citation",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
+      "id": "search-02",
+      "date": "2024-07-15",
+      "org": "Police Race Action Plan Independent Scrutiny & Oversight Board",
+      "title": "Public trust and community engagement in policing",
+      "url": "https://www.policeisob.co.uk/_files/ugd/9e3577_53116603510b4d3784de5d4ca921fe01.pdf#page=32",
+      "category": "Policy research",
+      "detail": "The board’s annual feedback report cites our study on trust in the police in England as it makes the case for community engagement (p. 32, note 26).",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Met-officers.jpg/960px-Met-officers.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Met-officers.jpg",
+        "credit": "Filippof",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Met-officers.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "警察への信頼と地域住民の参加",
+      "detail_ja": "警察の人種差別対策を監視する独立委員会は、年次報告書で地域住民の参加の重要性を論じ、イングランドの警察への信頼に関する研究を引用しています（32ページ、注26）。",
       "language": "English",
       "relationship": "Citation",
       "related_dois": [
@@ -1158,6 +1409,12 @@
       "relationship": "Authored",
       "related_dois": [
         "10.1016/j.vaccine.2024.04.006"
+      ],
+      "editions": [
+        {
+          "label": "Medical Xpress",
+          "url": "https://medicalxpress.com/news/2024-04-methodists-church-england-covid-vaccinations.html"
+        }
       ]
     },
     {
@@ -1183,6 +1440,34 @@
       "relationship": "Media coverage",
       "related_dois": [
         "10.1016/j.puhip.2024.100484"
+      ]
+    },
+    {
+      "id": "eng-059",
+      "date": "2024-04-19",
+      "org": "University of Glasgow",
+      "title": "Trust levels in the police are falling in England",
+      "url": "https://www.gla.ac.uk/news/archiveofnews/2024/april/headline_1065765_en.html",
+      "category": "Media coverage",
+      "detail": "The university reports on the team’s survey of more than 8,000 respondents and the gap between women’s and men’s trust in the Metropolitan Police.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Met-officers.jpg/960px-Met-officers.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Met-officers.jpg",
+        "credit": "Filippof",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Met-officers.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "イングランドで警察への信頼が低下",
+      "detail_ja": "グラスゴー大学が、8,000人以上を対象とした調査と、ロンドン警視庁への信頼に見られる男女差を紹介しました。",
+      "language": "English",
+      "relationship": "University release",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
       ]
     },
     {
@@ -1289,6 +1574,90 @@
       ]
     },
     {
+      "id": "eng-058",
+      "date": "2024-04-18",
+      "org": "Talking-up Scotland",
+      "title": "Comparing trust in the police in Scotland and England",
+      "url": "https://talkingupscotlandtwo.com/2024/04/18/police-scotland-trusted-by-public-up-to-53-more-than-forces-in-england/",
+      "category": "Research discussion",
+      "detail": "A commentary compares The Guardian’s account of our English survey with separate Scottish figures. The comparison is the author’s own.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Met_Police_BMW_5_Series.jpeg/960px-Met_Police_BMW_5_Series.jpeg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Met_Police_BMW_5_Series.jpeg",
+        "credit": "Callum Darragh",
+        "license": "Public Domain Mark",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Met_Police_BMW_5_Series.jpeg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "スコットランドとイングランドの警察への信頼",
+      "detail_ja": "ガーディアン紙が報じたイングランドの調査結果を、記事の執筆者がスコットランドの別の調査と比較しています。",
+      "language": "English",
+      "relationship": "Research discussion",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
+      "id": "search-10",
+      "date": "2024-04-17",
+      "org": "Phys.org · Taylor & Francis",
+      "title": "Mind the gender gap: Study finds London police least trusted by women",
+      "url": "https://phys.org/news/2024-04-mind-gender-gap-london-police.html",
+      "category": "Media coverage",
+      "detail": "Phys.org carries the publisher’s release on the regional and gender differences in trust identified by the team’s survey in England.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg",
+        "credit": "Canley",
+        "license": "Public domain",
+        "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Met_Police_Blue_Lamp.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "ロンドン警視庁への女性の信頼に関する研究発表",
+      "detail_ja": "Phys.orgが、イングランドの警察への信頼に見られる地域差と男女差について、出版元のテイラー＆フランシスの発表を掲載しました。",
+      "language": "English",
+      "relationship": "Press release",
+      "related_dois": [
+        "10.1080/10439463.2024.2334009"
+      ]
+    },
+    {
+      "id": "overton-5",
+      "date": "2024",
+      "org": "Doha International Family Institute and Duke University",
+      "title": "Urbanisation, migration and families in sub-Saharan Africa",
+      "url": "https://difi.org.qa/wp-content/uploads/2024/10/DIFI-Urbanisation-Migration-Web.pdf#page=36",
+      "category": "Policy research",
+      "detail": "Section 4.2 of the report on urbanisation, migration and families draws on Gizelis, Pickering and Urdal to explain why population growth is associated with more unrest on urban fringes than in city centres.",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Accra_Skyline.jpg/960px-Accra_Skyline.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Accra_Skyline.jpg",
+        "credit": "Muntaka Chasant (Synth85)",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Accra_Skyline.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "サハラ以南のアフリカにおける都市化と移住、家族",
+      "detail_ja": "報告書の第4.2節は、人口増加と社会不安の関連が都市中心部より周辺部で強いことを説明する際に、ギゼリス、ピカリング、ウルダールの研究を引用しています。",
+      "language": "English",
+      "relationship": "Citation",
+      "related_dois": [
+        "10.1016/j.polgeo.2021.102357"
+      ]
+    },
+    {
       "id": "eng-038",
       "date": "2023-11",
       "org": "IDOS",
@@ -1368,7 +1737,7 @@
       "title": "Urbanisation and Conflicts in North and West Africa",
       "url": "https://www.oecd.org/en/publications/urbanisation-and-conflicts-in-north-and-west-africa_3fc68183-en/full-report/component-7.html",
       "category": "Policy research",
-      "detail": "Cites the urban-conflict study. English and French editions treated as one report.",
+      "detail": "The OECD cites Gizelis, Pickering and Urdal in its discussion of urban growth and competition for housing, jobs and resources (reference 39). English and French editions count as one report.",
       "scope": "Pre-TrustTracker",
       "doi": "10.1016/j.polgeo.2021.102357",
       "thumbnail": {
@@ -1454,6 +1823,24 @@
       ]
     },
     {
+      "id": "eng-049",
+      "date": "2022",
+      "org": "国际政治科学 · 清华大学",
+      "title": "空间依赖与武装冲突预测",
+      "url": "https://www.tuiir.tsinghua.edu.cn/kongjianyilaiyuwuzhuangchongtuyuce.pdf#page=13",
+      "category": "Research discussion",
+      "detail": "Chen Chong and Hu Jingtian cite the SpatialGridBuilder paper in their discussion of geographic grids for forecasting armed conflict (p. 98).",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "title_ja": "空間依存性と武力紛争の予測",
+      "detail_ja": "陳沖と胡競天は、武力紛争の予測に地理グリッドを使う方法を論じ、98ページでSpatialGridBuilderの論文を引用しています。",
+      "language": "Simplified Chinese",
+      "relationship": "Citation",
+      "related_dois": [
+        "10.1177/0738894215581320"
+      ]
+    },
+    {
       "id": "eng-030",
       "date": "2021-11",
       "org": "The Critic",
@@ -1527,6 +1914,24 @@
       ]
     },
     {
+      "id": "eng-053",
+      "date": "2020",
+      "org": "Journal of Conflict Resolution",
+      "title": "Battle diffusion and the geography of conflict termination",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/151589/1/outcome_v5_JCR_RR2.pdf#page=27",
+      "category": "Research discussion",
+      "detail": "Gaku Ito and Kaisa Hinkkainen Elliott used elevation variance generated by SpatialGridBuilder to measure terrain ruggedness on a 0.05° grid (note 11).",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "title_ja": "戦闘の拡散と紛争終結の研究でのソフトウェア利用",
+      "detail_ja": "伊藤岳とカイサ・ヒンカイネン・エリオットは、SpatialGridBuilderが出力した標高の分散を使い、0.05度のグリッドで地形の起伏を測定しました（注11）。",
+      "language": "English",
+      "relationship": "Software reuse",
+      "related_dois": [
+        "10.1177/0738894215581320"
+      ]
+    },
+    {
       "id": "eng-023",
       "date": "2019-11-14",
       "org": "Brunel University London",
@@ -1596,6 +2001,42 @@
       ]
     },
     {
+      "id": "eng-054",
+      "date": "2019",
+      "org": "Norwegian Nobel Institute",
+      "title": "The Causes of Peace and the Future of Peace",
+      "url": "https://asletoje.no/wp-content/uploads/2025/10/the_causes_of_peace_asle_toje.pdf#page=433",
+      "category": "Research discussion",
+      "detail": "In the proceedings of the 161st Nobel Symposium, Kristian Skrede Gleditsch cites his paper with Steve Pickering on the distinction between interstate disputes and wars (p. 433, note 12).",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "title_ja": "平和の原因と平和の未来",
+      "detail_ja": "第161回ノーベル・シンポジウムの論集で、クリスチャン・スクレーデ・グレディッチが国家間の紛争と戦争を区別する際にピカリングとの共著を引用しています（433ページ、注12）。",
+      "language": "English",
+      "relationship": "Co-author citation",
+      "related_dois": [
+        "10.1111/1468-0289.12002"
+      ]
+    },
+    {
+      "id": "eng-055",
+      "date": "2018",
+      "org": "École polytechnique",
+      "title": "HSS523 · Stratégie et géopolitique",
+      "url": "https://moodle.polytechnique.fr/pluginfile.php/773664/course/overviewfiles/HSS523.pdf%20polycopie%202018.pdf?forcedownload=1#page=36",
+      "category": "Research discussion",
+      "detail": "The 2017–18 course reader cites Gleditsch and Pickering when distinguishing the frequency of conflict from its severity. The relevant reading is in English.",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "title_ja": "戦略と地政学の授業資料",
+      "detail_ja": "エコール・ポリテクニークの2017〜18年度の教材では、紛争の頻度と深刻さを区別する英文の中でグレディッチとピカリングの論文が引用されています。",
+      "language": "French",
+      "relationship": "Teaching material",
+      "related_dois": [
+        "10.1111/1468-0289.12002"
+      ]
+    },
+    {
       "id": "eng-039",
       "date": "2017",
       "org": "RAND Corporation",
@@ -1615,6 +2056,34 @@
         "description": "Illustrative photograph",
         "fit": "cover"
       },
+      "language": "English",
+      "relationship": "Citation",
+      "related_dois": [
+        "10.1111/1468-0289.12002"
+      ]
+    },
+    {
+      "id": "overton-15",
+      "date": "2017",
+      "org": "RAND Corporation",
+      "title": "Conflict Trends and Conflict Drivers",
+      "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RR1000/RR1063/RAND_RR1063.pdf#page=29",
+      "category": "Policy research",
+      "detail": "RAND’s researchers cite Gleditsch and Pickering in a discussion of how counting minor disputes changes estimates of war frequency (RR-1063, note 7).",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/United_Nations_Office_at_Geneva_Flags.jpg/960px-United_Nations_Office_at_Geneva_Flags.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/United_Nations_Office_at_Geneva_Flags.jpg",
+        "credit": "Amin",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:United_Nations_Office_at_Geneva_Flags.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "紛争の動向とその要因",
+      "detail_ja": "ランド研究所の報告書は、小規模な紛争を含めると戦争の頻度の推計がどう変わるかを論じる中で、グレディッチとピカリングの研究を引用しています（RR-1063、注7）。",
       "language": "English",
       "relationship": "Citation",
       "related_dois": [
@@ -1663,6 +2132,24 @@
       "relationship": "Research discussion",
       "related_dois": [
         "10.1111/1468-0289.12002"
+      ]
+    },
+    {
+      "id": "eng-050",
+      "date": "2013",
+      "org": "世界知识出版社 · Beijing",
+      "title": "英国公共政策的未来：复杂性理论视角",
+      "url": "https://brsc.bfsu.edu.cn/__local/F/33/2B/1BDB8CF814B5A5649DECC9032EC_FD0184B6_148B12.pdf?e=.pdf#page=17",
+      "category": "Research discussion",
+      "detail": "In a chapter translated into Chinese, Robert Geyer cites his joint work with Steve Pickering on complexity in international relations (p. 156, note 2).",
+      "scope": "Pre-TrustTracker",
+      "doi": "",
+      "title_ja": "複雑性理論から見た英国の公共政策の未来",
+      "detail_ja": "北京で刊行された中国語訳の章で、ロバート・ガイヤーが国際関係の複雑性に関するピカリングとの共著を引用しています（156ページ、注2）。",
+      "language": "Simplified Chinese",
+      "relationship": "Co-author citation",
+      "related_dois": [
+        "10.1080/09557571.2011.558053"
       ]
     }
   ]

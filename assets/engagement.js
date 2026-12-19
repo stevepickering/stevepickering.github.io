@@ -13,7 +13,7 @@
   const language=document.getElementById('evidence-language');
   const role=document.getElementById('evidence-role');
   const reset=document.getElementById('evidence-reset');
-  const translated={'English':'英語','Spanish':'スペイン語','Portuguese':'ポルトガル語','French':'フランス語','Traditional Chinese':'中国語（繁体字）','Danish':'デンマーク語','German':'ドイツ語','Greek':'ギリシャ語','Japanese':'日本語','Submission':'議会への意見提出','Citation':'引用','Figure reuse':'図の転載','Professional report':'専門機関の報告書','Interview':'インタビュー','Authored':'寄稿','Translated article':'翻訳記事','Opinion column':'論説','Editorial coverage':'報道記事','Media coverage':'メディア掲載','Research discussion':'研究に関する議論','International engagement':'国際交流','University release':'大学の発表'};
+  const translated={'Simplified Chinese':'中国語（簡体字）','Russian':'ロシア語','Indirect citation':'報道を通じた引用','Co-author citation':'共著者による引用','Software reuse':'ソフトウェアの利用','Teaching material':'授業資料','Translated abstract':'翻訳要旨','Press release':'プレスリリース','English':'英語','Spanish':'スペイン語','Portuguese':'ポルトガル語','French':'フランス語','Traditional Chinese':'中国語（繁体字）','Danish':'デンマーク語','German':'ドイツ語','Greek':'ギリシャ語','Japanese':'日本語','Submission':'議会への意見提出','Citation':'引用','Figure reuse':'図の転載','Professional report':'専門機関の報告書','Interview':'インタビュー','Authored':'寄稿','Translated article':'翻訳記事','Opinion column':'論説','Editorial coverage':'報道記事','Media coverage':'メディア掲載','Research discussion':'研究に関する議論','International engagement':'国際交流','University release':'大学の発表'};
   const local=v=>ja?(translated[v]||v):v;
   function node(tag, txt='', cls='') {
     const n = document.createElement(tag);
@@ -70,7 +70,17 @@
     const read=node('a',ja?'原資料を読む →':'Read source →');read.href=x.url;links.append(read);
     const dois=x.related_dois?.length?x.related_dois:(x.doi?[x.doi]:[]);
     dois.forEach((doi,i)=>{const l=node('a',(ja?'関連論文':'Related research')+(dois.length>1?' '+(i+1):'')+' →');l.href='https://doi.org/'+doi;links.append(l);});
-    body.append(links);a.append(visual,body);return a;
+    body.append(links);
+    if(x.editions?.length){
+      const copies=node('div','','engagement-links');
+      copies.append(node('span',ja?'転載先':'Republished by'));
+      x.editions.forEach(c=>{
+        if(!urlOK(c.url))return;
+        const link=node('a',c.label);link.href=c.url;copies.append(link);
+      });
+      body.append(copies);
+    }
+    a.append(visual,body);return a;
   }
   try {
     const response=await fetch('/assets/engagement.json', {cache:'no-cache'});
@@ -102,7 +112,7 @@
     q.value=params.get('q')||'';
     function render() {
       const query=q.value.trim().toLowerCase();
-      const rows=r.filter(x=>(!language?.value||language.value===x.language)&&(!role?.value||role.value===x.relationship)&&(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&[x.title,x.originalTitle,x.org,x.category,label(x.category),x.detail,x.scope,x.date,x.doi,x.language,x.relationship,...(x.related_dois||[])].join(' ').toLowerCase().includes(query));
+      const rows=r.filter(x=>(!language?.value||language.value===x.language)&&(!role?.value||role.value===x.relationship)&&(!k.value||x.category===k.value)&&(!y.value||x.date.startsWith(y.value))&&[x.title,x.originalTitle,x.org,x.category,label(x.category),x.detail,x.scope,x.date,x.doi,x.language,x.relationship,...(x.editions||[]).map(c=>c.label),...(x.related_dois||[])].join(' ').toLowerCase().includes(query));
       const url=new URL(location.href);
       for(const [control,key] of [[q,'q'],...choices]){
         if(control.value)url.searchParams.set(key,control.value);else url.searchParams.delete(key);
