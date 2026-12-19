@@ -458,6 +458,34 @@
       ]
     },
     {
+      "id": "eng-068",
+      "date": "2025-11-25",
+      "org": "サイゾーオンライン · Cyzo",
+      "title": "Masahiko Motoki responds to the BBC trust findings in Newsweek Japan",
+      "url": "https://cyzo.jp/culture/post_399260/",
+      "category": "Media coverage",
+      "detail": "Masahiko Motoki discusses Steve Pickering’s figures on trust in the BBC by party vote. He takes a different view of what the BBC should do, arguing that it should defend its liberal tradition.",
+      "scope": "TrustTracker-associated",
+      "doi": "",
+      "thumbnail": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BBC_TV_Centre.jpg/960px-BBC_TV_Centre.jpg",
+        "original": "https://upload.wikimedia.org/wikipedia/commons/8/8c/BBC_TV_Centre.jpg",
+        "credit": "Panhard",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:BBC_TV_Centre.jpg",
+        "description": "Illustrative photograph",
+        "fit": "cover"
+      },
+      "title_ja": "元木昌彦氏がBBCへの信頼をめぐる調査に応答",
+      "detail_ja": "元木昌彦氏は、ニューズウィーク日本版に掲載されたピカリングの寄稿から、投票先別のBBCへの信頼度を紹介しました。そのうえで、BBCの今後については異なる見解を示し、リベラルな立場を守ってほしいと論じています。",
+      "language": "Japanese",
+      "relationship": "Editorial coverage",
+      "related_dois": [
+        "10.1515/commun-2024-0184"
+      ]
+    },
+    {
       "id": "eng-006",
       "date": "2025-11-23",
       "org": "ABC Nightlife",
