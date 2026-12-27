@@ -1,0 +1,6 @@
+"2019 vote","Mean BBC trust",Observations
+Conservative,3.17,3999
+Labour,3.88,2886
+"Liberal Democrat",4.54,1058
+Source,"TrustTracker calculations from Pickering, Sunahara & Hansen (2025), replication data",https://doi.org/10.7910/DVN/AUE81C
+Notes,"December 2022–June 2024. Descriptive, unweighted means calculated from the published replication data. Conservative n=3,999; Labour n=2,886; Liberal Democrat n=1,058. Other parties and unknown votes are omitted. Trust runs from 1 (lowest) to 7 (highest). This chart covers England; the paper separately compares the BBC with NHK in Japan."

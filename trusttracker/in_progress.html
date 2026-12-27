@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+
+
+<style>
+  .altmetric-embed { float: right; text-align: right; }
+
+  /* Fade-in for appended items */
+  .tt-fade { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .tt-fade.tt-in { opacity: 1; transform: none; }
+
+  /* Infinite feed layout under the main tile */
+  .tt-feed { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tt-sentinel { height: 40px; }
+
+  /* Make sure nested research boxes don't double shadows (if you use inner shadows elsewhere) */
+  .research-box.no-inner-shadow { box-shadow: none !important; }
+  
+/* Intro text */
+.sdg-intro {
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Container */
+.sdg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Badge itself */
+.sdg-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Icon image only */
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border-radius: 0;   /* removes any rounding or blue box */
+  box-shadow: none;
+}
+
+/* Hide tooltip bubble + text span entirely */
+.sdg-badge .tip {
+  display: none;
+}
+
+/* Force SDG badges to display inline on one line */
+.sdg-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sdg-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+
+
+
+</style>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script>
+  // Defensive: if Altmetric loaded before DOM ready, try a gentle init.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (typeof window._altmetric_embed_init === 'function') {
+      try { window._altmetric_embed_init(); } catch(e){}
+    }
+  });
+</script>
+
+<style>
+/* Some versions of the condensed legend omit the text inset for Mendeley.
+   Only apply the measured correction to the text, not the colour swatch. */
+.altmetric-embed .tt-altmetric-label-inset {
+  display: inline-block;
+  margin-left: var(--tt-altmetric-inset, 0px) !important;
+  white-space: nowrap;
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function textRect(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  }
+  function alignMendeley(badge) {
+    if (badge.querySelector('.tt-altmetric-label-inset')) return;
+    var walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+    var labels = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue.trim();
+      if (!/^(?:News|Blogs?|X|Twitter|Reddit|Bluesky|Facebook|Wikipedia|Policy|Video|Mendeley|LinkedIn|F1000|Peer review|Patents?|Research highlights|Weibo|Threads)(?:\s*\(|\s*$)/i.test(text)) continue;
+      var rect = textRect(node);
+      if (rect.width && rect.height) labels.push({node:node, text:text, rect:rect});
+    }
+    var target = labels.find(function (item) {return /^Mendeley\b/i.test(item.text);});
+    if (!target) return;
+    // Compare with the neighbouring visible legend labels, rather than assuming
+    // a specific vendor-generated class name, font size or swatch width.
+    var peers = labels.filter(function (item) {
+      return item !== target && Math.abs(item.rect.top - target.rect.top) > 2
+        && Math.abs(item.rect.left - target.rect.left) <= 48;
+    }).sort(function (a,b) {
+      return Math.abs(a.rect.top-target.rect.top)-Math.abs(b.rect.top-target.rect.top);
+    });
+    if (!peers.length) return;
+    var delta = peers[0].rect.left - target.rect.left;
+    if (delta < 3 || delta > 40) return;
+    var span = document.createElement('span');
+    span.className = 'tt-altmetric-label-inset';
+    span.style.setProperty('--tt-altmetric-inset', Math.ceil(delta) + 'px');
+    var text = target.node;
+    text.parentNode.insertBefore(span,text);
+    span.appendChild(text);
+  }
+  function start() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        document.querySelectorAll('.altmetric-embed').forEach(alignMendeley);
+      });
+    }
+    // The provider injects the badges asynchronously; also handle new tiles.
+    new MutationObserver(function (records) {
+      if (records.some(function (record) {
+        var el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (el && el.closest('.altmetric-embed')) return true;
+        return Array.from(record.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.altmetric-embed') || n.querySelector('.altmetric-embed'));
+        });
+      })) schedule();
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('load',schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+}());
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sdpick">
+    <meta name="twitter:title" content="Research in progress | TrustTracker">
+    <meta name="twitter:description" content="An international collaboration looking at trust across society">
+    <meta name="twitter:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta name="description" content="An international collaboration looking at trust across society">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Research in progress | TrustTracker">
+    <meta property="og:description" content="An international collaboration looking at trust across society">
+    <meta property="og:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta property="og:url" content="https://trusttracker.org/in_progress.php">
+    <meta property="og:site_name" content="TrustTracker">
+    <link rel="canonical" href="https://trusttracker.org/in_progress.php">
+    <link rel="stylesheet" href="/trusttracker/pico.min.css">
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/in_progress.php"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/in_progress.php"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/in_progress.php">    <title>Research in progress | TrustTracker</title>
+<style>
+:root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
+body a{color:var(--link)}body a:hover{color:var(--link-hover)}
+@media(prefers-color-scheme:dark){:root{--page-bg:#10191e;--text:#e6edf3;--card-bg:#182b32;--card-border:#365057;--muted:#b6c6cd;--link:#8fd1cb;--link-hover:#b6e8e1;--primary:#8fd1cb;--primary-hover:#b6e8e1}html,body{background:#10191e;color:#e6edf3}}
+</style>
+	
+ 
+
+<link rel="icon" type="image/x-icon" href="/trusttracker/favicon.ico">
+
+<!-- Analytics disabled on parallel preview; production source is unchanged. -->
+
+
+<style>
+  .responsive-iframe {
+    float: right; /* Floats the iframe to the right */
+    width: 50%; /* Sets the width to 50% of the container */
+    margin: 20px; /* Adds space around the iframe */
+    height: auto; /* Adjust the height automatically */
+    aspect-ratio: 16 / 9; /* Maintains a 16:9 aspect ratio */
+  }
+
+
+</style>
+
+<style>
+  /* OpenAlex citation pill — stacked neatly below Altmetric donut */
+  .oa-cites {
+    display: block;          /* force new line */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+	margin-left: 8px;
+    float: right;            /* align right edge */
+    clear: right;            /* push below Altmetric donut */
+    text-align: right;
+    white-space: nowrap;
+  }
+  .oa-cites a { text-decoration: none; }
+</style>
+
+<script>
+(function () {
+  const MAILTO = "s.d.pickering@uva.nl";       // <- set this
+  const MAX_RPS = 8;                         // under OpenAlex limit
+  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;  // 24h
+
+  // --- utils ---
+  const norm = s => String(s||"").trim().toLowerCase();
+  const key  = doi => "oa:" + doi;
+  const getCache = doi => {
+    try {
+      const j = localStorage.getItem(key(doi));
+      if (!j) return null;
+      const { t, v } = JSON.parse(j);
+      return (Date.now() - t < CACHE_TTL_MS) ? v : null;
+    } catch { return null; }
+  };
+  const setCache = (doi, v) => {
+    try { localStorage.setItem(key(doi), JSON.stringify({ t: Date.now(), v })); } catch {}
+  };
+
+  // --- throttle (token bucket) ---
+  let tokens = MAX_RPS;
+  setInterval(() => { tokens = MAX_RPS; }, 1000);
+  const throttle = fn =>
+    new Promise((resolve, reject) => {
+      (function tick(){
+        if (tokens > 0) { tokens--; fn().then(resolve, reject); }
+        else setTimeout(tick, 120);
+      })();
+    });
+
+  async function fetchOpenAlex(doi) {
+    const url = `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,cited_by_count${MAILTO?`&mailto=${encodeURIComponent(MAILTO)}`:''}`;
+    let delay = 400;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await throttle(() => fetch(url, { mode: "cors" }));
+        if (r.status === 404) return null;                         // not in OpenAlex
+        if (r.status === 429 || r.status === 503) {                // backoff + retry
+          const ra = parseInt(r.headers.get("Retry-After")||"0",10);
+          await new Promise(res => setTimeout(res, ra ? ra*1000 : delay));
+          delay *= 2; continue;
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      } catch {
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+    throw new Error("OpenAlex failed after retries");
+  }
+
+  function paint(el, n, id) {
+    if (n == null) { el.textContent = "Citations: —"; return; }
+    if (id) {
+      const a = document.createElement("a");
+      a.href = id; a.target = "_blank"; a.rel = "noopener";
+      a.title = "Citations via OpenAlex";
+      a.textContent = "Citations: " + n;
+      el.replaceChildren(a);
+    } else {
+      el.textContent = "Citations: " + n;
+    }
+  }
+
+  async function loadDoi(doi, targets) {
+    // cache first
+    const cached = getCache(doi);
+    if (cached) {
+      targets.forEach(t => paint(t, cached.cited_by_count, cached.id));
+      return;
+    }
+    try {
+      const data = await fetchOpenAlex(doi);
+      if (!data) { targets.forEach(t => t.textContent = "Citations: —"); return; }
+      const val = { id: data.id || null, cited_by_count: (typeof data.cited_by_count === "number" ? data.cited_by_count : null) };
+      setCache(doi, val);
+      targets.forEach(t => paint(t, val.cited_by_count, val.id));
+    } catch {
+      targets.forEach(t => t.textContent = "Citations: —");
+    }
+  }
+
+  function init() {
+    // gather nodes once; set placeholders
+    const nodes = Array.from(document.querySelectorAll('[data-openalex-doi]:not([data-oa-processed])'));
+    if (!nodes.length) return;
+
+    // mark processed + placeholder
+    nodes.forEach(el => { el.setAttribute("data-oa-processed", "1"); el.textContent = "Citations: …"; });
+
+    // group by DOI to de-dupe
+    const groups = new Map();
+    for (const el of nodes) {
+      const doi = norm(el.getAttribute("data-openalex-doi"));
+      if (!doi) { el.textContent = "Citations: —"; continue; }
+      if (!groups.has(doi)) groups.set(doi, []);
+      groups.get(doi).push(el);
+    }
+
+    // kick off lookups (throttled internally)
+    groups.forEach((targets, doi) => loadDoi(doi, targets));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style>
+  /* ===== Off-canvas navigation (scoped to tt-*) ===== */
+
+  /* Burger button (fixed, top-right) */
+  .tt-burger{
+    position: fixed; top: 14px; right: 14px;
+    z-index: 1100;
+    width: 52px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px;
+    background: #0f172a; color: #fff; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  /* --- Burger transparency & hover --- */
+.tt-burger {
+  background: rgba(15, 23, 42, 0.2);   /* same colour, 80% opacity */
+  backdrop-filter: blur(1px);          /* optional: softens what’s behind */
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tt-burger:hover,
+.tt-burger:focus {
+  background: rgba(15, 23, 42, 1.0);   /* fully opaque when hovered/focused */
+  box-shadow: 0 2px 14px rgba(0,0,0,.25);
+}
+
+  .tt-burger:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-burger svg{ width: 22px; height: 22px; }
+
+  /* Optional tiny brand (doesn't occupy a row) */
+  .tt-brand{
+    position: fixed; left: 16px; top: 18px; z-index: 1090;
+    font-weight: 800; color: #0f172a; text-decoration: none;
+    background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 8px;
+  }
+
+  /* Backdrop */
+  .tt-overlay{
+    position: fixed; inset: 0; background: rgba(15,23,42,.45);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .tt-overlay.is-open{ opacity: 1; visibility: visible; }
+
+  /* Panel */
+  .tt-offcanvas{
+    position: fixed; top: 0; right: 0;
+    height: 100vh; width: min(86vw, 240px);
+    background: #fff; color: #0f172a;
+    box-shadow: -12px 0 24px rgba(0,0,0,.18);
+    transform: translateX(100%); transition: transform .28s ease-in-out;
+    z-index: 1010; display: flex; flex-direction: column;
+  }
+  .tt-offcanvas.is-open{ transform: translateX(0); }
+  .tt-offcanvas:focus{ outline: none; } /* don’t show a big blue box on the panel */
+
+  .tt-offcanvas header{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  }
+
+  .tt-close{
+    border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px;
+  }
+  .tt-close:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-close svg{ width: 22px; height: 22px; }
+
+  .tt-nav{ padding: 10px 6px 10px 6px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .tt-nav ul{ list-style: none; margin: 0; padding: 0;
+              display: flex; flex-direction: column; }    /* force vertical */
+  .tt-nav li{ margin: 4px 0; display: block; }           /* defeat global inline rules */
+  .tt-nav a{
+    display: block; padding: 12px; border-radius: 10px;
+    text-decoration: none; color: #0f172a;
+  }
+  .tt-nav a:hover{ background: #f3f4f6; }
+  /* --- Off-canvas nav tidy-up --- */
+
+/* Give the panel a consistent inner gutter */
+.tt-nav{ padding: 1px 1px 1px 10px; }
+
+/* Links: square corners + balanced padding */
+.tt-nav a{
+  display: block;
+  padding: 10px 12px;       /* even left/right */
+  border-radius: 4px;       /* lose the big pill look */
+}
+
+/* Hover: subtle grey, not blue */
+.tt-nav a:hover{ background: #f5f5f5; }
+
+/* Kill Pico's filled focus/active pill */
+.tt-nav a:focus,
+.tt-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2563eb33; /* faint blue inner ring */
+  background: #f9fafb;                   /* light neutral instead of white */
+  border-radius: 14px;
+}
+
+/* If you ever mark current page: don't fill it either */
+.tt-nav a[aria-current],
+.tt-nav a.active{
+  background: transparent;
+  font-weight: 600;              /* optional: small emphasis */
+  box-shadow: none;
+}
+
+
+  /* Lock scroll when open */
+  body.tt-lock{ overflow: hidden; }
+
+  /* Mobile-only burger & panel */
+  @media (min-width: 1024px){
+    .tt-burger, .tt-overlay, .tt-offcanvas, .tt-brand { display: none !important; }
+  }
+/* === OVERRIDES: fill to bottom & remove white gap === */
+.tt-offcanvas{
+  background: #f3f4f6 !important;  /* match panel grey, not white */
+  bottom: 0;                        /* pin to bottom edge */
+  height: 100vh;                    /* ensure full viewport height */
+}
+
+.tt-offcanvas{ display: flex; flex-direction: column; } /* ensure a column layout */
+.tt-offcanvas header{ flex: 0 0 auto; }
+.tt-nav{ flex: 1 1 auto; overflow-y: auto; }            /* nav fills column; scrolls if long */
+/* === Make off-canvas fit its content (no full-height) === */
+.tt-offcanvas{
+  height: auto !important;                 /* shrink to content */
+  max-height: calc(100vh - 24px);          /* still safe on tiny screens */
+  bottom: auto !important;                 /* undo any bottom:0 pin */
+  background: #f3f4f6 !important;          /* keep your grey */
+  overflow-y: auto;                         /* scroll only if it exceeds max-height */
+  margin-top: 12px;                         /* small gap from top (optional) */
+  box-shadow: -12px 0 24px rgba(0,0,0,.18);
+}
+
+/* Stop the nav from stretching to fill vertical space */
+.tt-nav{
+  flex: 0 0 auto !important;               /* was flex: 1 1 auto; */
+}
+
+/* Header stays natural height */
+.tt-offcanvas header{
+  flex: 0 0 auto;
+}
+
+
+/* === Rounded edges for the whole off-canvas menu === */
+.tt-offcanvas {
+  border-radius: 14px 0 0 18px; /* rounds top-left and bottom-left corners */
+  overflow: hidden;             /* prevents background peeking through corners */
+  background: #f3f4f6 !important; /* keep your current grey background */
+}
+
+/* Optional: add a subtle border so the curve stands out */
+.tt-offcanvas {
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* === TrustTracker unified card style (light & dark) === */
+:root{
+  --tt-card-radius: 14px;
+  --tt-card-bg: #ffffff;
+  --tt-card-border: rgba(0,0,0,.10);
+  --tt-card-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --tt-card-bg: #2a2a2a;                 /* your dark tile colour */
+    --tt-card-border: rgba(255,255,255,.14);
+    --tt-card-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* Apply to: carousel slides, featured-media tiles, and generic research boxes */
+
+.feature-grid article.feature-card,
+.research-box{
+  background-color: var(--tt-card-bg) !important;
+  border: 1px solid var(--tt-card-border) !important;
+  border-radius: var(--tt-card-radius) !important;
+  box-shadow: var(--tt-card-shadow) !important;
+  overflow: hidden; /* clip hero images to the rounded corners */
+}
+
+/* Ensure inner wrappers don't “reset” the background */
+
+.feature-grid article.feature-card .feature-inner{
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Optional: a tiny hover lift on pointer devices */
+@media (hover:hover){
+  .carousel .slide:hover,
+  .feature-grid article.feature-card:hover,
+  .research-box:hover{
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  }
+}
+
+/* Keep overlay focus ring readable on dark */
+.feature-grid article.feature-card > .stretched-link:focus,
+.carousel .slide > .stretched-link:focus{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: var(--tt-card-radius);
+}
+
+</style>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "TrustTracker",
+  "alternateName": "UK–Japan TrustTracker",
+  "url": "https://trusttracker.org",
+  "description": "The UK–Japan TrustTracker programme monitors how public trust underpins progress toward the UN Sustainable Development Goals, focusing on governance, science, AI, and social cohesion.",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven D. Pickering",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/p/i/s.d.pickering/s.d.pickering.html"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1357-2994",
+      "https://www.linkedin.com/in/stevepickering/",
+      "https://twitter.com/sdpick"
+    ]
+  },
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "AISSR",
+      "url": "https://aissr.uva.nl/"
+    },
+    {
+      "@type": "Organization",
+      "name": "ESRC",
+      "url": "https://www.ukri.org/councils/esrc/"
+    },
+    {
+      "@type": "Organization",
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/"
+    }
+  ],
+  "keywords": ["trust", "public opinion", "UK", "Japan", "AI", "governance", "science", "comparative politics"],
+  "sameAs": [
+    "https://trusttracker.org",
+    "https://twitter.com/sdpick",
+    "https://www.linkedin.com/in/stevepickering/"
+  ]
+}
+</script>
+
+
+
+<style>
+.tt-skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-180%);background:#173b43;color:white!important;padding:12px 18px;border-radius:6px;font-weight:700}.tt-skip-link:focus{transform:none}
+:where(a,button,input,select,summary):focus-visible{outline:3px solid #8b63b6!important;outline-offset:3px}
+#ttOffcanvas[hidden],#ttOverlay[hidden],#ttMenuToggle[hidden]{display:none!important}
+.tt-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:24px;background:#e5e9e8;padding:10px 24px!important;font-size:16px;line-height:1.3;box-shadow:none}
+.tt-desktop-brand{font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#243b45!important;text-decoration:none}
+.tt-desktop-nav ul{display:flex!important;align-items:center;gap:1px;flex-wrap:wrap;list-style:none;width:auto;margin:0;padding:0;justify-content:center}.tt-desktop-nav ul li{display:block;width:auto;margin:0;padding:0}.tt-desktop-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:10px!important;margin:0!important;color:#08646a;text-decoration:none}.tt-desktop-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:7px}
+.tt-burger{display:none!important;background:#173b43;color:white;border:1px solid #ffffff70;box-shadow:0 2px 10px #122f3520}
+.tt-offcanvas{width:min(90vw,300px);max-height:calc(100dvh - 24px);height:auto!important;border-radius:14px;right:12px;margin-top:12px;bottom:auto!important;background:#f3f6f5!important;overflow-y:auto!important;display:flex;transition:none}
+.tt-offcanvas header{position:sticky;top:0;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px}.tt-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:10px;color:#173b43;border:1px solid #c7d3d2;background:transparent}.tt-close svg{width:22px;height:22px}
+.tt-offcanvas .tt-nav{background:transparent;padding:4px 12px 12px;overflow:visible}.tt-offcanvas .tt-nav ul{display:flex!important;flex-direction:column;margin:0;padding:0;list-style:none;gap:0}.tt-offcanvas .tt-nav li{display:block;margin:0;width:100%;padding:0}.tt-offcanvas .tt-nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:10px 12px;color:#173b43;border-radius:5px}.tt-offcanvas .tt-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:5px}.tt-offcanvas .tt-nav a:hover{background:#e0eae7}
+.tt-story nav{background:transparent;justify-content:flex-start}.tt-story .s-nav{gap:12px 26px}.tt-story .s-nav a,.tt-story .s-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.tt-story .s-plot:focus-visible{outline:3px solid #8b63b6;outline-offset:4px}
+.sdg-badges{flex-wrap:wrap!important}main{min-width:0}main :is(input,select){min-width:0}main :is(h1,h2,h3,p,a){overflow-wrap:break-word}main summary{min-height:44px;align-content:center}
+@media(max-width:1199px){.tt-desktop-nav{flex-wrap:wrap;gap:4px 12px;padding:10px 18px!important}.tt-desktop-nav ul{gap:0}.tt-desktop-nav ul a{padding:10px 8px!important}.tt-js .tt-desktop-nav{display:none!important}.tt-js .tt-burger:not([hidden]){display:inline-flex!important}.tt-offcanvas:not([hidden]){display:flex!important}.tt-overlay:not([hidden]){display:block!important}.tt-js main{padding-top:86px!important}}
+@media(min-width:1200px){.tt-offcanvas,.tt-overlay{display:none!important}.tt-burger{display:none!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32}.tt-desktop-brand,.tt-desktop-nav ul a{color:#b6e8e1!important}.tt-offcanvas{background:#182b32!important;color:#e6edf3;border-color:#365057}.tt-close{color:#e6edf3;border-color:#52656d}.tt-offcanvas .tt-nav a{color:#e6edf3}.tt-offcanvas .tt-nav a:hover,.tt-offcanvas .tt-nav a:focus{background:#24434a}.tt-story .s-card{background:var(--s-paper)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>.tt-support .research-box{padding:24px}.tt-support h2{font-size:1.4rem}.tt-support p{font-size:.85rem}.tt-support img{width:100%;max-width:600px;height:auto}.tt-support figure{margin-bottom:0}</style>
+<style>
+/* A stationary research identity; the existing menu behaviour is retained. */
+.tt-desktop-nav{justify-content:space-between;gap:28px;padding:14px max(24px,calc((100vw - 1200px)/2))!important;background:#f3f5f4;border-bottom:1px solid #d5e0de}
+.tt-desktop-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.15;min-height:48px}
+.tt-desktop-brand span{font-size:22px;letter-spacing:-.035em;font-weight:800}
+.tt-desktop-brand small{font-size:12px;font-weight:500;letter-spacing:.035em;color:#52656d}
+.tt-desktop-nav ul{flex-wrap:wrap;gap:0}.tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important;white-space:nowrap}
+@media(max-width:1199px){.tt-desktop-nav,.tt-js .tt-desktop-nav{display:flex!important;justify-content:flex-start;flex-wrap:wrap;padding:16px 20px!important;gap:12px}.tt-js .tt-desktop-nav ul{display:none!important}.tt-desktop-nav ul{flex-wrap:wrap}.tt-desktop-brand{margin-right:64px}.tt-burger{top:16px;right:20px}.tt-js main{padding-top:36px!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32;border-color:#365057}.tt-desktop-brand small{color:#b6c6cd}}
+
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<a class="tt-skip-link" href="#main-content">Skip to main content</a>
+<button id="ttMenuToggle" class="tt-burger" aria-controls="ttOffcanvas" aria-expanded="false" aria-label="Open site menu" hidden>
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ttOverlay" class="tt-overlay" hidden></div>
+<aside id="ttOffcanvas" class="tt-offcanvas" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" tabindex="-1" hidden inert>
+ <header><strong>TrustTracker</strong><button id="ttMenuClose" class="tt-close" aria-label="Close site menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <nav class="tt-nav" aria-label="Primary site navigation"><ul><li><a href="/trusttracker/index.html">Home</a></li><li><a href="/trusttracker/research.html">Research</a></li><li><a href="/trusttracker/publications.html">Publications</a></li><li><a href="/trusttracker/in_progress.html" aria-current="page">In progress</a></li><li><a href="/trusttracker/updates.html">Updates</a></li><li><a href="/trusttracker/media_main.html">Media</a></li><li><a href="/trusttracker/impact.html">Impact</a></li><li><a href="/trusttracker/archive.html">Survey archive</a></li><li><a href="/trusttracker/data.html">Data</a></li><li><a href="/trusttracker/about.html">About</a></li><li><a href="/trusttracker/events.html">Events</a></li><li><a href="/trusttracker/contact.html">Contact</a></li><li><a href="/trusttracker/ja/in_progress.html" data-tt-language lang="ja" hreflang="ja">日本語</a></li></ul></nav>
+</aside>
+<nav class="container-fluid tt-desktop-nav" aria-label="Primary site navigation"><a class="tt-desktop-brand" href="/trusttracker/index.html"><span>TrustTracker</span><small>Public trust research</small></a><ul><li><a href="/trusttracker/index.html">Home</a></li><li><a href="/trusttracker/research.html">Research</a></li><li><a href="/trusttracker/publications.html">Publications</a></li><li><a href="/trusttracker/in_progress.html" aria-current="page">In progress</a></li><li><a href="/trusttracker/updates.html">Updates</a></li><li><a href="/trusttracker/media_main.html">Media</a></li><li><a href="/trusttracker/impact.html">Impact</a></li><li><a href="/trusttracker/archive.html">Survey archive</a></li><li><a href="/trusttracker/data.html">Data</a></li><li><a href="/trusttracker/about.html">About</a></li><li><a href="/trusttracker/events.html">Events</a></li><li><a href="/trusttracker/contact.html">Contact</a></li><li><a href="/trusttracker/ja/in_progress.html" data-tt-language lang="ja" hreflang="ja">日本語</a></li></ul></nav>
+<style>
+.tt-research{--research-accent:#087985;--research-muted:#566373;--research-rule:#dce3e8;padding-top:2rem;padding-bottom:2rem;}
+.tt-research .research-eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:700;color:var(--research-accent);margin:0 0 .8rem;}
+.tt-research h1{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.035em;margin-bottom:1rem;}
+.tt-research .research-lead{max-width:46rem;font-size:1.05rem;line-height:1.65;margin-bottom:1.2rem;}
+.tt-research .research-context{font-size:.8rem;color:var(--research-muted);max-width:46rem;}
+.tt-research .research-tools{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.2fr) minmax(0,1fr);gap:.8rem;border-top:1px solid var(--research-rule);padding-top:1.5rem;margin-top:1.8rem;}
+.tt-research label{font-size:.75rem;font-weight:600;}
+.tt-research input,.tt-research select{margin-top:.35rem;margin-bottom:0;font-size:.85rem;height:3rem;}
+.tt-research .research-count{font-size:.8rem;color:var(--research-muted);margin:.8rem 0 1.3rem;}
+.tt-research .research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;}
+.tt-research .research-tile{display:flex;flex-direction:column;min-width:0;border:1px solid var(--tt-card-border);border-radius:12px;overflow:hidden;background:var(--tt-card-bg);box-shadow:var(--tt-card-shadow);scroll-margin-top:2rem;}
+.tt-research .research-photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;}
+.tt-research .research-body{display:flex;flex-direction:column;flex:1;padding:1.1rem;}
+.tt-research .research-kicker{font-size:.65rem;letter-spacing:.07em;text-transform:uppercase;color:var(--research-accent);font-weight:700;margin:0 0 .6rem;}
+.tt-research .research-tile h2{font-size:1.12rem;line-height:1.35;letter-spacing:-.015em;margin:0 0 .7rem;}.tt-research .research-tile h2 a{color:inherit;text-decoration:underline;text-decoration-color:var(--research-rule);text-underline-offset:.2em}.tt-research .research-tile h2 a:hover{color:var(--research-accent);text-decoration-color:currentColor}.tt-research .research-open{display:inline-block;font-size:.82rem;font-weight:600;margin-bottom:1rem;color:var(--research-accent)}
+.tt-research .research-question{font-size:.84rem;line-height:1.6;margin:0 0 1.3rem;}
+.tt-research .research-meta{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;border-top:1px solid var(--research-rule);padding-top:.9rem;margin-top:auto;font-size:.72rem;color:var(--research-muted);}
+.tt-research .research-stage{display:inline-block;padding:.2rem .5rem;border:1px solid var(--research-rule);border-radius:4px;font-size:.66rem;font-weight:600;line-height:1.6;}
+.tt-research .research-footer{display:grid;grid-template-columns:1fr 1fr;gap:2rem;border-top:1px solid var(--research-rule);margin-top:2.5rem;padding-top:1.5rem;}
+.tt-research .research-footer h2{font-size:1.2rem;}
+.tt-research .research-footer p{font-size:.9rem;}
+.tt-research .research-updated{font-size:.7rem;color:var(--research-muted);margin-top:1rem;}
+.tt-research [hidden]{display:none!important;}
+.tt-research :is(a,input,select):focus-visible{outline:3px solid #8861c4;outline-offset:3px;}
+.tt-research .research-tile:target{outline:3px solid var(--research-accent);outline-offset:4px;}
+@media(max-width:1023px){.tt-research{padding-top:4rem;}.tt-research .research-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.tt-research .research-tools{grid-template-columns:1fr 1fr;}.tt-research .research-search-label{grid-column:1/-1;}}
+@media(max-width:600px){.tt-research .research-grid,.tt-research .research-tools,.tt-research .research-footer{grid-template-columns:1fr;}.tt-research .research-tools{gap:.65rem;}}
+@media(prefers-color-scheme:dark){.tt-research{--research-accent:#73d5df;--research-muted:#b5c0ce;--research-rule:#3c4652;}}
+</style>
+<main id="main-content" tabindex="-1" class="container tt-research">
+<p class="research-eyebrow">TrustTracker / Research in progress</p>
+<h1>Where trust takes us next.</h1>
+<p class="research-lead">From public service broadcasting to health, work and international affairs, we’re exploring how trust shapes public attitudes in the UK and Japan. Discover a selection of our current working papers, chapters and developing studies. Select a project to explore its research questions and related work.</p>
+<p class="research-context">These projects are at different stages, from manuscript development to review. For completed research and findings, visit our <a href="/trusttracker/publications.html">Publications page</a>.</p>
+<div class="research-tools" id="research-tools" hidden>
+<label class="research-search-label" for="research-search">Search the projects<input id="research-search" type="search" placeholder="Try BBC, vaccination or working from home"></label>
+<label for="research-theme">Research theme<select id="research-theme"><option value="">All themes</option><option>AI &amp; technology</option><option>Health &amp; wellbeing</option><option>International affairs</option><option>Media &amp; information</option><option>Politics &amp; institutions</option><option>Work &amp; wellbeing</option></select></label>
+<label for="research-stage">Stage<select id="research-stage"><option value="">All stages</option><option>Under review</option><option>Submitted</option><option>In preparation</option><option>In development</option></select></label>
+</div>
+<p class="research-count" id="research-count" role="status" aria-live="polite">18 projects</p>
+<div class="research-grid" id="research-grid">
+<div class="research-tile" id="bbc_impartiality" data-project="bbc_impartiality">
+<img class="research-photo" src="/trusttracker/p/bbc_1000_815.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Media &amp; information</p><h2><a href="/trusttracker/in_progress--project-bbc_impartiality-35cbe47c.html">News impartiality: shared expectations, divided preferences</a></h2><p class="research-question">What do people expect from impartial news, and how do those expectations relate to funding preferences? A BBC conjoint study examines the public foundations of public service broadcasting.</p><a class="research-open" href="/trusttracker/in_progress--project-bbc_impartiality-35cbe47c.html" aria-label="Explore News impartiality: shared expectations, divided preferences">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>England</span></div></div>
+</div>
+<div class="research-tile" id="bbc_funding" data-project="bbc_funding">
+<img class="research-photo" src="/trusttracker/p/research_bbc_funding.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Media &amp; information</p><h2><a href="/trusttracker/in_progress--project-bbc_funding-599fa9e3.html">Paying for public service media in a platform age</a></h2><p class="research-question">How do legitimacy and perceived public value shape preferences for BBC funding reform? This study examines public attitudes towards financing public service media in a changing media landscape.</p><a class="research-open" href="/trusttracker/in_progress--project-bbc_funding-599fa9e3.html" aria-label="Explore Paying for public service media in a platform age">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">Submitted</span><span>UK</span></div></div>
+</div>
+<div class="research-tile" id="wfh_motivations" data-project="wfh_motivations">
+<img class="research-photo" src="/trusttracker/p/research_wfh_motivations.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Work &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-wfh_motivations-3a50e9e7.html">Why we work from home</a></h2><p class="research-question">What motivates people to work from home? A cross-national survey compares the reasons behind remote working in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-wfh_motivations-3a50e9e7.html" aria-label="Explore Why we work from home">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">Under review</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="personal_information" data-project="personal_information">
+<img class="research-photo" src="/trusttracker/p/research_personal_information.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">AI &amp; technology</p><h2><a href="/trusttracker/in_progress--project-personal_information-ff960452.html">When is personal information use acceptable?</a></h2><p class="research-question">Which policy packages make the use of personal information more acceptable? Experimental research compares public preferences in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-personal_information-ff960452.html" aria-label="Explore When is personal information use acceptable?">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">Under review</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="academic_freedom_chapter" data-project="academic_freedom_chapter">
+<img class="research-photo" src="/trusttracker/p/research_academic_freedom_chapter.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Politics &amp; institutions</p><h2><a href="/trusttracker/in_progress--project-academic_freedom_chapter-34a1e2e4.html">The public foundations of academic freedom</a></h2><p class="research-question">A handbook chapter examines public attitudes towards academic freedom, comparing its social and political foundations in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-academic_freedom_chapter-34a1e2e4.html" aria-label="Explore The public foundations of academic freedom">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">Submitted</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="health_systems_chapter" data-project="health_systems_chapter">
+<img class="research-photo" src="/trusttracker/p/nhs_ethnic_inequality.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-health_systems_chapter-66122ca6.html">Trust in national health systems</a></h2><p class="research-question">A comparative book chapter considers trust in medicine and public health through the experiences of the United Kingdom and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-health_systems_chapter-66122ca6.html" aria-label="Explore Trust in national health systems">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="cost_of_living" data-project="cost_of_living">
+<img class="research-photo" src="/trusttracker/p/price_inflation.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Politics &amp; institutions</p><h2><a href="/trusttracker/in_progress--project-cost_of_living-0cfa65ff.html">Political trust during the cost-of-living crisis</a></h2><p class="research-question">How do inflation, interest rates and evaluations of national government relate to political trust? This study examines public attitudes in England during the cost-of-living crisis.</p><a class="research-open" href="/trusttracker/in_progress--project-cost_of_living-0cfa65ff.html" aria-label="Explore Political trust during the cost-of-living crisis">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">Submitted</span><span>England</span></div></div>
+</div>
+<div class="research-tile" id="populism_vaccination" data-project="populism_vaccination">
+<img class="research-photo" src="/trusttracker/p/research_populism_vaccination.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-populism_vaccination-f12a0868.html">Populist support, medical trust and vaccination</a></h2><p class="research-question">How are populist party support and trust in medical doctors associated with COVID-19 vaccine uptake in Japan?</p><a class="research-open" href="/trusttracker/in_progress--project-populism_vaccination-f12a0868.html" aria-label="Explore Populist support, medical trust and vaccination">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>Japan</span></div></div>
+</div>
+<div class="research-tile" id="political_tolerance" data-project="political_tolerance">
+<img class="research-photo" src="/trusttracker/p/research_political_tolerance.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Politics &amp; institutions</p><h2><a href="/trusttracker/in_progress--project-political_tolerance-cdb9d7fb.html">Public expression without fear?</a></h2><p class="research-question">How do people approach political tolerance and conflict-related speech? This comparative study examines public opinion on freedom of expression in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-political_tolerance-cdb9d7fb.html" aria-label="Explore Public expression without fear?">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="distress_japan" data-project="distress_japan">
+<img class="research-photo" src="/trusttracker/p/research_distress_japan.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-distress_japan-c2a8df78.html">Psychological distress and the social foundations of trust</a></h2><p class="research-question">A study of psychological distress in Japan examines its relationships with social trust, media trust and political alignment.</p><a class="research-open" href="/trusttracker/in_progress--project-distress_japan-c2a8df78.html" aria-label="Explore Psychological distress and the social foundations of trust">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>Japan</span></div></div>
+</div>
+<div class="research-tile" id="depression_uk" data-project="depression_uk">
+<img class="research-photo" src="/trusttracker/p/research_depression_uk.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-depression_uk-16d875b8.html">Depression and trust</a></h2><p class="research-question">This project examines the relationship between depression and trust in the United Kingdom.</p><a class="research-open" href="/trusttracker/in_progress--project-depression_uk-16d875b8.html" aria-label="Explore Depression and trust">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>UK</span></div></div>
+</div>
+<div class="research-tile" id="strikes_japan" data-project="strikes_japan">
+<img class="research-photo" src="/trusttracker/p/research_strikes_japan.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Work &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-strikes_japan-831cc397.html">Public attitudes towards strikes in Japan</a></h2><p class="research-question">Drawing on a Japanese survey wave collected around prominent department-store strikes, this project examines public attitudes towards industrial action.</p><a class="research-open" href="/trusttracker/in_progress--project-strikes_japan-831cc397.html" aria-label="Explore Public attitudes towards strikes in Japan">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In preparation</span><span>Japan</span></div></div>
+</div>
+<div class="research-tile" id="ukraine" data-project="ukraine">
+<img class="research-photo" src="/trusttracker/p/research_ukraine.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">International affairs</p><h2><a href="/trusttracker/in_progress--project-ukraine-01c8268e.html">Trust and foreign-policy trade-offs</a></h2><p class="research-question">How are trust and ideology related to foreign-policy preferences concerning the war in Ukraine? Comparative research examines public opinion in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-ukraine-01c8268e.html" aria-label="Explore Trust and foreign-policy trade-offs">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="international_organisations" data-project="international_organisations">
+<img class="research-photo" src="/trusttracker/p/world_health_organization.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">International affairs</p><h2><a href="/trusttracker/in_progress--project-international_organisations-8e833640.html">Trust in the United Nations and WHO</a></h2><p class="research-question">A comparative working paper examines public trust in international organisations, focusing on the United Nations and World Health Organization in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-international_organisations-8e833640.html" aria-label="Explore Trust in the United Nations and WHO">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="voter_personality" data-project="voter_personality">
+<img class="research-photo" src="/trusttracker/p/research_voter_personality.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Politics &amp; institutions</p><h2><a href="/trusttracker/in_progress--project-voter_personality-f2cdbf77.html">The personal side of politics</a></h2><p class="research-question">How does voter personality relate to evaluations of political candidates? This study compares the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-voter_personality-f2cdbf77.html" aria-label="Explore The personal side of politics">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="mandates_choice" data-project="mandates_choice">
+<img class="research-photo" src="/trusttracker/p/facemasks.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-mandates_choice-be28009b.html">From mandates to personal choice</a></h2><p class="research-question">This project explores the relationship between public policy, mandates and personal choice in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-mandates_choice-be28009b.html" aria-label="Explore From mandates to personal choice">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>UK &amp; Japan</span></div></div>
+</div>
+<div class="research-tile" id="vaccine_okinawa" data-project="vaccine_okinawa">
+<img class="research-photo" src="/trusttracker/p/okinawa_low_vaccinations.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">Health &amp; wellbeing</p><h2><a href="/trusttracker/in_progress--project-vaccine_okinawa-5132f12b.html">Vaccination and regional inequalities in Okinawa</a></h2><p class="research-question">What helps explain regional differences in COVID-19 vaccination? Research on Okinawa examines structural barriers alongside public trust and attitudes.</p><a class="research-open" href="/trusttracker/in_progress--project-vaccine_okinawa-5132f12b.html" aria-label="Explore Vaccination and regional inequalities in Okinawa">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>Japan</span></div></div>
+</div>
+<div class="research-tile" id="peacekeeping" data-project="peacekeeping">
+<img class="research-photo" src="/trusttracker/p/js_hyuga.jpg" alt="" loading="lazy" width="800" height="450">
+<div class="research-body"><p class="research-kicker">International affairs</p><h2><a href="/trusttracker/in_progress--project-peacekeeping-94139b77.html">Peacekeeping by any other name</a></h2><p class="research-question">A conjoint experiment examines public support for participation in international missions, comparing preferences in the UK and Japan.</p><a class="research-open" href="/trusttracker/in_progress--project-peacekeeping-94139b77.html" aria-label="Explore Peacekeeping by any other name">Explore project &rarr;</a><div class="research-meta"><span class="research-stage">In development</span><span>UK &amp; Japan</span></div></div>
+</div>
+</div>
+<p id="research-empty" hidden>No projects match those filters. Try a broader search or select “All themes” and “All stages”.</p>
+<noscript><p>All projects are listed above. Enable JavaScript to search and filter.</p></noscript>
+<div class="research-footer"><div><h2>Interested in working together?</h2><p>We welcome conversations about our research, comparative survey work and potential collaborations. <a href="/trusttracker/contact.html">Get in touch with the team &rarr;</a></p></div><div><h2>Explore the evidence</h2><p>Read our <a href="/trusttracker/publications.html">published findings</a> or browse the <a href="/trusttracker/data.html">data and replication materials</a> behind completed studies.</p></div></div>
+<details id="photo-credits" style="margin-top:1.5rem;font-size:.75rem"><summary>Photo credits</summary><p>Photographs are illustrative. People pictured are not study participants.</p><ul>
+<li>Paying for public service media in a platform age: <a href="https://commons.wikimedia.org/wiki/File:Woman_sitting_on_a_couch_watching_television_while_covered_with_a_blanket.jpg">Shixart1985</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Resized and cropped for display.</li>
+<li>Why we work from home: <a href="https://commons.wikimedia.org/wiki/File:Home-office-336377.jpg">By Free-Photos from Pixabay</a> &middot; <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>. Resized and cropped for display.</li>
+<li>When is personal information use acceptable?: <a href="https://commons.wikimedia.org/wiki/File:Lock_it_down_(4040440).jpeg">U.S. Air Force image by Tech. Sgt. David Salanitri</a> &middot; <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain">Public domain</a>. Resized and cropped for display.</li>
+<li>The public foundations of academic freedom: <a href="https://commons.wikimedia.org/wiki/File:Waseda_University_-_Okuma_auditorium_and_Okuma_tower.JPG">XIIIfromTOKYO</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. Resized and cropped for display.</li>
+<li>Populist support, medical trust and vaccination: <a href="https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg">United States Census</a> &middot; <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain">Public domain</a>. Resized and cropped for display.</li>
+<li>Public expression without fear?: <a href="https://commons.wikimedia.org/wiki/File:Studio_Microphones_on_Stand_(51877280903).jpg">Dejan Krsmanovic</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Resized and cropped for display.</li>
+<li>Psychological distress and the social foundations of trust: <a href="https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_(53084067820).jpg">Dick Thomas Johnson from Tokyo, Japan</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Resized and cropped for display.</li>
+<li>Depression and trust: <a href="https://commons.wikimedia.org/wiki/File:Empty_benches_in_the_snow_-_geograph.org.uk_-_1625361.jpg">David Hawgood</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>. Resized and cropped for display.</li>
+<li>Public attitudes towards strikes in Japan: <a href="https://commons.wikimedia.org/wiki/File:Seibu-Department-Store-Ikebukuro-01.jpg">Rs1421</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>. Resized and cropped for display.</li>
+<li>Trust and foreign-policy trade-offs: <a href="https://commons.wikimedia.org/wiki/File:Flying_the_Flag_(53873530121).jpg">Pete from Liverpool, UK</a> &middot; <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>. Resized and cropped for display.</li>
+<li>The personal side of politics: <a href="https://commons.wikimedia.org/wiki/File:North_East_Somerset_constituency_2019_general_election_count.jpg">Rwendland</a> &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>. Resized and cropped for display.</li>
+</ul></details>
+<p class="research-updated">Project overview reviewed 9 December 2026.</p>
+</main>
+<script>
+(()=>{'use strict';const projects=[{"paper_id":"48","id":"bbc_impartiality","title":"News impartiality: shared expectations, divided preferences","theme":"Media \u0026 information","country":"England","stage":"In preparation","image":"p\/bbc_1000_815.jpg","summary":"What do people expect from impartial news, and how do those expectations relate to funding preferences? A BBC conjoint study examines the public foundations of public service broadcasting.","featured":true,"rank":0,"working_title":"Shared Expectations, Divided Preferences: News Impartiality and Funding in Public Service Broadcasting"},{"paper_id":"49","id":"bbc_funding","title":"Paying for public service media in a platform age","theme":"Media \u0026 information","country":"UK","stage":"Submitted","image":"p\/research_bbc_funding.jpg","summary":"How do legitimacy and perceived public value shape preferences for BBC funding reform? This study examines public attitudes towards financing public service media in a changing media landscape.","featured":true,"rank":1,"working_title":"Beyond BBC Approval: Public Preferences over Funding and Institutional Reform","image_credit":{"author":"Shixart1985","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Woman_sitting_on_a_couch_watching_television_while_covered_with_a_blanket.jpg","license":"CC BY 2.0","license_url":"https:\/\/creativecommons.org\/licenses\/by\/2.0","original_title":"File:Woman sitting on a couch watching television while covered with a blanket.jpg"}},{"paper_id":"22","id":"wfh_motivations","title":"Why we work from home","theme":"Work \u0026 wellbeing","country":"UK \u0026 Japan","stage":"Under review","image":"p\/research_wfh_motivations.jpg","summary":"What motivates people to work from home? A cross-national survey compares the reasons behind remote working in the UK and Japan.","featured":false,"rank":2,"working_title":"Why We Work from Home: A Cross-National Survey of Remote Work Motivations in the UK and Japan","image_credit":{"author":"By Free-Photos from Pixabay","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Home-office-336377.jpg","license":"CC0","license_url":"http:\/\/creativecommons.org\/publicdomain\/zero\/1.0\/deed.en","original_title":"File:Home-office-336377.jpg"}},{"paper_id":"28","id":"personal_information","title":"When is personal information use acceptable?","theme":"AI \u0026 technology","country":"UK \u0026 Japan","stage":"Under review","image":"p\/research_personal_information.jpg","summary":"Which policy packages make the use of personal information more acceptable? Experimental research compares public preferences in the UK and Japan.","featured":false,"rank":3,"working_title":"Policy Packages and Public Acceptance of Personal Information Use: Experimental Evidence from the United Kingdom and Japan","image_credit":{"author":"U.S. Air Force image by Tech. Sgt. David Salanitri","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Lock_it_down_(4040440).jpeg","license":"Public domain","license_url":"https:\/\/commons.wikimedia.org\/wiki\/Commons:Public_domain","original_title":"File:Lock it down (4040440).jpeg"}},{"paper_id":"38","id":"academic_freedom_chapter","title":"The public foundations of academic freedom","theme":"Politics \u0026 institutions","country":"UK \u0026 Japan","stage":"Submitted","image":"p\/research_academic_freedom_chapter.jpg","summary":"A handbook chapter examines public attitudes towards academic freedom, comparing its social and political foundations in the UK and Japan.","featured":false,"rank":4,"working_title":"The Public Foundations of Academic Freedom: Comparing the United Kingdom and Japan","image_credit":{"author":"XIIIfromTOKYO","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Waseda_University_-_Okuma_auditorium_and_Okuma_tower.JPG","license":"CC BY-SA 3.0","license_url":"https:\/\/creativecommons.org\/licenses\/by-sa\/3.0","original_title":"File:Waseda University - Okuma auditorium and Okuma tower.JPG"}},{"paper_id":"24","id":"health_systems_chapter","title":"Trust in national health systems","theme":"Health \u0026 wellbeing","country":"UK \u0026 Japan","stage":"In preparation","image":"p\/nhs_ethnic_inequality.jpg","summary":"A comparative book chapter considers trust in medicine and public health through the experiences of the United Kingdom and Japan.","featured":false,"rank":5,"working_title":"National Health Systems: Comparative Insights from the United Kingdom and Japan"},{"paper_id":"25","id":"cost_of_living","title":"Political trust during the cost-of-living crisis","theme":"Politics \u0026 institutions","country":"England","stage":"Submitted","image":"p\/price_inflation.jpg","summary":"How do inflation, interest rates and evaluations of national government relate to political trust? This study examines public attitudes in England during the cost-of-living crisis.","featured":false,"rank":6,"working_title":"Political Trust in England during the Cost-of-Living Crisis: Inflation, Interest Rates and Evaluations of National Government"},{"paper_id":"29","id":"populism_vaccination","title":"Populist support, medical trust and vaccination","theme":"Health \u0026 wellbeing","country":"Japan","stage":"In preparation","image":"p\/research_populism_vaccination.jpg","summary":"How are populist party support and trust in medical doctors associated with COVID-19 vaccine uptake in Japan?","featured":false,"rank":8,"working_title":"Populist Party Support, Medical Trust and COVID-19 Vaccine Uptake in Japan","image_credit":{"author":"United States Census","source":"https:\/\/commons.wikimedia.org\/wiki\/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg","license":"Public domain","license_url":"https:\/\/commons.wikimedia.org\/wiki\/Commons:Public_domain","original_title":"File:COVID-19 Vaccine vial and syringe - US Census.jpg"}},{"paper_id":"34","id":"political_tolerance","title":"Public expression without fear?","theme":"Politics \u0026 institutions","country":"UK \u0026 Japan","stage":"In preparation","image":"p\/research_political_tolerance.jpg","summary":"How do people approach political tolerance and conflict-related speech? This comparative study examines public opinion on freedom of expression in the UK and Japan.","featured":false,"rank":9,"working_title":"Public Expression Without Fear? Conflict-related Speech, Political Tolerance, and Public Opinion in the UK and Japan","image_credit":{"author":"Dejan Krsmanovic","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Studio_Microphones_on_Stand_(51877280903).jpg","license":"CC BY 2.0","license_url":"https:\/\/creativecommons.org\/licenses\/by\/2.0","original_title":"File:Studio Microphones on Stand (51877280903).jpg"}},{"paper_id":"40","id":"distress_japan","title":"Psychological distress and the social foundations of trust","theme":"Health \u0026 wellbeing","country":"Japan","stage":"In preparation","image":"p\/research_distress_japan.jpg","summary":"A study of psychological distress in Japan examines its relationships with social trust, media trust and political alignment.","featured":false,"rank":10,"working_title":"Psychological Distress in a Dominant-Party Democracy: Social Trust, Media Trust, and Political Alignment in Japan","image_credit":{"author":"Dick Thomas Johnson from Tokyo, Japan","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Shibuya_Crossing_(53084067820).jpg","license":"CC BY 2.0","license_url":"https:\/\/creativecommons.org\/licenses\/by\/2.0","original_title":"File:Shibuya Crossing (53084067820).jpg"}},{"paper_id":"46","id":"depression_uk","title":"Depression and trust","theme":"Health \u0026 wellbeing","country":"UK","stage":"In preparation","image":"p\/research_depression_uk.jpg","summary":"This project examines the relationship between depression and trust in the United Kingdom.","featured":false,"rank":11,"working_title":"Depression and trust - UK","image_credit":{"author":"David Hawgood","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Empty_benches_in_the_snow_-_geograph.org.uk_-_1625361.jpg","license":"CC BY-SA 2.0","license_url":"https:\/\/creativecommons.org\/licenses\/by-sa\/2.0","original_title":"File:Empty benches in the snow - geograph.org.uk - 1625361.jpg"}},{"paper_id":"47","id":"strikes_japan","title":"Public attitudes towards strikes in Japan","theme":"Work \u0026 wellbeing","country":"Japan","stage":"In preparation","image":"p\/research_strikes_japan.jpg","summary":"Drawing on a Japanese survey wave collected around prominent department-store strikes, this project examines public attitudes towards industrial action.","featured":false,"rank":12,"working_title":"Strikes - Japan","image_credit":{"author":"Rs1421","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Seibu-Department-Store-Ikebukuro-01.jpg","license":"CC BY-SA 3.0","license_url":"https:\/\/creativecommons.org\/licenses\/by-sa\/3.0","original_title":"File:Seibu-Department-Store-Ikebukuro-01.jpg"}},{"paper_id":"27","id":"ukraine","title":"Trust and foreign-policy trade-offs","theme":"International affairs","country":"UK \u0026 Japan","stage":"In development","image":"p\/research_ukraine.jpg","summary":"How are trust and ideology related to foreign-policy preferences concerning the war in Ukraine? Comparative research examines public opinion in the UK and Japan.","featured":false,"rank":13,"working_title":"Trust, Ideology, and Trade-offs in Foreign Policy: Insights from Public Opinion in the UK and Japan Regarding the Ukrainian War","image_credit":{"author":"Pete from Liverpool, UK","source":"https:\/\/commons.wikimedia.org\/wiki\/File:Flying_the_Flag_(53873530121).jpg","license":"CC BY 2.0","license_url":"https:\/\/creativecommons.org\/licenses\/by\/2.0","original_title":"File:Flying the Flag (53873530121).jpg"}},{"paper_id":"30","id":"international_organisations","title":"Trust in the United Nations and WHO","theme":"International affairs","country":"UK \u0026 Japan","stage":"In development","image":"p\/world_health_organization.jpg","summary":"A comparative working paper examines public trust in international organisations, focusing on the United Nations and World Health Organization in the UK and Japan.","featured":false,"rank":14,"working_title":"Trust in International Organisations: A Comparative Study of the UN and WHO in the UK and Japan"},{"paper_id":"31","id":"voter_personality","title":"The personal side of politics","theme":"Politics \u0026 institutions","country":"UK \u0026 Japan","stage":"In development","image":"p\/research_voter_personality.jpg","summary":"How does voter personality relate to evaluations of political candidates? This study compares the UK and Japan.","featured":false,"rank":15,"working_title":"The Personal Side of Politics: Voter Personality and Candidate Evaluations in the UK and Japan","image_credit":{"author":"Rwendland","source":"https:\/\/commons.wikimedia.org\/wiki\/File:North_East_Somerset_constituency_2019_general_election_count.jpg","license":"CC BY-SA 4.0","license_url":"https:\/\/creativecommons.org\/licenses\/by-sa\/4.0","original_title":"File:North East Somerset constituency 2019 general election count.jpg"}},{"paper_id":"32","id":"mandates_choice","title":"From mandates to personal choice","theme":"Health \u0026 wellbeing","country":"UK \u0026 Japan","stage":"In development","image":"p\/facemasks.jpg","summary":"This project explores the relationship between public policy, mandates and personal choice in the UK and Japan.","featured":false,"rank":16,"working_title":"From Mandates to Personal Choice"},{"paper_id":"33","id":"vaccine_okinawa","title":"Vaccination and regional inequalities in Okinawa","theme":"Health \u0026 wellbeing","country":"Japan","stage":"In development","image":"p\/okinawa_low_vaccinations.jpg","summary":"What helps explain regional differences in COVID-19 vaccination? Research on Okinawa examines structural barriers alongside public trust and attitudes.","featured":false,"rank":17,"working_title":"Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture"},{"paper_id":"35","id":"peacekeeping","title":"Peacekeeping by any other name","theme":"International affairs","country":"UK \u0026 Japan","stage":"In development","image":"p\/js_hyuga.jpg","summary":"A conjoint experiment examines public support for participation in international missions, comparing preferences in the UK and Japan.","featured":false,"rank":18,"working_title":"Peacekeeping by any other name: A conjoint experiment evaluating support for participation in missions"}];const search=document.getElementById('research-search'),theme=document.getElementById('research-theme'),stage=document.getElementById('research-stage');const cards=new Map([...document.getElementById('research-grid').children].map(c=>[c.dataset.project,c]));function render(){const query=search.value.trim().toLocaleLowerCase();let count=0;for(const p of projects){const show=(!theme.value||p.theme===theme.value)&&(!stage.value||p.stage===stage.value)&&[p.title,p.working_title,p.summary,p.theme,p.country,p.stage].join(' ').toLocaleLowerCase().includes(query);cards.get(p.id).hidden=!show;if(show)count++;}document.getElementById('research-count').textContent=count===projects.length?projects.length+' projects':count+' of '+projects.length+' projects';document.getElementById('research-empty').hidden=count!==0;}search.addEventListener('input',render);theme.addEventListener('change',render);stage.addEventListener('change',render);document.getElementById('research-tools').hidden=false;render();})();
+</script>
+    <section class="container tt-support"> 
+        <div class="research-box">
+            
+                    <style>
+      @media (prefers-color-scheme: dark) {
+        .research-box h2 {
+          color: #ffffff !important;
+        }
+      }
+    </style>
+                    <h2 class="minSpace">Research support</h2>
+                
+                <p>The original TrustTracker research programme was supported by the <a href="https://www.jsps.go.jp/j-bottom/03_i_jyoukyou.html" target="_jsps">Japan Society for the Promotion of Science (JSPS, grant reference JPJSJRP 20211704)</a> and the <a href="https://www.ukri.org/news/uk-japanese-collaboration-to-address-covid-19-challenges/" target="_ukri">UK Research and Innovation's Economic and Social Research Council (UKRI-ESRC, grant reference ES/W011913/1)</a>.</p>                <div class="grid">
+                    <figure>
+					<picture>
+  <!-- dark mode version -->
+  <source srcset="/trusttracker/p/joint_logo_inv.png" media="(prefers-color-scheme: dark)">
+  <!-- default (light mode) -->
+  <img src="/trusttracker/p/joint_logo.png" alt="JSPS and UKRI/ ESRC logos">
+</picture>
+                    </figure>
+                </div>
+            
+        </div>
+    </section>
+    <footer class="container">
+        <small><a href="/trusttracker/updates.html">A question of trust</a> · <a href="/trusttracker/feed.xml">Subscribe via RSS</a> · <a href="/trusttracker/privacy.html">Privacy Policy and GDPR Statement</a></small>    </footer>
+	
+	<script>
+document.querySelectorAll("[data-tt-language]").forEach(a=>{if(location.hash)a.hash=location.hash;});
+(()=>{
+ const toggle=document.getElementById('ttMenuToggle'),close=document.getElementById('ttMenuClose'),panel=document.getElementById('ttOffcanvas'),overlay=document.getElementById('ttOverlay');
+ if(!toggle||!close||!panel||!overlay)return;
+ let previous=null,background=[];
+ const focusable=()=>[...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+ function openMenu(){
+  if(!panel.hidden)return;previous=document.activeElement;panel.hidden=false;panel.inert=false;overlay.hidden=false;panel.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('tt-lock');toggle.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');
+  background=[...document.body.children].filter(el=>el!==panel&&el!==overlay&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);background.forEach(([el])=>el.inert=true);close.focus();
+ }
+ function closeMenu(restore=true){
+  if(panel.hidden)return;background.forEach(([el,value])=>el.inert=value);background=[];panel.classList.remove('is-open');overlay.classList.remove('is-open');panel.hidden=true;panel.inert=true;overlay.hidden=true;document.body.classList.remove('tt-lock');toggle.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');if(restore&&previous&&previous.isConnected)previous.focus();
+ }
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',()=>closeMenu());overlay.addEventListener('click',()=>closeMenu());
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}if(e.key==='Tab'){const items=focusable(),first=items[0],last=items[items.length-1];if(!items.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target))close.focus()});
+ window.matchMedia('(min-width:1200px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
+ toggle.hidden=false;document.documentElement.classList.add('tt-js');
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TrustTracker//Workshop//EN
+CALSCALE:GREGORIAN
+
+BEGIN:VEVENT
+UID:event001@trusttracker.org
+DTSTAMP:20250113T030000Z
+DTSTART:20250123T040000Z
+DTEND:20250123T040500Z
+SUMMARY:Opening remarks
+DESCRIPTION:Opening remarks to start the workshop.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event002@trusttracker.org
+DTSTAMP:20250113T040500Z
+DTSTART:20250123T040500Z
+DTEND:20250123T044500Z
+SUMMARY:Balancing Accountability and Technological Efficiency
+DESCRIPTION:Yosuke Sunahara discusses public perceptions of government use of algorithms.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event003@trusttracker.org
+DTSTAMP:20250113T044500Z
+DTSTART:20250123T044500Z
+DTEND:20250123T052500Z
+SUMMARY:Structural obstacles to vaccine roll-out: Lessons from Okinawa
+DESCRIPTION:Steve Pickering, Yuki Yanai, and Martin Hansen discuss vaccine roll-out lessons from Okinawa.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event004@trusttracker.org
+DTSTAMP:20250113T052500Z
+DTSTART:20250123T052500Z
+DTEND:20250123T060500Z
+SUMMARY:Power to the People
+DESCRIPTION:Thomas Scotto measures public opinion on smart meters and the future of energy consumption.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event005@trusttracker.org
+DTSTAMP:20250113T060500Z
+DTSTART:20250123T060500Z
+DTEND:20250123T062000Z
+SUMMARY:Break
+DESCRIPTION:Take a break.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event006@trusttracker.org
+DTSTAMP:20250113T062000Z
+DTSTART:20250123T062000Z
+DTEND:20250123T070000Z
+SUMMARY:Public attitudes towards health-related data
+DESCRIPTION:Dorothy Yen discusses attitudes towards disclosing personal and anonymous health-related data.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event007@trusttracker.org
+DTSTAMP:20250113T070000Z
+DTSTART:20250123T070000Z
+DTEND:20250123T074000Z
+SUMMARY:Defence spending: a conjoint analysis
+DESCRIPTION:Thomas Scotto and Jason Reifler present a conjoint analysis on defence spending.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:event008@trusttracker.org
+DTSTAMP:20250113T074000Z
+DTSTART:20250123T074000Z
+DTEND:20250123T074500Z
+SUMMARY:Concluding remarks
+DESCRIPTION:Closing remarks to conclude the workshop.
+LOCATION:Waseda University, Japan
+END:VEVENT
+
+END:VCALENDAR

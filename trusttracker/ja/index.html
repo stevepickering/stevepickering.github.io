@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+
+
+<style>
+  .altmetric-embed { float: right; text-align: right; }
+
+  /* Fade-in for appended items */
+  .tt-fade { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .tt-fade.tt-in { opacity: 1; transform: none; }
+
+  /* Infinite feed layout under the main tile */
+  .tt-feed { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tt-sentinel { height: 40px; }
+
+  /* Make sure nested research boxes don't double shadows (if you use inner shadows elsewhere) */
+  .research-box.no-inner-shadow { box-shadow: none !important; }
+  
+/* Intro text */
+.sdg-intro {
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Container */
+.sdg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Badge itself */
+.sdg-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Icon image only */
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border-radius: 0;   /* removes any rounding or blue box */
+  box-shadow: none;
+}
+
+/* Hide tooltip bubble + text span entirely */
+.sdg-badge .tip {
+  display: none;
+}
+
+/* Force SDG badges to display inline on one line */
+.sdg-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sdg-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+
+
+
+</style>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script>
+  // Defensive: if Altmetric loaded before DOM ready, try a gentle init.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (typeof window._altmetric_embed_init === 'function') {
+      try { window._altmetric_embed_init(); } catch(e){}
+    }
+  });
+</script>
+
+<style>
+/* Some versions of the condensed legend omit the text inset for Mendeley.
+   Only apply the measured correction to the text, not the colour swatch. */
+.altmetric-embed .tt-altmetric-label-inset {
+  display: inline-block;
+  margin-left: var(--tt-altmetric-inset, 0px) !important;
+  white-space: nowrap;
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function textRect(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  }
+  function alignMendeley(badge) {
+    if (badge.querySelector('.tt-altmetric-label-inset')) return;
+    var walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+    var labels = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue.trim();
+      if (!/^(?:News|Blogs?|X|Twitter|Reddit|Bluesky|Facebook|Wikipedia|Policy|Video|Mendeley|LinkedIn|F1000|Peer review|Patents?|Research highlights|Weibo|Threads)(?:\s*\(|\s*$)/i.test(text)) continue;
+      var rect = textRect(node);
+      if (rect.width && rect.height) labels.push({node:node, text:text, rect:rect});
+    }
+    var target = labels.find(function (item) {return /^Mendeley\b/i.test(item.text);});
+    if (!target) return;
+    // Compare with the neighbouring visible legend labels, rather than assuming
+    // a specific vendor-generated class name, font size or swatch width.
+    var peers = labels.filter(function (item) {
+      return item !== target && Math.abs(item.rect.top - target.rect.top) > 2
+        && Math.abs(item.rect.left - target.rect.left) <= 48;
+    }).sort(function (a,b) {
+      return Math.abs(a.rect.top-target.rect.top)-Math.abs(b.rect.top-target.rect.top);
+    });
+    if (!peers.length) return;
+    var delta = peers[0].rect.left - target.rect.left;
+    if (delta < 3 || delta > 40) return;
+    var span = document.createElement('span');
+    span.className = 'tt-altmetric-label-inset';
+    span.style.setProperty('--tt-altmetric-inset', Math.ceil(delta) + 'px');
+    var text = target.node;
+    text.parentNode.insertBefore(span,text);
+    span.appendChild(text);
+  }
+  function start() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        document.querySelectorAll('.altmetric-embed').forEach(alignMendeley);
+      });
+    }
+    // The provider injects the badges asynchronously; also handle new tiles.
+    new MutationObserver(function (records) {
+      if (records.some(function (record) {
+        var el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (el && el.closest('.altmetric-embed')) return true;
+        return Array.from(record.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.altmetric-embed') || n.querySelector('.altmetric-embed'));
+        });
+      })) schedule();
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('load',schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+}());
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sdpick">
+    <meta name="twitter:title" content="日本と英国の信頼を研究する | TrustTracker">
+    <meta name="twitter:description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta name="twitter:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta name="description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="日本と英国の信頼を研究する | TrustTracker">
+    <meta property="og:description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta property="og:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta property="og:url" content="https://trusttracker.org/ja/">
+    <meta property="og:site_name" content="TrustTracker">
+    <link rel="canonical" href="https://trusttracker.org/ja/">
+    <link rel="stylesheet" href="/trusttracker/pico.min.css">
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/"><link rel="stylesheet" href="/trusttracker/inc/editorial.css"><link rel="stylesheet" href="/trusttracker/ja/site.css">    <title>日本と英国の信頼を研究する | TrustTracker</title>
+<style>
+:root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
+body a{color:var(--link)}body a:hover{color:var(--link-hover)}
+@media(prefers-color-scheme:dark){:root{--page-bg:#10191e;--text:#e6edf3;--card-bg:#182b32;--card-border:#365057;--muted:#b6c6cd;--link:#8fd1cb;--link-hover:#b6e8e1;--primary:#8fd1cb;--primary-hover:#b6e8e1}html,body{background:#10191e;color:#e6edf3}}
+</style>
+	
+ 
+
+<link rel="icon" type="image/x-icon" href="/trusttracker/favicon.ico">
+
+<!-- Analytics disabled on parallel preview; production source is unchanged. -->
+
+
+<style>
+  .responsive-iframe {
+    float: right; /* Floats the iframe to the right */
+    width: 50%; /* Sets the width to 50% of the container */
+    margin: 20px; /* Adds space around the iframe */
+    height: auto; /* Adjust the height automatically */
+    aspect-ratio: 16 / 9; /* Maintains a 16:9 aspect ratio */
+  }
+
+
+</style>
+
+<style>
+  /* OpenAlex citation pill — stacked neatly below Altmetric donut */
+  .oa-cites {
+    display: block;          /* force new line */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+	margin-left: 8px;
+    float: right;            /* align right edge */
+    clear: right;            /* push below Altmetric donut */
+    text-align: right;
+    white-space: nowrap;
+  }
+  .oa-cites a { text-decoration: none; }
+</style>
+
+<script>
+(function () {
+  const MAILTO = "s.d.pickering@uva.nl";       // <- set this
+  const MAX_RPS = 8;                         // under OpenAlex limit
+  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;  // 24h
+
+  // --- utils ---
+  const norm = s => String(s||"").trim().toLowerCase();
+  const key  = doi => "oa:" + doi;
+  const getCache = doi => {
+    try {
+      const j = localStorage.getItem(key(doi));
+      if (!j) return null;
+      const { t, v } = JSON.parse(j);
+      return (Date.now() - t < CACHE_TTL_MS) ? v : null;
+    } catch { return null; }
+  };
+  const setCache = (doi, v) => {
+    try { localStorage.setItem(key(doi), JSON.stringify({ t: Date.now(), v })); } catch {}
+  };
+
+  // --- throttle (token bucket) ---
+  let tokens = MAX_RPS;
+  setInterval(() => { tokens = MAX_RPS; }, 1000);
+  const throttle = fn =>
+    new Promise((resolve, reject) => {
+      (function tick(){
+        if (tokens > 0) { tokens--; fn().then(resolve, reject); }
+        else setTimeout(tick, 120);
+      })();
+    });
+
+  async function fetchOpenAlex(doi) {
+    const url = `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,cited_by_count${MAILTO?`&mailto=${encodeURIComponent(MAILTO)}`:''}`;
+    let delay = 400;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await throttle(() => fetch(url, { mode: "cors" }));
+        if (r.status === 404) return null;                         // not in OpenAlex
+        if (r.status === 429 || r.status === 503) {                // backoff + retry
+          const ra = parseInt(r.headers.get("Retry-After")||"0",10);
+          await new Promise(res => setTimeout(res, ra ? ra*1000 : delay));
+          delay *= 2; continue;
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      } catch {
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+    throw new Error("OpenAlex failed after retries");
+  }
+
+  function paint(el, n, id) {
+    if (n == null) { el.textContent = "被引用数: —"; return; }
+    if (id) {
+      const a = document.createElement("a");
+      a.href = id; a.target = "_blank"; a.rel = "noopener";
+      a.title = "Citations via OpenAlex";
+      a.textContent = "被引用数: " + n;
+      el.replaceChildren(a);
+    } else {
+      el.textContent = "被引用数: " + n;
+    }
+  }
+
+  async function loadDoi(doi, targets) {
+    // cache first
+    const cached = getCache(doi);
+    if (cached) {
+      targets.forEach(t => paint(t, cached.cited_by_count, cached.id));
+      return;
+    }
+    try {
+      const data = await fetchOpenAlex(doi);
+      if (!data) { targets.forEach(t => t.textContent = "被引用数: —"); return; }
+      const val = { id: data.id || null, cited_by_count: (typeof data.cited_by_count === "number" ? data.cited_by_count : null) };
+      setCache(doi, val);
+      targets.forEach(t => paint(t, val.cited_by_count, val.id));
+    } catch {
+      targets.forEach(t => t.textContent = "被引用数: —");
+    }
+  }
+
+  function init() {
+    // gather nodes once; set placeholders
+    const nodes = Array.from(document.querySelectorAll('[data-openalex-doi]:not([data-oa-processed])'));
+    if (!nodes.length) return;
+
+    // mark processed + placeholder
+    nodes.forEach(el => { el.setAttribute("data-oa-processed", "1"); el.textContent = "被引用数: …"; });
+
+    // group by DOI to de-dupe
+    const groups = new Map();
+    for (const el of nodes) {
+      const doi = norm(el.getAttribute("data-openalex-doi"));
+      if (!doi) { el.textContent = "被引用数: —"; continue; }
+      if (!groups.has(doi)) groups.set(doi, []);
+      groups.get(doi).push(el);
+    }
+
+    // kick off lookups (throttled internally)
+    groups.forEach((targets, doi) => loadDoi(doi, targets));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style>
+  /* ===== Off-canvas navigation (scoped to tt-*) ===== */
+
+  /* Burger button (fixed, top-right) */
+  .tt-burger{
+    position: fixed; top: 14px; right: 14px;
+    z-index: 1100;
+    width: 52px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px;
+    background: #0f172a; color: #fff; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  /* --- Burger transparency & hover --- */
+.tt-burger {
+  background: rgba(15, 23, 42, 0.2);   /* same colour, 80% opacity */
+  backdrop-filter: blur(1px);          /* optional: softens what’s behind */
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tt-burger:hover,
+.tt-burger:focus {
+  background: rgba(15, 23, 42, 1.0);   /* fully opaque when hovered/focused */
+  box-shadow: 0 2px 14px rgba(0,0,0,.25);
+}
+
+  .tt-burger:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-burger svg{ width: 22px; height: 22px; }
+
+  /* Optional tiny brand (doesn't occupy a row) */
+  .tt-brand{
+    position: fixed; left: 16px; top: 18px; z-index: 1090;
+    font-weight: 800; color: #0f172a; text-decoration: none;
+    background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 8px;
+  }
+
+  /* Backdrop */
+  .tt-overlay{
+    position: fixed; inset: 0; background: rgba(15,23,42,.45);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .tt-overlay.is-open{ opacity: 1; visibility: visible; }
+
+  /* Panel */
+  .tt-offcanvas{
+    position: fixed; top: 0; right: 0;
+    height: 100vh; width: min(86vw, 240px);
+    background: #fff; color: #0f172a;
+    box-shadow: -12px 0 24px rgba(0,0,0,.18);
+    transform: translateX(100%); transition: transform .28s ease-in-out;
+    z-index: 1010; display: flex; flex-direction: column;
+  }
+  .tt-offcanvas.is-open{ transform: translateX(0); }
+  .tt-offcanvas:focus{ outline: none; } /* don’t show a big blue box on the panel */
+
+  .tt-offcanvas header{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  }
+
+  .tt-close{
+    border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px;
+  }
+  .tt-close:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-close svg{ width: 22px; height: 22px; }
+
+  .tt-nav{ padding: 10px 6px 10px 6px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .tt-nav ul{ list-style: none; margin: 0; padding: 0;
+              display: flex; flex-direction: column; }    /* force vertical */
+  .tt-nav li{ margin: 4px 0; display: block; }           /* defeat global inline rules */
+  .tt-nav a{
+    display: block; padding: 12px; border-radius: 10px;
+    text-decoration: none; color: #0f172a;
+  }
+  .tt-nav a:hover{ background: #f3f4f6; }
+  /* --- Off-canvas nav tidy-up --- */
+
+/* Give the panel a consistent inner gutter */
+.tt-nav{ padding: 1px 1px 1px 10px; }
+
+/* Links: square corners + balanced padding */
+.tt-nav a{
+  display: block;
+  padding: 10px 12px;       /* even left/right */
+  border-radius: 4px;       /* lose the big pill look */
+}
+
+/* Hover: subtle grey, not blue */
+.tt-nav a:hover{ background: #f5f5f5; }
+
+/* Kill Pico's filled focus/active pill */
+.tt-nav a:focus,
+.tt-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2563eb33; /* faint blue inner ring */
+  background: #f9fafb;                   /* light neutral instead of white */
+  border-radius: 14px;
+}
+
+/* If you ever mark current page: don't fill it either */
+.tt-nav a[aria-current],
+.tt-nav a.active{
+  background: transparent;
+  font-weight: 600;              /* optional: small emphasis */
+  box-shadow: none;
+}
+
+
+  /* Lock scroll when open */
+  body.tt-lock{ overflow: hidden; }
+
+  /* Mobile-only burger & panel */
+  @media (min-width: 1024px){
+    .tt-burger, .tt-overlay, .tt-offcanvas, .tt-brand { display: none !important; }
+  }
+/* === OVERRIDES: fill to bottom & remove white gap === */
+.tt-offcanvas{
+  background: #f3f4f6 !important;  /* match panel grey, not white */
+  bottom: 0;                        /* pin to bottom edge */
+  height: 100vh;                    /* ensure full viewport height */
+}
+
+.tt-offcanvas{ display: flex; flex-direction: column; } /* ensure a column layout */
+.tt-offcanvas header{ flex: 0 0 auto; }
+.tt-nav{ flex: 1 1 auto; overflow-y: auto; }            /* nav fills column; scrolls if long */
+/* === Make off-canvas fit its content (no full-height) === */
+.tt-offcanvas{
+  height: auto !important;                 /* shrink to content */
+  max-height: calc(100vh - 24px);          /* still safe on tiny screens */
+  bottom: auto !important;                 /* undo any bottom:0 pin */
+  background: #f3f4f6 !important;          /* keep your grey */
+  overflow-y: auto;                         /* scroll only if it exceeds max-height */
+  margin-top: 12px;                         /* small gap from top (optional) */
+  box-shadow: -12px 0 24px rgba(0,0,0,.18);
+}
+
+/* Stop the nav from stretching to fill vertical space */
+.tt-nav{
+  flex: 0 0 auto !important;               /* was flex: 1 1 auto; */
+}
+
+/* Header stays natural height */
+.tt-offcanvas header{
+  flex: 0 0 auto;
+}
+
+
+/* === Rounded edges for the whole off-canvas menu === */
+.tt-offcanvas {
+  border-radius: 14px 0 0 18px; /* rounds top-left and bottom-left corners */
+  overflow: hidden;             /* prevents background peeking through corners */
+  background: #f3f4f6 !important; /* keep your current grey background */
+}
+
+/* Optional: add a subtle border so the curve stands out */
+.tt-offcanvas {
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* === TrustTracker unified card style (light & dark) === */
+:root{
+  --tt-card-radius: 14px;
+  --tt-card-bg: #ffffff;
+  --tt-card-border: rgba(0,0,0,.10);
+  --tt-card-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --tt-card-bg: #2a2a2a;                 /* your dark tile colour */
+    --tt-card-border: rgba(255,255,255,.14);
+    --tt-card-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* Apply to: carousel slides, featured-media tiles, and generic research boxes */
+
+.feature-grid article.feature-card,
+.research-box{
+  background-color: var(--tt-card-bg) !important;
+  border: 1px solid var(--tt-card-border) !important;
+  border-radius: var(--tt-card-radius) !important;
+  box-shadow: var(--tt-card-shadow) !important;
+  overflow: hidden; /* clip hero images to the rounded corners */
+}
+
+/* Ensure inner wrappers don't “reset” the background */
+
+.feature-grid article.feature-card .feature-inner{
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Optional: a tiny hover lift on pointer devices */
+@media (hover:hover){
+  .carousel .slide:hover,
+  .feature-grid article.feature-card:hover,
+  .research-box:hover{
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  }
+}
+
+/* Keep overlay focus ring readable on dark */
+.feature-grid article.feature-card > .stretched-link:focus,
+.carousel .slide > .stretched-link:focus{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: var(--tt-card-radius);
+}
+
+</style>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "TrustTracker",
+  "alternateName": "UK–Japan TrustTracker",
+  "url": "https://trusttracker.org",
+  "description": "The UK–Japan TrustTracker programme monitors how public trust underpins progress toward the UN Sustainable Development Goals, focusing on governance, science, AI, and social cohesion.",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven D. Pickering",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/p/i/s.d.pickering/s.d.pickering.html"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1357-2994",
+      "https://www.linkedin.com/in/stevepickering/",
+      "https://twitter.com/sdpick"
+    ]
+  },
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "AISSR",
+      "url": "https://aissr.uva.nl/"
+    },
+    {
+      "@type": "Organization",
+      "name": "ESRC",
+      "url": "https://www.ukri.org/councils/esrc/"
+    },
+    {
+      "@type": "Organization",
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/"
+    }
+  ],
+  "keywords": ["trust", "public opinion", "UK", "Japan", "AI", "governance", "science", "comparative politics"],
+  "sameAs": [
+    "https://trusttracker.org",
+    "https://twitter.com/sdpick",
+    "https://www.linkedin.com/in/stevepickering/"
+  ]
+}
+</script>
+
+
+
+<style>
+.tt-skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-180%);background:#173b43;color:white!important;padding:12px 18px;border-radius:6px;font-weight:700}.tt-skip-link:focus{transform:none}
+:where(a,button,input,select,summary):focus-visible{outline:3px solid #8b63b6!important;outline-offset:3px}
+#ttOffcanvas[hidden],#ttOverlay[hidden],#ttMenuToggle[hidden]{display:none!important}
+.tt-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:24px;background:#e5e9e8;padding:10px 24px!important;font-size:16px;line-height:1.3;box-shadow:none}
+.tt-desktop-brand{font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#243b45!important;text-decoration:none}
+.tt-desktop-nav ul{display:flex!important;align-items:center;gap:1px;flex-wrap:wrap;list-style:none;width:auto;margin:0;padding:0;justify-content:center}.tt-desktop-nav ul li{display:block;width:auto;margin:0;padding:0}.tt-desktop-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:10px!important;margin:0!important;color:#08646a;text-decoration:none}.tt-desktop-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:7px}
+.tt-burger{display:none!important;background:#173b43;color:white;border:1px solid #ffffff70;box-shadow:0 2px 10px #122f3520}
+.tt-offcanvas{width:min(90vw,300px);max-height:calc(100dvh - 24px);height:auto!important;border-radius:14px;right:12px;margin-top:12px;bottom:auto!important;background:#f3f6f5!important;overflow-y:auto!important;display:flex;transition:none}
+.tt-offcanvas header{position:sticky;top:0;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px}.tt-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:10px;color:#173b43;border:1px solid #c7d3d2;background:transparent}.tt-close svg{width:22px;height:22px}
+.tt-offcanvas .tt-nav{background:transparent;padding:4px 12px 12px;overflow:visible}.tt-offcanvas .tt-nav ul{display:flex!important;flex-direction:column;margin:0;padding:0;list-style:none;gap:0}.tt-offcanvas .tt-nav li{display:block;margin:0;width:100%;padding:0}.tt-offcanvas .tt-nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:10px 12px;color:#173b43;border-radius:5px}.tt-offcanvas .tt-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:5px}.tt-offcanvas .tt-nav a:hover{background:#e0eae7}
+.tt-story nav{background:transparent;justify-content:flex-start}.tt-story .s-nav{gap:12px 26px}.tt-story .s-nav a,.tt-story .s-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.tt-story .s-plot:focus-visible{outline:3px solid #8b63b6;outline-offset:4px}
+.sdg-badges{flex-wrap:wrap!important}main{min-width:0}main :is(input,select){min-width:0}main :is(h1,h2,h3,p,a){overflow-wrap:break-word}main summary{min-height:44px;align-content:center}
+@media(max-width:1199px){.tt-desktop-nav{flex-wrap:wrap;gap:4px 12px;padding:10px 18px!important}.tt-desktop-nav ul{gap:0}.tt-desktop-nav ul a{padding:10px 8px!important}.tt-js .tt-desktop-nav{display:none!important}.tt-js .tt-burger:not([hidden]){display:inline-flex!important}.tt-offcanvas:not([hidden]){display:flex!important}.tt-overlay:not([hidden]){display:block!important}.tt-js main{padding-top:86px!important}}
+@media(min-width:1200px){.tt-offcanvas,.tt-overlay{display:none!important}.tt-burger{display:none!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32}.tt-desktop-brand,.tt-desktop-nav ul a{color:#b6e8e1!important}.tt-offcanvas{background:#182b32!important;color:#e6edf3;border-color:#365057}.tt-close{color:#e6edf3;border-color:#52656d}.tt-offcanvas .tt-nav a{color:#e6edf3}.tt-offcanvas .tt-nav a:hover,.tt-offcanvas .tt-nav a:focus{background:#24434a}.tt-story .s-card{background:var(--s-paper)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>.tt-support .research-box{padding:24px}.tt-support h2{font-size:1.4rem}.tt-support p{font-size:.85rem}.tt-support img{width:100%;max-width:600px;height:auto}.tt-support figure{margin-bottom:0}</style>
+<style>
+/* A stationary research identity; the existing menu behaviour is retained. */
+.tt-desktop-nav{justify-content:space-between;gap:28px;padding:14px max(24px,calc((100vw - 1200px)/2))!important;background:#f3f5f4;border-bottom:1px solid #d5e0de}
+.tt-desktop-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.15;min-height:48px}
+.tt-desktop-brand span{font-size:22px;letter-spacing:-.035em;font-weight:800}
+.tt-desktop-brand small{font-size:12px;font-weight:500;letter-spacing:.035em;color:#52656d}
+.tt-desktop-nav ul{flex-wrap:wrap;gap:0}.tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important;white-space:nowrap}
+@media(max-width:1199px){.tt-desktop-nav,.tt-js .tt-desktop-nav{display:flex!important;justify-content:flex-start;flex-wrap:wrap;padding:16px 20px!important;gap:12px}.tt-js .tt-desktop-nav ul{display:none!important}.tt-desktop-nav ul{flex-wrap:wrap}.tt-desktop-brand{margin-right:64px}.tt-burger{top:16px;right:20px}.tt-js main{padding-top:36px!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32;border-color:#365057}.tt-desktop-brand small{color:#b6c6cd}}
+
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<a class="tt-skip-link" href="#main-content">本文へ移動</a>
+<button id="ttMenuToggle" class="tt-burger" aria-controls="ttOffcanvas" aria-expanded="false" aria-label="メニューを開く" hidden>
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ttOverlay" class="tt-overlay" hidden></div>
+<aside id="ttOffcanvas" class="tt-offcanvas" role="dialog" aria-modal="true" aria-label="サイトメニュー" aria-hidden="true" tabindex="-1" hidden inert>
+ <header><strong>TrustTracker</strong><button id="ttMenuClose" class="tt-close" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <nav class="tt-nav" aria-label="サイトのメニュー"><ul><li><a href="/trusttracker/ja/index.html" aria-current="page">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/index.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+</aside>
+<nav class="container-fluid tt-desktop-nav" aria-label="サイトのメニュー"><a class="tt-desktop-brand" href="/trusttracker/ja/index.html"><span>TrustTracker</span><small>社会の信頼を研究する</small></a><ul><li><a href="/trusttracker/ja/index.html" aria-current="page">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/index.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+<style>
+.tt-home{--home-ink:#1d303a;--home-muted:#52636c;--home-teal:#08646a;--home-paper:#fff;--home-soft:#e8f0ed;--home-line:#d4dfdd;color:var(--home-ink);max-width:1200px;margin:auto;padding:48px 28px 24px}
+.tt-home [hidden]{display:none!important}.tt-home *{box-sizing:border-box}.tt-home h1,.tt-home h2,.tt-home h3,.tt-home p{color:inherit;margin:0}.tt-home a{color:var(--home-teal);text-decoration:none}.tt-home a:hover{text-decoration:underline}.tt-home a:focus-visible,.tt-home button:focus-visible{outline:3px solid #9369bd;outline-offset:5px}.tt-home .home-kicker{font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--home-teal);line-height:1.5}.tt-home .home-small{font-size:14px;line-height:1.6;color:var(--home-muted)}
+.tt-home .home-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center;padding:20px 0 54px}.tt-home h1{font-size:clamp(44px,5.1vw,68px);line-height:1.03;letter-spacing:-.045em;margin:24px 0}.tt-home h1 span{color:var(--home-teal)}.tt-home .home-intro{font-size:20px;line-height:1.6;max-width:550px;color:var(--home-muted)}.tt-home .home-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:28px}.tt-home .home-button{display:inline-flex;align-items:center;gap:20px;background:var(--home-teal);color:#fff;padding:13px 20px;border-radius:7px;font-size:16px;font-weight:700}.tt-home .home-actions>a:not(.home-button){font-size:16px;font-weight:600}
+.tt-home .home-lead{background:var(--home-paper);border-radius:16px;overflow:hidden;border:1px solid var(--home-line);box-shadow:0 8px 26px #122f3510;transform:rotate(1deg)}.tt-home .home-lead img{display:block;width:100%;height:245px;object-fit:cover}.tt-home .home-lead-body{padding:22px 26px 26px}.tt-home .home-lead h2{font-size:25px;line-height:1.22;margin:10px 0 12px;letter-spacing:-.02em}.tt-home .home-lead p:not(.home-kicker){font-size:16px;line-height:1.55;color:var(--home-muted)}.tt-home .home-lead a{display:inline-block;font-size:16px;font-weight:700;margin-top:18px}.tt-home .home-lead .home-kicker{font-size:11px;letter-spacing:.11em}
+.tt-home .home-foundation{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-top:1px solid var(--home-line);border-bottom:1px solid var(--home-line);padding:24px 0;gap:32px}.tt-home .home-foundation p{font-size:16px;line-height:1.5}.tt-home .home-foundation strong{display:block;font-size:24px;letter-spacing:-.02em;margin-bottom:4px}.tt-home .home-foundation span{color:var(--home-muted);font-size:14px}.tt-home .home-foundation a{display:block}
+.tt-home .home-section{padding:64px 0;border-bottom:1px solid var(--home-line)}.tt-home .home-section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.tt-home .home-section-head h2{font-size:clamp(30px,3vw,40px);letter-spacing:-.035em;line-height:1.15;margin-top:10px}.tt-home .home-section-head>a{flex-shrink:0;font-size:15px;font-weight:600}.tt-home .home-section-intro{max-width:700px;margin:-8px 0 26px;color:var(--home-muted);font-size:18px;line-height:1.6}
+.tt-home .home-question-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tt-home .home-question-nav button{width:auto;margin:0;border:1px solid var(--home-line);color:var(--home-ink);background:transparent;border-radius:30px;padding:11px 19px;font-size:15px;font-weight:600;box-shadow:none}.tt-home .home-question-nav button[aria-pressed=true]{background:var(--home-teal);border-color:var(--home-teal);color:white}.tt-home .home-question{display:grid;grid-template-columns:1fr 1.1fr;background:var(--home-soft);border-radius:14px;overflow:hidden;margin-bottom:20px}.tt-home .home-question[hidden]{display:none}.tt-home .home-question img{width:100%;height:100%;min-height:340px;max-height:400px;object-fit:cover}.tt-home .home-question-body{padding:36px}.tt-home .home-question h3{font-size:34px;line-height:1.13;letter-spacing:-.035em;margin:12px 0 18px}.tt-home .home-question p{font-size:18px;line-height:1.6}.tt-home .home-question-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;font-size:16px;font-weight:600}.tt-home .home-question .home-next{border-top:1px solid var(--home-line);padding-top:18px;margin-top:22px;font-size:14px}.tt-home .home-question .home-small{font-size:13px;margin-top:15px}
+.tt-home .home-desk-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.tt-home .home-project{display:grid;grid-template-columns:145px 1fr;gap:22px;align-items:start;margin:0;padding:0;background:transparent;box-shadow:none;border:0}.tt-home .home-project img{width:145px;height:175px;object-fit:cover;border-radius:10px}.tt-home .home-project h3{font-size:23px;line-height:1.25;margin:12px 0}.tt-home .home-project p{font-size:16px;line-height:1.6;color:var(--home-muted)}.tt-home .home-stage{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--home-teal)}.tt-home .home-stage:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--home-teal)}.tt-home .home-project .home-project-link{display:inline-block;font-size:15px;font-weight:600;margin-top:15px}
+.tt-home .home-impact{background:#173b43;color:#fff;border-radius:16px;padding:38px;margin-top:64px}.tt-home .home-impact .home-kicker{color:#a5d6cf}.tt-home .home-impact h2{font-size:36px;letter-spacing:-.03em;line-height:1.15;margin-top:12px}.tt-home .home-impact-lede{font-size:18px;line-height:1.6;max-width:720px;margin-top:18px;color:#d4e5e7}.tt-home .home-impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:32px}.tt-home .home-impact-item{border-top:1px solid #ffffff40;padding-top:22px}.tt-home .home-impact-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:0 0 16px}.tt-home .home-impact-item h3{font-size:22px;line-height:1.3;margin:8px 0 12px}.tt-home .home-impact-item p{font-size:16px;line-height:1.6;color:#d4e5e7}.tt-home .home-impact a{color:#b6e8e1;font-size:15px;font-weight:600;display:inline-block;margin-top:18px}.tt-home .home-impact-label{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#a5d6cf}
+.tt-home .home-news{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}.tt-home .home-news-item{border-top:2px solid var(--home-teal);padding-top:18px}.tt-home .home-news-item img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 65%;border-radius:8px;margin-bottom:8px}.tt-home .home-news-item .home-photo-credit{font-size:11px;line-height:1.4;margin-bottom:14px}.tt-home .home-news h3{font-size:21px;line-height:1.35;letter-spacing:-.015em;margin:14px 0}.tt-home .home-news h3 a{color:var(--home-ink)}.tt-home .home-news p{font-size:16px;line-height:1.6;color:var(--home-muted)}.tt-home .home-news .home-small{font-size:13px}.tt-home .home-news-item>a{font-size:15px;font-weight:600;display:inline-block;margin-top:18px}
+.tt-home .home-open{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;padding:48px 0 24px;align-items:center}.tt-home .home-open h2{font-size:34px;letter-spacing:-.03em;line-height:1.15;margin:12px 0 18px}.tt-home .home-open p{font-size:18px;line-height:1.65;color:var(--home-muted)}.tt-home .home-open-links{display:grid;gap:0}.tt-home .home-open-links a{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--home-line);padding:18px 0;font-size:18px;font-weight:600}.tt-home .home-credit{margin-top:20px;font-size:12px;color:var(--home-muted)}
+@media(max-width:900px){.tt-home .home-hero{gap:28px}.tt-home .home-lead img{height:210px}.tt-home .home-project{grid-template-columns:100px 1fr;gap:16px}.tt-home .home-project img{width:100px;height:150px}.tt-home .home-question-body{padding:26px}.tt-home .home-question h3{font-size:29px}.tt-home .home-news{gap:20px}}
+@media(max-width:650px){.tt-home{padding:36px 20px 12px}.tt-home .home-hero{grid-template-columns:1fr;padding:0 0 32px;gap:32px}.tt-home h1{font-size:48px;margin:18px 0}.tt-home .home-intro{font-size:18px}.tt-home .home-lead{transform:none}.tt-home .home-lead img{height:200px}.tt-home .home-foundation{grid-template-columns:1fr 1fr;gap:20px}.tt-home .home-foundation>p{grid-column:1/-1}.tt-home .home-foundation strong{font-size:23px}.tt-home .home-section{padding:40px 0}.tt-home .home-section-head{display:block}.tt-home .home-section-head>a{display:inline-block;margin-top:16px}.tt-home .home-question{grid-template-columns:1fr}.tt-home .home-question img{height:190px;min-height:0;max-height:none}.tt-home .home-question-body{padding:24px}.tt-home .home-question h3{font-size:29px}.tt-home .home-question-nav{gap:8px}.tt-home .home-question-nav button{font-size:13px;padding:9px 13px}.tt-home .home-desk-grid,.tt-home .home-impact-grid,.tt-home .home-news,.tt-home .home-open{grid-template-columns:1fr}.tt-home .home-desk-grid{gap:30px}.tt-home .home-project{grid-template-columns:100px 1fr}.tt-home .home-impact{padding:26px;margin-top:40px}.tt-home .home-impact h2{font-size:30px}.tt-home .home-impact-grid{gap:28px}.tt-home .home-news{gap:28px}.tt-home .home-open{gap:18px;padding-top:36px}.tt-home .home-actions{gap:18px}}
+@media(prefers-color-scheme:dark){.tt-home{--home-ink:#e6edf3;--home-muted:#b6c6cd;--home-teal:#8fd1cb;--home-paper:#182b32;--home-soft:#18353a;--home-line:#365057}.tt-home .home-button,.tt-home .home-question-nav button[aria-pressed=true]{background:#8fd1cb;color:#123137}.tt-home .home-lead{box-shadow:none}.tt-home .home-impact{background:#15373e}}
+html[lang=ja] .tt-home{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+html[lang=ja] .tt-home h1{font-size:clamp(32px,4.4vw,54px);line-height:1.5;letter-spacing:.015em}
+html[lang=ja] .tt-home h2,html[lang=ja] .tt-home h3{line-height:1.55;letter-spacing:0}
+html[lang=ja] .tt-home p{line-height:1.9}
+html[lang=ja] .tt-home .home-section-head{align-items:start}
+html[lang=ja] .tt-home .home-section-head>a{flex-shrink:1}
+html[lang=ja] .tt-home .home-foundation strong{font-size:22px}
+html[lang=ja] .tt-home .home-lead h2 a{font-size:inherit}
+@media(max-width:650px){html[lang=ja] .tt-home h1{font-size:32px}}
+</style>
+<main class="tt-home" id="main-content" tabindex="-1">
+ <section class="home-hero" aria-labelledby="home-title">
+  <div>
+   <p class="home-kicker">TrustTracker / 日本・英国</p>
+   <h1 id="home-title">何を、誰を信頼するのか。</h1>
+   <p class="home-intro">2022年から2025年にかけてESRCとJSPSの助成を受けた日英共同研究です。過去の調査データと、そこから生まれた最新の研究成果を紹介します。</p>
+   <div class="home-actions"><a class="home-button" href="/trusttracker/ja/archive.html">調査アーカイブ →</a><a href="#questions">研究から分かってきたこと ↓</a><a href="/trusttracker/ja/about.html">プロジェクトについて →</a><a href="/trusttracker/ja/impact.html">社会への貢献を見る →</a></div>
+  </div>
+    <div class="home-lead">
+   <img src="/trusttracker/p/parliament_trust.jpg" alt="" style="object-position:center" width="1000" height="563" fetchpriority="high">
+   <div class="home-lead-body"><p class="home-kicker">最新の研究論文 / イングランド</p><h2>EU離脱は本当に終わったのか？</h2><p>イングランドの調査回答者のうち、EU離脱が完全に終わったと考えた人はわずか4.9%。82.7%は、まだ長い道のりが残っていると考えていました。</p><a href="/trusttracker/ja/publications--publication-brexit_closure-33180888.html">研究の紹介 →</a></div>
+  </div>
+   </section>
+ 
+ <article aria-labelledby="home-bbc-conversation" style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;border:1px solid var(--home-line);border-radius:12px;padding:20px;margin:0 0 24px;background:var(--home-paper)"><figure style="margin:0;flex:0 1 270px;min-width:0"><a href="https://theconversation.com/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all-299299"><img src="/trusttracker/p/bbc-conversation-2026-12-16.webp" width="2048" height="682" alt="BBCの放送センター（ロンドン）" style="display:block;width:100%;height:auto;max-height:180px;object-fit:contain;border-radius:6px" loading="lazy" referrerpolicy="no-referrer"></a><figcaption class="home-small" style="font-size:12px">写真：<a href="https://www.shutterstock.com/image-photo/london-united-kingdom-september-20-2025-2680893927">Dain Rhys Evans/Shutterstock</a></figcaption></figure><div style="flex:1;min-width:180px"><p class="home-kicker">新着寄稿 · The Conversation · 2026年12月16日</p><h2 id="home-bbc-conversation" style="font-size:clamp(20px,2.5vw,27px);margin:5px 0"><a href="https://theconversation.com/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all-299299">BBCの受信料は全世帯負担へ――本当にすべての人のための公共放送になれるのか？</a></h2><p class="home-small">英国の世論調査と実験から、BBCへの信頼や財源をめぐる意見は分かれていても、公平・中立な報道への期待には政治的立場を超えた共通点が見られました。</p><p style="margin-top:8px"><a href="https://theconversation.com/everyone-will-have-to-pay-for-the-bbc-but-can-it-really-become-a-broadcaster-for-all-299299">記事を読む（英語） →</a> · <a href="/trusttracker/ja/bbc-funding-briefing.html">研究速報 →</a></p></div></article>
+ <div class="home-foundation" aria-label="研究プログラムの案内">
+  <p><strong>二つの社会に、共通の問い。</strong><span>繰り返しの調査から、人々や制度、国の文脈によって信頼がどう異なるかを調べています。</span></p>
+  <a href="/trusttracker/ja/publications.html"><strong>研究論文 →</strong><span>研究結果とその解説、もとになった論文</span></a>
+  <a href="/trusttracker/ja/in_progress.html"><strong>進行中の研究 →</strong><span>いま取り組んでいる研究課題</span></a>
+ </div>
+ <section class="home-section" id="questions" aria-labelledby="questions-title">
+  <div class="home-section-head"><div><p class="home-kicker">研究の問い</p><h2 id="questions-title">暮らしのさまざまな場面をつなぐ信頼。</h2></div><a href="/trusttracker/ja/findings.html">研究から分かってきたこと →</a></div>
+  <p class="home-section-intro">目にするニュース、受ける医療、利用する技術、購入する食べ物。それぞれの場面で、信頼はどう関わるのでしょうか。問いから研究をたどれます。</p>
+  <div class="home-question-nav" aria-label="研究の問いを選ぶ" hidden>
+   <button type="button" aria-pressed="true" aria-controls="question-news" data-question="news">ニュースと民主主義</button><button type="button" aria-pressed="false" aria-controls="question-health" data-question="health">健康と社会</button><button type="button" aria-pressed="false" aria-controls="question-ai" data-question="ai">AIと意思決定</button><button type="button" aria-pressed="false" aria-controls="question-food" data-question="food">食と持続可能性</button>  </div>
+    <div class="home-question" data-study="bbc_nhk" id="question-news">
+   <img src="/trusttracker/p/bbc_nhk_logos.jpg" alt="" loading="lazy" width="800" height="600" style="object-position:center">
+   <div class="home-question-body"><p class="home-kicker">ニュースと民主主義</p><h3>同じニュースを見ても、なぜ評価が分かれるのか</h3><p>BBCへの信頼は政治的立場によって大きく分かれています。日本のNHKでは、それとは異なるパターンが見られます。</p><p class="home-small">英国・日本 · Communications · 2025</p><div class="home-question-links"><a href="/trusttracker/ja/research--theme-news-17f4b7ec.html">このテーマの研究を見る →</a><a href="/trusttracker/ja/publications--publication-bbc_nhk-26bea520.html">この研究の紹介 →</a><a href="https://doi.org/10.7910/DVN/AUE81C">データ・コード →</a></div><p class="home-next"><a href="/trusttracker/ja/in_progress--project-bbc_impartiality-35cbe47c.html">次の問い：公平なニュースに、人々は何を求めるのか &rarr;</a></p></div>
+  </div>
+    <div class="home-question" data-study="religion_vaccine" id="question-health">
+   <img src="/trusttracker/p/religion_vaccination.jpg" alt="" loading="lazy" width="800" height="600" style="object-position:center">
+   <div class="home-question-body"><p class="home-kicker">健康と社会</p><h3>信仰や信頼は、ワクチン接種とどう関わるのか</h3><p>宗教的帰属と新型コロナワクチンの接種回数には、どのような関連があるのでしょうか。イングランドの調査から、集団間の違いを分析します。</p><p class="home-small">イングランド · Vaccine (42) · 2024</p><div class="home-question-links"><a href="/trusttracker/ja/research--theme-health-0b04b2d0.html">このテーマの研究を見る →</a><a href="/trusttracker/ja/publications--publication-religion_vaccine-f00fbc72.html">この研究の紹介 →</a><a href="https://doi.org/10.7910/DVN/VGA0BK">データ・コード →</a></div></div>
+  </div>
+    <div class="home-question" data-study="ai_parliament" id="question-ai">
+   <img src="/trusttracker/p/robot_parliament.jpg" alt="" loading="lazy" width="800" height="600" style="object-position:center">
+   <div class="home-question-body"><p class="home-kicker">AIと意思決定</p><h3>政治の判断をAIに委ねられるか</h3><p>政治家の判断をAIが支援することと、AIが政治家に代わって決定することは、異なる受け止め方をされています。日英の世論を比較します。</p><p class="home-small">英国・日本 · Parliamentary Affairs · 2025</p><div class="home-question-links"><a href="/trusttracker/ja/research--theme-ai-4319b646.html">このテーマの研究を見る →</a><a href="/trusttracker/ja/publications--publication-ai_parliament-19cc44d3.html">この研究の紹介 →</a><a href="https://doi.org/10.7910/DVN/D7OETJ">データ・コード →</a></div></div>
+  </div>
+    <div class="home-question" data-study="organic_food" id="question-food">
+   <img src="/trusttracker/p/organic_food_conversation_crop.jpg" alt="" loading="lazy" width="800" height="600" style="object-position:center">
+   <div class="home-question-body"><p class="home-kicker">食と持続可能性</p><h3>食べ物への信頼は、何によって支えられるのか</h3><p>政府への信頼やリスクを取る姿勢が、有機食品に対する評価や、より高い価格を支払う意向とどう関連するかを検討します。</p><p class="home-small">英国・日本 · Organic Agriculture · 2026</p><div class="home-question-links"><a href="/trusttracker/ja/research--theme-food-a95fcc77.html">このテーマの研究を見る →</a><a href="/trusttracker/ja/publications--publication-organic_food-f27a81af.html">この研究の紹介 →</a><a href="https://doi.org/10.7910/DVN/Q8KOW8">データ・コード →</a></div></div>
+  </div>
+   </section>
+ <section class="home-section" aria-labelledby="desk-title">
+  <div class="home-section-head"><div><p class="home-kicker">進行中の研究</p><h2 id="desk-title">いま取り組んでいる研究。</h2></div><a href="/trusttracker/ja/in_progress.html">進行中の研究をすべて見る →</a></div>
+  <p class="home-section-intro">公表した研究の知見から、新たな問いが生まれています。現在取り組んでいる二つの研究を紹介します。</p>
+  <div class="home-desk-grid">   <article class="home-project" data-project="bbc_impartiality"><img src="/trusttracker/p/bbc_1000_815.jpg" alt="" width="300" height="360" loading="lazy"><div><span class="home-stage">執筆・準備中</span><h3>ニュースの公平性：共有される期待と分かれる選好</h3><p>人々はニュースの公平性に何を求め、その期待は公共放送の財源への考え方とどう関連するのでしょうか。BBCを題材にしたコンジョイント研究で検討します。</p><a class="home-project-link" href="/trusttracker/ja/in_progress--project-bbc_impartiality-35cbe47c.html">研究の詳細 →</a></div></article>
+     <article class="home-project" data-project="bbc_funding"><img src="/trusttracker/p/research_bbc_funding.jpg" alt="" width="300" height="360" loading="lazy"><div><span class="home-stage">投稿済み</span><h3>プラットフォーム時代の公共放送と財源</h3><p>公共的価値や正当性に対する認識は、BBCの財源改革への意見とどう関わるのでしょうか。変化するメディア環境の中で検討します。</p><a class="home-project-link" href="/trusttracker/ja/in_progress--project-bbc_funding-599fa9e3.html">研究の詳細 →</a></div></article>
+  </div>
+  <p class="home-credit">写真の出典：<a href="/trusttracker/in_progress.html#photo-credits">研究紹介に使った写真（英語）</a>.</p>
+ </section>
+ <section class="home-impact" aria-labelledby="impact-title">
+  <p class="home-kicker">研究の社会的インパクト</p><h2 id="impact-title">社会の議論に届くエビデンス。</h2>
+  <p class="home-impact-lede">研究の知見は、報道や議会の審議、公衆衛生のエビデンスレビューでも取り上げられています。どこで、どのように活用されたのかを紹介します。</p>
+  <div class="home-impact-grid">   <div class="home-impact-item" data-case="home-working"><img src="/trusttracker/p/hbwc.jpg" alt="英国貴族院の在宅勤務に関する証言の様子" loading="lazy" decoding="async"><span class="home-impact-label">英国貴族院</span><h3>在宅勤務に関する英国貴族院の調査への貢献</h3><p>書面と口頭で比較研究の知見を提供しました。最終報告書は、メンタルヘルスに関するエビデンスの不足について、Steve Pickeringの証言を引用しています。</p><a href="/trusttracker/ja/impact--case-home-working-54a560dc.html">根拠と経緯を見る →</a></div>
+     <div class="home-impact-item" data-case="vaccination-equity"><img src="/trusttracker/p/covid_vaccine_church.jpg" alt="ワクチン接種と宗教に関する研究紹介の写真" loading="lazy" decoding="async"><span class="home-impact-label">英国健康安全保障庁（UKHSA）</span><h3>宗教とワクチン接種の研究が、国のエビデンスレビューに引用</h3><p>イングランドの研究が、予防接種に関する健康格差監査の「宗教・信条」の節で引用・紹介されています。</p><a href="/trusttracker/ja/impact--case-vaccination-equity-bf16d597.html">根拠と経緯を見る →</a></div>
+     <div class="home-impact-item" data-case="policing-trust-onward"><img src="/trusttracker/p/police_miller_arcade.jpg" alt="イングランドの騎馬警官" loading="lazy" decoding="async"><span class="home-impact-label">Onward（英国のシンクタンク）</span><h3>警察への信頼に関する推定値が政策関連報告書に掲載</h3><p>報告書『Policing in Peril』の図10に、性別とロンドン居住の有無による警察への信頼の推定値が掲載されています。</p><a href="/trusttracker/ja/impact--case-policing-trust-onward-cd90c450.html">根拠と経緯を見る →</a></div>
+  </div><a href="/trusttracker/ja/impact.html">社会への貢献を見る →</a>
+ </section>
+ <section class="home-section" aria-labelledby="news-title">
+  <div class="home-section-head"><div><p class="home-kicker">プロジェクトから</p><h2 id="news-title">新しい問いと、研究の更新。</h2></div><a href="/trusttracker/ja/updates.html">解説・研究の更新をすべて見る →</a></div>
+  <div class="home-news">   <div class="home-news-item" data-update="bbc-hardship-ipaper"><img src="/trusttracker/p/ipaper-bbc-breakfast.webp" alt="BBCブレックファストの副調整室（サルフォードのMediaCityUK、2023年1月17日）" width="960" height="640" loading="lazy" referrerpolicy="no-referrer"><p class="home-photo-credit"><a href="https://inews.co.uk/news/media/bbc-licence-fee-hardship-fund-4957894">Danny Lawson/PA Wire</a> · The i Paper</p><p class="home-small"><time datetime="2026-12-07">2026年12月7日</time> · メディア掲載</p><h3><a href="/trusttracker/ja/media_main--media-media_bbc_hardship_2026-dd461142.html">The i Paper：BBC受信料の負担軽減制度</a></h3><p>スティーブ・ピカリングが、ドイツと日本の公共放送受信料の免除制度を紹介し、給付金の受給資格に基づく免除と、家計の状況に応じた段階的な負担のあり方についてコメントしました。</p><a href="/trusttracker/ja/media_main--media-media_bbc_hardship_2026-dd461142.html">詳しく見る →</a></div>
+     <div class="home-news-item" data-update="bbc-funding-briefing"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/London_-_New_BBC_Broadcasting_House.jpg/960px-London_-_New_BBC_Broadcasting_House.jpg" alt="BBCの放送センター（ロンドン）" width="960" height="640" loading="lazy" referrerpolicy="no-referrer"><p class="home-photo-credit"><a href="https://commons.wikimedia.org/wiki/File:London_-_New_BBC_Broadcasting_House.jpg">Fred Romero</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · 表示用にトリミング</p><p class="home-small"><time datetime="2026-12-06">2026年12月6日</time> · 研究速報</p><h3><a href="/trusttracker/ja/bbc-funding-briefing.html">Netflix利用者への課金か、世帯単位の負担金か？ BBCの財源をめぐる議論に欠けている視点</a></h3><p>英国の世論調査から、公共放送に求める原則には共通点がある一方で、その財源をめぐる意見は分かれていることが見えてきました。</p><a href="/trusttracker/ja/bbc-funding-briefing.html">詳しく見る →</a></div>
+     <div class="home-news-item" data-update="bbc-beyond-the-average"><p class="home-small"><time datetime="2026-11-15">2026年11月15日</time> · 信頼を考える</p><h3><a href="/trusttracker/ja/updates--entry-bbc-beyond-the-average-b05423ee.html">平均値では見えないものは何か</a></h3><p>BBCへの一つの平均信頼度の背後には、政治的立場による大きな違いがあります。</p><a href="/trusttracker/ja/updates--entry-bbc-beyond-the-average-b05423ee.html">詳しく見る →</a></div>
+  </div><p style="margin-top:24px"><a href="/trusttracker/feed.xml">解説・研究の更新をRSSで購読（英語） →</a> · <a href="/trusttracker/ja/media_main.html">メディア掲載・寄稿 →</a></p>
+ </section>
+ <section class="home-open" aria-labelledby="open-title"><div><p class="home-kicker">TrustTracker / 開かれた研究</p><h2 id="open-title">研究の根拠をたどり、<br>自分の問いを広げる。</h2><p>論文は一つの出発点です。公開データやコードを使う、研究チームを知る、研究の知見について相談する。さまざまな形で研究に関わることができます。</p></div><div class="home-open-links"><a href="/trusttracker/ja/data.html#survey-explorer">調査アプリで探索する <span aria-hidden="true">&rarr;</span></a><a href="/trusttracker/ja/data.html">公開データ・コードを使う <span aria-hidden="true">&rarr;</span></a><a href="/trusttracker/ja/about.html">研究チームを知る <span aria-hidden="true">&rarr;</span></a><a href="/trusttracker/ja/contact.html">研究チームに問い合わせる <span aria-hidden="true">&rarr;</span></a></div></section>
+</main>
+<script>
+(()=>{const root=document.querySelector('.tt-home');const nav=root.querySelector('.home-question-nav');const buttons=[...nav.querySelectorAll('button')];const panels=[...root.querySelectorAll('.home-question')];function show(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.question===id)));panels.forEach(p=>p.hidden=p.id!=='question-'+id);}nav.hidden=false;show(buttons[0].dataset.question);buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.question)));})();
+</script>
+    <section class="container tt-support"> 
+        <div class="research-box">
+            
+                    <style>
+      @media (prefers-color-scheme: dark) {
+        .research-box h2 {
+          color: #ffffff !important;
+        }
+      }
+    </style>
+                    <h2 class="minSpace">研究助成</h2>
+                
+                <p>本研究の当初の研究プログラムは、<a href="https://www.jsps.go.jp/j-bottom/03_i_jyoukyou.html">日本学術振興会（JSPS、課題番号 JPJSJRP 20211704）</a>と、<a href="https://www.ukri.org/news/uk-japanese-collaboration-to-address-covid-19-challenges/">英国UKRIの経済社会研究会議（ESRC、課題番号 ES/W011913/1）</a>の助成を受けました。</p>                <div class="grid">
+                    <figure>
+					<picture>
+  <!-- dark mode version -->
+  <source srcset="/trusttracker/p/joint_logo_inv.png" media="(prefers-color-scheme: dark)">
+  <!-- default (light mode) -->
+  <img src="/trusttracker/p/joint_logo.png" alt="JSPS and UKRI/ ESRC logos">
+</picture>
+                    </figure>
+                </div>
+            
+        </div>
+    </section>
+    <footer class="container">
+        <small><a href="/trusttracker/ja/updates.html">信頼を考える</a> · <a href="/trusttracker/feed.xml">RSS（英語）</a> · <a href="/trusttracker/privacy.html">プライバシーポリシー（英語）</a></small>    </footer>
+	
+	<script>
+document.querySelectorAll("[data-tt-language]").forEach(a=>{if(location.hash)a.hash=location.hash;});
+(()=>{
+ const toggle=document.getElementById('ttMenuToggle'),close=document.getElementById('ttMenuClose'),panel=document.getElementById('ttOffcanvas'),overlay=document.getElementById('ttOverlay');
+ if(!toggle||!close||!panel||!overlay)return;
+ let previous=null,background=[];
+ const focusable=()=>[...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+ function openMenu(){
+  if(!panel.hidden)return;previous=document.activeElement;panel.hidden=false;panel.inert=false;overlay.hidden=false;panel.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('tt-lock');toggle.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');
+  background=[...document.body.children].filter(el=>el!==panel&&el!==overlay&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);background.forEach(([el])=>el.inert=true);close.focus();
+ }
+ function closeMenu(restore=true){
+  if(panel.hidden)return;background.forEach(([el,value])=>el.inert=value);background=[];panel.classList.remove('is-open');overlay.classList.remove('is-open');panel.hidden=true;panel.inert=true;overlay.hidden=true;document.body.classList.remove('tt-lock');toggle.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');if(restore&&previous&&previous.isConnected)previous.focus();
+ }
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',()=>closeMenu());overlay.addEventListener('click',()=>closeMenu());
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}if(e.key==='Tab'){const items=focusable(),first=items[0],last=items[items.length-1];if(!items.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target))close.focus()});
+ window.matchMedia('(min-width:1200px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
+ toggle.hidden=false;document.documentElement.classList.add('tt-js');
+})();
+</script>
+
+</body>
+</html>

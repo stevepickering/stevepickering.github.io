@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+
+
+<style>
+  .altmetric-embed { float: right; text-align: right; }
+
+  /* Fade-in for appended items */
+  .tt-fade { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .tt-fade.tt-in { opacity: 1; transform: none; }
+
+  /* Infinite feed layout under the main tile */
+  .tt-feed { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tt-sentinel { height: 40px; }
+
+  /* Make sure nested research boxes don't double shadows (if you use inner shadows elsewhere) */
+  .research-box.no-inner-shadow { box-shadow: none !important; }
+  
+/* Intro text */
+.sdg-intro {
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Container */
+.sdg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Badge itself */
+.sdg-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Icon image only */
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border-radius: 0;   /* removes any rounding or blue box */
+  box-shadow: none;
+}
+
+/* Hide tooltip bubble + text span entirely */
+.sdg-badge .tip {
+  display: none;
+}
+
+/* Force SDG badges to display inline on one line */
+.sdg-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sdg-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+
+
+
+</style>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script>
+  // Defensive: if Altmetric loaded before DOM ready, try a gentle init.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (typeof window._altmetric_embed_init === 'function') {
+      try { window._altmetric_embed_init(); } catch(e){}
+    }
+  });
+</script>
+
+<style>
+/* Some versions of the condensed legend omit the text inset for Mendeley.
+   Only apply the measured correction to the text, not the colour swatch. */
+.altmetric-embed .tt-altmetric-label-inset {
+  display: inline-block;
+  margin-left: var(--tt-altmetric-inset, 0px) !important;
+  white-space: nowrap;
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function textRect(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  }
+  function alignMendeley(badge) {
+    if (badge.querySelector('.tt-altmetric-label-inset')) return;
+    var walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+    var labels = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue.trim();
+      if (!/^(?:News|Blogs?|X|Twitter|Reddit|Bluesky|Facebook|Wikipedia|Policy|Video|Mendeley|LinkedIn|F1000|Peer review|Patents?|Research highlights|Weibo|Threads)(?:\s*\(|\s*$)/i.test(text)) continue;
+      var rect = textRect(node);
+      if (rect.width && rect.height) labels.push({node:node, text:text, rect:rect});
+    }
+    var target = labels.find(function (item) {return /^Mendeley\b/i.test(item.text);});
+    if (!target) return;
+    // Compare with the neighbouring visible legend labels, rather than assuming
+    // a specific vendor-generated class name, font size or swatch width.
+    var peers = labels.filter(function (item) {
+      return item !== target && Math.abs(item.rect.top - target.rect.top) > 2
+        && Math.abs(item.rect.left - target.rect.left) <= 48;
+    }).sort(function (a,b) {
+      return Math.abs(a.rect.top-target.rect.top)-Math.abs(b.rect.top-target.rect.top);
+    });
+    if (!peers.length) return;
+    var delta = peers[0].rect.left - target.rect.left;
+    if (delta < 3 || delta > 40) return;
+    var span = document.createElement('span');
+    span.className = 'tt-altmetric-label-inset';
+    span.style.setProperty('--tt-altmetric-inset', Math.ceil(delta) + 'px');
+    var text = target.node;
+    text.parentNode.insertBefore(span,text);
+    span.appendChild(text);
+  }
+  function start() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        document.querySelectorAll('.altmetric-embed').forEach(alignMendeley);
+      });
+    }
+    // The provider injects the badges asynchronously; also handle new tiles.
+    new MutationObserver(function (records) {
+      if (records.some(function (record) {
+        var el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (el && el.closest('.altmetric-embed')) return true;
+        return Array.from(record.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.altmetric-embed') || n.querySelector('.altmetric-embed'));
+        });
+      })) schedule();
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('load',schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+}());
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sdpick">
+    <meta name="twitter:title" content="マンチェスターの地域防犯会議での調査結果の紹介 | TrustTracker">
+    <meta name="twitter:description" content="ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。">
+    <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg">
+    <meta name="twitter:image:alt" content="London skyline at sunset">    <meta name="description" content="ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="マンチェスターの地域防犯会議での調査結果の紹介 | TrustTracker">
+    <meta property="og:description" content="ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg">
+    <meta property="og:image:alt" content="London skyline at sunset">    <meta property="og:url" content="https://trusttracker.org/ja/media_main.php?media=media_eng_057">
+    <meta property="og:site_name" content="TrustTracker">
+    <link rel="canonical" href="https://trusttracker.org/ja/media_main.php?media=media_eng_057">
+    <link rel="stylesheet" href="/trusttracker/pico.min.css">
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/media_main.php?media=media_eng_057"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/media_main.php?media=media_eng_057"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/media_main.php?media=media_eng_057"><link rel="stylesheet" href="/trusttracker/inc/editorial.css"><link rel="stylesheet" href="/trusttracker/ja/site.css">    <title>マンチェスターの地域防犯会議での調査結果の紹介 | TrustTracker</title>
+<style>
+:root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
+body a{color:var(--link)}body a:hover{color:var(--link-hover)}
+@media(prefers-color-scheme:dark){:root{--page-bg:#10191e;--text:#e6edf3;--card-bg:#182b32;--card-border:#365057;--muted:#b6c6cd;--link:#8fd1cb;--link-hover:#b6e8e1;--primary:#8fd1cb;--primary-hover:#b6e8e1}html,body{background:#10191e;color:#e6edf3}}
+</style>
+	
+ 
+
+<link rel="icon" type="image/x-icon" href="/trusttracker/favicon.ico">
+
+<!-- Analytics disabled on parallel preview; production source is unchanged. -->
+
+
+<style>
+  .responsive-iframe {
+    float: right; /* Floats the iframe to the right */
+    width: 50%; /* Sets the width to 50% of the container */
+    margin: 20px; /* Adds space around the iframe */
+    height: auto; /* Adjust the height automatically */
+    aspect-ratio: 16 / 9; /* Maintains a 16:9 aspect ratio */
+  }
+
+
+</style>
+
+<style>
+  /* OpenAlex citation pill — stacked neatly below Altmetric donut */
+  .oa-cites {
+    display: block;          /* force new line */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+	margin-left: 8px;
+    float: right;            /* align right edge */
+    clear: right;            /* push below Altmetric donut */
+    text-align: right;
+    white-space: nowrap;
+  }
+  .oa-cites a { text-decoration: none; }
+</style>
+
+<script>
+(function () {
+  const MAILTO = "s.d.pickering@uva.nl";       // <- set this
+  const MAX_RPS = 8;                         // under OpenAlex limit
+  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;  // 24h
+
+  // --- utils ---
+  const norm = s => String(s||"").trim().toLowerCase();
+  const key  = doi => "oa:" + doi;
+  const getCache = doi => {
+    try {
+      const j = localStorage.getItem(key(doi));
+      if (!j) return null;
+      const { t, v } = JSON.parse(j);
+      return (Date.now() - t < CACHE_TTL_MS) ? v : null;
+    } catch { return null; }
+  };
+  const setCache = (doi, v) => {
+    try { localStorage.setItem(key(doi), JSON.stringify({ t: Date.now(), v })); } catch {}
+  };
+
+  // --- throttle (token bucket) ---
+  let tokens = MAX_RPS;
+  setInterval(() => { tokens = MAX_RPS; }, 1000);
+  const throttle = fn =>
+    new Promise((resolve, reject) => {
+      (function tick(){
+        if (tokens > 0) { tokens--; fn().then(resolve, reject); }
+        else setTimeout(tick, 120);
+      })();
+    });
+
+  async function fetchOpenAlex(doi) {
+    const url = `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,cited_by_count${MAILTO?`&mailto=${encodeURIComponent(MAILTO)}`:''}`;
+    let delay = 400;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await throttle(() => fetch(url, { mode: "cors" }));
+        if (r.status === 404) return null;                         // not in OpenAlex
+        if (r.status === 429 || r.status === 503) {                // backoff + retry
+          const ra = parseInt(r.headers.get("Retry-After")||"0",10);
+          await new Promise(res => setTimeout(res, ra ? ra*1000 : delay));
+          delay *= 2; continue;
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      } catch {
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+    throw new Error("OpenAlex failed after retries");
+  }
+
+  function paint(el, n, id) {
+    if (n == null) { el.textContent = "被引用数: —"; return; }
+    if (id) {
+      const a = document.createElement("a");
+      a.href = id; a.target = "_blank"; a.rel = "noopener";
+      a.title = "Citations via OpenAlex";
+      a.textContent = "被引用数: " + n;
+      el.replaceChildren(a);
+    } else {
+      el.textContent = "被引用数: " + n;
+    }
+  }
+
+  async function loadDoi(doi, targets) {
+    // cache first
+    const cached = getCache(doi);
+    if (cached) {
+      targets.forEach(t => paint(t, cached.cited_by_count, cached.id));
+      return;
+    }
+    try {
+      const data = await fetchOpenAlex(doi);
+      if (!data) { targets.forEach(t => t.textContent = "被引用数: —"); return; }
+      const val = { id: data.id || null, cited_by_count: (typeof data.cited_by_count === "number" ? data.cited_by_count : null) };
+      setCache(doi, val);
+      targets.forEach(t => paint(t, val.cited_by_count, val.id));
+    } catch {
+      targets.forEach(t => t.textContent = "被引用数: —");
+    }
+  }
+
+  function init() {
+    // gather nodes once; set placeholders
+    const nodes = Array.from(document.querySelectorAll('[data-openalex-doi]:not([data-oa-processed])'));
+    if (!nodes.length) return;
+
+    // mark processed + placeholder
+    nodes.forEach(el => { el.setAttribute("data-oa-processed", "1"); el.textContent = "被引用数: …"; });
+
+    // group by DOI to de-dupe
+    const groups = new Map();
+    for (const el of nodes) {
+      const doi = norm(el.getAttribute("data-openalex-doi"));
+      if (!doi) { el.textContent = "被引用数: —"; continue; }
+      if (!groups.has(doi)) groups.set(doi, []);
+      groups.get(doi).push(el);
+    }
+
+    // kick off lookups (throttled internally)
+    groups.forEach((targets, doi) => loadDoi(doi, targets));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style>
+  /* ===== Off-canvas navigation (scoped to tt-*) ===== */
+
+  /* Burger button (fixed, top-right) */
+  .tt-burger{
+    position: fixed; top: 14px; right: 14px;
+    z-index: 1100;
+    width: 52px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px;
+    background: #0f172a; color: #fff; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  /* --- Burger transparency & hover --- */
+.tt-burger {
+  background: rgba(15, 23, 42, 0.2);   /* same colour, 80% opacity */
+  backdrop-filter: blur(1px);          /* optional: softens what’s behind */
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tt-burger:hover,
+.tt-burger:focus {
+  background: rgba(15, 23, 42, 1.0);   /* fully opaque when hovered/focused */
+  box-shadow: 0 2px 14px rgba(0,0,0,.25);
+}
+
+  .tt-burger:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-burger svg{ width: 22px; height: 22px; }
+
+  /* Optional tiny brand (doesn't occupy a row) */
+  .tt-brand{
+    position: fixed; left: 16px; top: 18px; z-index: 1090;
+    font-weight: 800; color: #0f172a; text-decoration: none;
+    background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 8px;
+  }
+
+  /* Backdrop */
+  .tt-overlay{
+    position: fixed; inset: 0; background: rgba(15,23,42,.45);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .tt-overlay.is-open{ opacity: 1; visibility: visible; }
+
+  /* Panel */
+  .tt-offcanvas{
+    position: fixed; top: 0; right: 0;
+    height: 100vh; width: min(86vw, 240px);
+    background: #fff; color: #0f172a;
+    box-shadow: -12px 0 24px rgba(0,0,0,.18);
+    transform: translateX(100%); transition: transform .28s ease-in-out;
+    z-index: 1010; display: flex; flex-direction: column;
+  }
+  .tt-offcanvas.is-open{ transform: translateX(0); }
+  .tt-offcanvas:focus{ outline: none; } /* don’t show a big blue box on the panel */
+
+  .tt-offcanvas header{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  }
+
+  .tt-close{
+    border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px;
+  }
+  .tt-close:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-close svg{ width: 22px; height: 22px; }
+
+  .tt-nav{ padding: 10px 6px 10px 6px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .tt-nav ul{ list-style: none; margin: 0; padding: 0;
+              display: flex; flex-direction: column; }    /* force vertical */
+  .tt-nav li{ margin: 4px 0; display: block; }           /* defeat global inline rules */
+  .tt-nav a{
+    display: block; padding: 12px; border-radius: 10px;
+    text-decoration: none; color: #0f172a;
+  }
+  .tt-nav a:hover{ background: #f3f4f6; }
+  /* --- Off-canvas nav tidy-up --- */
+
+/* Give the panel a consistent inner gutter */
+.tt-nav{ padding: 1px 1px 1px 10px; }
+
+/* Links: square corners + balanced padding */
+.tt-nav a{
+  display: block;
+  padding: 10px 12px;       /* even left/right */
+  border-radius: 4px;       /* lose the big pill look */
+}
+
+/* Hover: subtle grey, not blue */
+.tt-nav a:hover{ background: #f5f5f5; }
+
+/* Kill Pico's filled focus/active pill */
+.tt-nav a:focus,
+.tt-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2563eb33; /* faint blue inner ring */
+  background: #f9fafb;                   /* light neutral instead of white */
+  border-radius: 14px;
+}
+
+/* If you ever mark current page: don't fill it either */
+.tt-nav a[aria-current],
+.tt-nav a.active{
+  background: transparent;
+  font-weight: 600;              /* optional: small emphasis */
+  box-shadow: none;
+}
+
+
+  /* Lock scroll when open */
+  body.tt-lock{ overflow: hidden; }
+
+  /* Mobile-only burger & panel */
+  @media (min-width: 1024px){
+    .tt-burger, .tt-overlay, .tt-offcanvas, .tt-brand { display: none !important; }
+  }
+/* === OVERRIDES: fill to bottom & remove white gap === */
+.tt-offcanvas{
+  background: #f3f4f6 !important;  /* match panel grey, not white */
+  bottom: 0;                        /* pin to bottom edge */
+  height: 100vh;                    /* ensure full viewport height */
+}
+
+.tt-offcanvas{ display: flex; flex-direction: column; } /* ensure a column layout */
+.tt-offcanvas header{ flex: 0 0 auto; }
+.tt-nav{ flex: 1 1 auto; overflow-y: auto; }            /* nav fills column; scrolls if long */
+/* === Make off-canvas fit its content (no full-height) === */
+.tt-offcanvas{
+  height: auto !important;                 /* shrink to content */
+  max-height: calc(100vh - 24px);          /* still safe on tiny screens */
+  bottom: auto !important;                 /* undo any bottom:0 pin */
+  background: #f3f4f6 !important;          /* keep your grey */
+  overflow-y: auto;                         /* scroll only if it exceeds max-height */
+  margin-top: 12px;                         /* small gap from top (optional) */
+  box-shadow: -12px 0 24px rgba(0,0,0,.18);
+}
+
+/* Stop the nav from stretching to fill vertical space */
+.tt-nav{
+  flex: 0 0 auto !important;               /* was flex: 1 1 auto; */
+}
+
+/* Header stays natural height */
+.tt-offcanvas header{
+  flex: 0 0 auto;
+}
+
+
+/* === Rounded edges for the whole off-canvas menu === */
+.tt-offcanvas {
+  border-radius: 14px 0 0 18px; /* rounds top-left and bottom-left corners */
+  overflow: hidden;             /* prevents background peeking through corners */
+  background: #f3f4f6 !important; /* keep your current grey background */
+}
+
+/* Optional: add a subtle border so the curve stands out */
+.tt-offcanvas {
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* === TrustTracker unified card style (light & dark) === */
+:root{
+  --tt-card-radius: 14px;
+  --tt-card-bg: #ffffff;
+  --tt-card-border: rgba(0,0,0,.10);
+  --tt-card-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --tt-card-bg: #2a2a2a;                 /* your dark tile colour */
+    --tt-card-border: rgba(255,255,255,.14);
+    --tt-card-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* Apply to: carousel slides, featured-media tiles, and generic research boxes */
+
+.feature-grid article.feature-card,
+.research-box{
+  background-color: var(--tt-card-bg) !important;
+  border: 1px solid var(--tt-card-border) !important;
+  border-radius: var(--tt-card-radius) !important;
+  box-shadow: var(--tt-card-shadow) !important;
+  overflow: hidden; /* clip hero images to the rounded corners */
+}
+
+/* Ensure inner wrappers don't “reset” the background */
+
+.feature-grid article.feature-card .feature-inner{
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Optional: a tiny hover lift on pointer devices */
+@media (hover:hover){
+  .carousel .slide:hover,
+  .feature-grid article.feature-card:hover,
+  .research-box:hover{
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  }
+}
+
+/* Keep overlay focus ring readable on dark */
+.feature-grid article.feature-card > .stretched-link:focus,
+.carousel .slide > .stretched-link:focus{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: var(--tt-card-radius);
+}
+
+</style>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "TrustTracker",
+  "alternateName": "UK–Japan TrustTracker",
+  "url": "https://trusttracker.org",
+  "description": "The UK–Japan TrustTracker programme monitors how public trust underpins progress toward the UN Sustainable Development Goals, focusing on governance, science, AI, and social cohesion.",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven D. Pickering",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/p/i/s.d.pickering/s.d.pickering.html"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1357-2994",
+      "https://www.linkedin.com/in/stevepickering/",
+      "https://twitter.com/sdpick"
+    ]
+  },
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "AISSR",
+      "url": "https://aissr.uva.nl/"
+    },
+    {
+      "@type": "Organization",
+      "name": "ESRC",
+      "url": "https://www.ukri.org/councils/esrc/"
+    },
+    {
+      "@type": "Organization",
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/"
+    }
+  ],
+  "keywords": ["trust", "public opinion", "UK", "Japan", "AI", "governance", "science", "comparative politics"],
+  "sameAs": [
+    "https://trusttracker.org",
+    "https://twitter.com/sdpick",
+    "https://www.linkedin.com/in/stevepickering/"
+  ]
+}
+</script>
+
+
+
+<style>
+.tt-skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-180%);background:#173b43;color:white!important;padding:12px 18px;border-radius:6px;font-weight:700}.tt-skip-link:focus{transform:none}
+:where(a,button,input,select,summary):focus-visible{outline:3px solid #8b63b6!important;outline-offset:3px}
+#ttOffcanvas[hidden],#ttOverlay[hidden],#ttMenuToggle[hidden]{display:none!important}
+.tt-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:24px;background:#e5e9e8;padding:10px 24px!important;font-size:16px;line-height:1.3;box-shadow:none}
+.tt-desktop-brand{font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#243b45!important;text-decoration:none}
+.tt-desktop-nav ul{display:flex!important;align-items:center;gap:1px;flex-wrap:wrap;list-style:none;width:auto;margin:0;padding:0;justify-content:center}.tt-desktop-nav ul li{display:block;width:auto;margin:0;padding:0}.tt-desktop-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:10px!important;margin:0!important;color:#08646a;text-decoration:none}.tt-desktop-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:7px}
+.tt-burger{display:none!important;background:#173b43;color:white;border:1px solid #ffffff70;box-shadow:0 2px 10px #122f3520}
+.tt-offcanvas{width:min(90vw,300px);max-height:calc(100dvh - 24px);height:auto!important;border-radius:14px;right:12px;margin-top:12px;bottom:auto!important;background:#f3f6f5!important;overflow-y:auto!important;display:flex;transition:none}
+.tt-offcanvas header{position:sticky;top:0;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px}.tt-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:10px;color:#173b43;border:1px solid #c7d3d2;background:transparent}.tt-close svg{width:22px;height:22px}
+.tt-offcanvas .tt-nav{background:transparent;padding:4px 12px 12px;overflow:visible}.tt-offcanvas .tt-nav ul{display:flex!important;flex-direction:column;margin:0;padding:0;list-style:none;gap:0}.tt-offcanvas .tt-nav li{display:block;margin:0;width:100%;padding:0}.tt-offcanvas .tt-nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:10px 12px;color:#173b43;border-radius:5px}.tt-offcanvas .tt-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:5px}.tt-offcanvas .tt-nav a:hover{background:#e0eae7}
+.tt-story nav{background:transparent;justify-content:flex-start}.tt-story .s-nav{gap:12px 26px}.tt-story .s-nav a,.tt-story .s-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.tt-story .s-plot:focus-visible{outline:3px solid #8b63b6;outline-offset:4px}
+.sdg-badges{flex-wrap:wrap!important}main{min-width:0}main :is(input,select){min-width:0}main :is(h1,h2,h3,p,a){overflow-wrap:break-word}main summary{min-height:44px;align-content:center}
+@media(max-width:1199px){.tt-desktop-nav{flex-wrap:wrap;gap:4px 12px;padding:10px 18px!important}.tt-desktop-nav ul{gap:0}.tt-desktop-nav ul a{padding:10px 8px!important}.tt-js .tt-desktop-nav{display:none!important}.tt-js .tt-burger:not([hidden]){display:inline-flex!important}.tt-offcanvas:not([hidden]){display:flex!important}.tt-overlay:not([hidden]){display:block!important}.tt-js main{padding-top:86px!important}}
+@media(min-width:1200px){.tt-offcanvas,.tt-overlay{display:none!important}.tt-burger{display:none!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32}.tt-desktop-brand,.tt-desktop-nav ul a{color:#b6e8e1!important}.tt-offcanvas{background:#182b32!important;color:#e6edf3;border-color:#365057}.tt-close{color:#e6edf3;border-color:#52656d}.tt-offcanvas .tt-nav a{color:#e6edf3}.tt-offcanvas .tt-nav a:hover,.tt-offcanvas .tt-nav a:focus{background:#24434a}.tt-story .s-card{background:var(--s-paper)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>.tt-support .research-box{padding:24px}.tt-support h2{font-size:1.4rem}.tt-support p{font-size:.85rem}.tt-support img{width:100%;max-width:600px;height:auto}.tt-support figure{margin-bottom:0}</style>
+<style>
+/* A stationary research identity; the existing menu behaviour is retained. */
+.tt-desktop-nav{justify-content:space-between;gap:28px;padding:14px max(24px,calc((100vw - 1200px)/2))!important;background:#f3f5f4;border-bottom:1px solid #d5e0de}
+.tt-desktop-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.15;min-height:48px}
+.tt-desktop-brand span{font-size:22px;letter-spacing:-.035em;font-weight:800}
+.tt-desktop-brand small{font-size:12px;font-weight:500;letter-spacing:.035em;color:#52656d}
+.tt-desktop-nav ul{flex-wrap:wrap;gap:0}.tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important;white-space:nowrap}
+@media(max-width:1199px){.tt-desktop-nav,.tt-js .tt-desktop-nav{display:flex!important;justify-content:flex-start;flex-wrap:wrap;padding:16px 20px!important;gap:12px}.tt-js .tt-desktop-nav ul{display:none!important}.tt-desktop-nav ul{flex-wrap:wrap}.tt-desktop-brand{margin-right:64px}.tt-burger{top:16px;right:20px}.tt-js main{padding-top:36px!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32;border-color:#365057}.tt-desktop-brand small{color:#b6c6cd}}
+
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<a class="tt-skip-link" href="#main-content">本文へ移動</a>
+<button id="ttMenuToggle" class="tt-burger" aria-controls="ttOffcanvas" aria-expanded="false" aria-label="メニューを開く" hidden>
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ttOverlay" class="tt-overlay" hidden></div>
+<aside id="ttOffcanvas" class="tt-offcanvas" role="dialog" aria-modal="true" aria-label="サイトメニュー" aria-hidden="true" tabindex="-1" hidden inert>
+ <header><strong>TrustTracker</strong><button id="ttMenuClose" class="tt-close" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <nav class="tt-nav" aria-label="サイトのメニュー"><ul><li><a href="/trusttracker/ja/index.html">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html" aria-current="page">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/media_main--media-media_eng_057-09bd4bd4.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+</aside>
+<nav class="container-fluid tt-desktop-nav" aria-label="サイトのメニュー"><a class="tt-desktop-brand" href="/trusttracker/ja/index.html"><span>TrustTracker</span><small>社会の信頼を研究する</small></a><ul><li><a href="/trusttracker/ja/index.html">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html" aria-current="page">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/media_main--media-media_eng_057-09bd4bd4.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+<main class="tt-story" id="main-content" tabindex="-1">
+<p class="s-kicker">TrustTracker / メディアと社会への貢献</p>
+<p><a href="/trusttracker/ja/media_main.html">← メディア掲載の一覧</a></p><h1>マンチェスターの地域防犯会議での調査結果の紹介</h1><p class="ja-meta">Neighbourhood Watch Network · 2024年9月23日</p><img class="ja-cover" referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/a/a1/London_Skyline_purple_sunset.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg" alt="夕暮れのロンドン"><p class="ja-meta">写真：flapcats · <a href="https://commons.wikimedia.org/wiki/File:London_Skyline_purple_sunset.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="e-narrow"><p>ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。</p></div><div class="ja-actions"><a class="ja-button" href="https://www.ourwatch.org.uk/sites/default/files/documents/2024-09/Solutions%20Focused%20Policing.pdf#page=3">元の記事・番組へ（英語） →</a><a href="/trusttracker/media_main--media-media_eng_057-09bd4bd4.html">英語版の紹介 →</a></div>
+<section class="s-section e-narrow"><h2>関連資料</h2><ul class="s-list"><li><a href="https://www.theguardian.com/uk-news/2024/apr/18/only-40-of-people-in-england-trust-their-police-force-research-reveals">引用元の『ガーディアン』記事 →</a></li></ul></section><section class="s-section"><h2>関連する研究</h2><div class="s-grid"><article class="s-card ja-record" data-search="警察への信頼、ジェンダー、ロンドン ロンドンの女性は男性よりも警察への信頼が低い傾向にあります。ジェンダーと居住地域が重なることで生じる違いを検討します。 Trust, the police and gender: London, you have a problem with women Pickering, S. D., &amp; Dorussen, H., &amp; Hansen, M. E., &amp; Reifler, J., &amp; Scotto, T., &amp; Sunahara, Y., &amp; Yen, D. (2024). London, you have a problem with women: Trust towards the police in England. Policing &amp; Society, 34 8, 747–762. In press. Policing &amp; inequality Policing &amp; Society, 34"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/london_problem_women.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">イングランド · 2024</p><h2><a href="/trusttracker/ja/publications--publication-police_london-0ab8c92f.html">警察への信頼、ジェンダー、ロンドン</a></h2><p>ロンドンの女性は男性よりも警察への信頼が低い傾向にあります。ジェンダーと居住地域が重なることで生じる違いを検討します。</p><p class="ja-meta" lang="en">Policing &amp; Society, 34</p><div class="ja-sdg"><img src="/trusttracker/p/sdgs/sdg5.svg" alt="SDG 5"><img src="/trusttracker/p/sdgs/sdg10.svg" alt="SDG 10"><img src="/trusttracker/p/sdgs/sdg11.svg" alt="SDG 11"><img src="/trusttracker/p/sdgs/sdg16.svg" alt="SDG 16"><span class="oa-cites" data-openalex-doi="10.1080/10439463.2024.2334009">被引用数: …</span></div><div class="s-links"><a href="/trusttracker/ja/publications--publication-police_london-0ab8c92f.html">研究の紹介 →</a><a href="https://doi.org/10.1080/10439463.2024.2334009">原論文（英語） →</a><a href="https://doi.org/10.7910/DVN/2XLCM0">データ・コード →</a></div></div></article></div></section>
+</main>
+<script>
+document.querySelectorAll('[data-ja-embed]').forEach(button=>{button.hidden=false;button.addEventListener('click',()=>{const target=document.getElementById(button.getAttribute('aria-controls'));if(target.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.src=button.dataset.jaEmbed;frame.title=button.dataset.playerTitle;frame.loading='lazy';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;target.append(frame);target.hidden=false;button.setAttribute('aria-expanded','true');button.hidden=true;});});
+
+(()=>{let input=document.getElementById('ja-search');if(!input)return;let cards=[...document.querySelectorAll('.ja-record')],status=document.getElementById('ja-status'),empty=document.getElementById('ja-empty');document.getElementById('ja-tools').hidden=false;function filter(){let q=input.value.normalize('NFKC').toLocaleLowerCase('ja').trim().split(/\s+/).filter(Boolean),n=0;cards.forEach(c=>{let hay=c.dataset.search.normalize('NFKC').toLocaleLowerCase('ja');c.hidden=!q.every(w=>hay.includes(w));if(!c.hidden)n++;});status.textContent=n+'件を表示';empty.hidden=n!==0;}input.addEventListener('input',filter);filter();})();
+</script>
+    <section class="container tt-support"> 
+        <div class="research-box">
+            
+                    <style>
+      @media (prefers-color-scheme: dark) {
+        .research-box h2 {
+          color: #ffffff !important;
+        }
+      }
+    </style>
+                    <h2 class="minSpace">研究助成</h2>
+                
+                <p>本研究の当初の研究プログラムは、<a href="https://www.jsps.go.jp/j-bottom/03_i_jyoukyou.html">日本学術振興会（JSPS、課題番号 JPJSJRP 20211704）</a>と、<a href="https://www.ukri.org/news/uk-japanese-collaboration-to-address-covid-19-challenges/">英国UKRIの経済社会研究会議（ESRC、課題番号 ES/W011913/1）</a>の助成を受けました。</p>                <div class="grid">
+                    <figure>
+					<picture>
+  <!-- dark mode version -->
+  <source srcset="/trusttracker/p/joint_logo_inv.png" media="(prefers-color-scheme: dark)">
+  <!-- default (light mode) -->
+  <img src="/trusttracker/p/joint_logo.png" alt="JSPS and UKRI/ ESRC logos">
+</picture>
+                    </figure>
+                </div>
+            
+        </div>
+    </section>
+    <footer class="container">
+        <small><a href="/trusttracker/ja/updates.html">信頼を考える</a> · <a href="/trusttracker/feed.xml">RSS（英語）</a> · <a href="/trusttracker/privacy.html">プライバシーポリシー（英語）</a></small>    </footer>
+	
+	<script>
+document.querySelectorAll("[data-tt-language]").forEach(a=>{if(location.hash)a.hash=location.hash;});
+(()=>{
+ const toggle=document.getElementById('ttMenuToggle'),close=document.getElementById('ttMenuClose'),panel=document.getElementById('ttOffcanvas'),overlay=document.getElementById('ttOverlay');
+ if(!toggle||!close||!panel||!overlay)return;
+ let previous=null,background=[];
+ const focusable=()=>[...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+ function openMenu(){
+  if(!panel.hidden)return;previous=document.activeElement;panel.hidden=false;panel.inert=false;overlay.hidden=false;panel.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('tt-lock');toggle.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');
+  background=[...document.body.children].filter(el=>el!==panel&&el!==overlay&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);background.forEach(([el])=>el.inert=true);close.focus();
+ }
+ function closeMenu(restore=true){
+  if(panel.hidden)return;background.forEach(([el,value])=>el.inert=value);background=[];panel.classList.remove('is-open');overlay.classList.remove('is-open');panel.hidden=true;panel.inert=true;overlay.hidden=true;document.body.classList.remove('tt-lock');toggle.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');if(restore&&previous&&previous.isConnected)previous.focus();
+ }
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',()=>closeMenu());overlay.addEventListener('click',()=>closeMenu());
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}if(e.key==='Tab'){const items=focusable(),first=items[0],last=items[items.length-1];if(!items.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target))close.focus()});
+ window.matchMedia('(min-width:1200px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
+ toggle.hidden=false;document.documentElement.classList.add('tt-js');
+})();
+</script>
+
+</body>
+</html>

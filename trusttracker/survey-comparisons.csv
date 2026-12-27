@@ -1,0 +1,9 @@
+country,measure,label_en,label_ja,value,scale,period,source
+eng,news,Traditional news,従来型メディア,3.52,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+eng,news,Social media news,SNSのニュース,2.44,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+eng,news,BBC,BBC,3.55,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+jpn,news,Traditional news,従来型メディア,3.79,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+jpn,news,Social media news,SNSのニュース,3.40,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+jpn,news,NHK,NHK,3.11,1 to 7,2022-12 to 2024-06,https://doi.org/10.1515/commun-2024-0184
+eng,work,England,イングランド,41,percent reporting more home working than pre-pandemic,2022-09 to 2023-12,https://committees.parliament.uk/writtenevidence/139377/html/
+jpn,work,Japan,日本,21,percent reporting more home working than pre-pandemic,2022-09 to 2023-12,https://committees.parliament.uk/writtenevidence/139377/html/

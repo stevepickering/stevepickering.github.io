@@ -1,0 +1,265 @@
+<svg role="img" aria-label="在宅勤務と心理的苦痛との関連は、業種によって異なる" xmlns:xlink="http://www.w3.org/1999/xlink" width="756pt" height="295.2pt" viewBox="0 0 756 295.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:description>https://doi.org/10.1016/j.jadr.2026.101215 | Japan, 16 monthly surveys, September 2022–December 2023. Points are adjusted odds ratios; lines show 95% confidence intervals. Complete-case models: other sectors n=11,271; health and welfare services n=1,651. Severe distress: K6 ≥13 (0–24 scoring). The dashed line at 1 indicates no association. These observational associations do not establish that home working caused distress.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 295.2 
+L 756 295.2 
+L 756 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 264.6 227.304 
+L 718.2 227.304 
+L 718.2 59.04 
+L 264.6 59.04 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 264.6 227.304 
+L 264.6 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m9bc1bb93e6" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52636c; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="264.6" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="264.6" y="243.422125" transform="rotate(-0 264.6 243.422125)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 329.4 227.304 
+L 329.4 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="329.4" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="329.4" y="243.422125" transform="rotate(-0 329.4 243.422125)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 394.2 227.304 
+L 394.2 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="394.2" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="394.2" y="243.422125" transform="rotate(-0 394.2 243.422125)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 459 227.304 
+L 459 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="459" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="459" y="243.422125" transform="rotate(-0 459 243.422125)">2.0</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 523.8 227.304 
+L 523.8 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="523.8" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="523.8" y="243.422125" transform="rotate(-0 523.8 243.422125)">2.5</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 588.6 227.304 
+L 588.6 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="588.6" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="588.6" y="243.422125" transform="rotate(-0 588.6 243.422125)">3.0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 653.4 227.304 
+L 653.4 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="653.4" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="653.4" y="243.422125" transform="rotate(-0 653.4 243.422125)">3.5</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15">
+      <path d="M 718.2 227.304 
+L 718.2 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #e4eaea; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9bc1bb93e6" x="718.2" y="227.304" style="fill: #52636c; stroke: #52636c; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #52636c" x="718.2" y="243.422125" transform="rotate(-0 718.2 243.422125)">4.0</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #243b45" x="491.4" y="270.035875" transform="rotate(-0 491.4 270.035875)">調整済みオッズ比（95%信頼区間）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_17"/>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: end; fill: #243b45" x="252.6" y="189.797062" transform="rotate(-0 252.6 189.797062)">その他の業種</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: end; fill: #243b45" x="252.6" y="105.665063" transform="rotate(-0 252.6 105.665063)">医療・福祉部門</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 329.4 227.304 
+L 329.4 59.04 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke-dasharray: 5.55,2.4; stroke-dashoffset: 0; stroke: #7555a3; stroke-width: 1.5"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 264.6 227.304 
+L 718.2 227.304 
+" style="fill: none; stroke: #ccd8d9; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 317.736 185.238 
+L 355.32 185.238 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #08777b; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_20">
+    <defs>
+     <path id="m6c4cbec054" d="M 0 5 
+L 0 -5 
+" style="stroke: #08777b"/>
+    </defs>
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#m6c4cbec054" x="317.736" y="185.238" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+   <g id="line2d_21">
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#m6c4cbec054" x="355.32" y="185.238" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 11px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #243b45" x="335.88" y="171.238" transform="rotate(-0 335.88 171.238)">1.05 (0.91–1.20)</text>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 392.904 101.106 
+L 641.736 101.106 
+" clip-path="url(#p4c34c9a8cc)" style="fill: none; stroke: #08777b; stroke-width: 1.5"/>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#m6c4cbec054" x="392.904" y="101.106" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#m6c4cbec054" x="641.736" y="101.106" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: middle; fill: #243b45" x="491.4" y="87.106" transform="rotate(-0 491.4 87.106)">2.25 (1.49–3.41)</text>
+   </g>
+   <g id="line2d_24">
+    <defs>
+     <path id="mf75cdc378c" d="M 0 4.5 
+C 1.193414 4.5 2.338109 4.025852 3.181981 3.181981 
+C 4.025852 2.338109 4.5 1.193414 4.5 0 
+C 4.5 -1.193414 4.025852 -2.338109 3.181981 -3.181981 
+C 2.338109 -4.025852 1.193414 -4.5 0 -4.5 
+C -1.193414 -4.5 -2.338109 -4.025852 -3.181981 -3.181981 
+C -4.025852 -2.338109 -4.5 -1.193414 -4.5 0 
+C -4.5 1.193414 -4.025852 2.338109 -3.181981 3.181981 
+C -2.338109 4.025852 -1.193414 4.5 0 4.5 
+z
+" style="stroke: #08777b"/>
+    </defs>
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#mf75cdc378c" x="335.88" y="185.238" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#p4c34c9a8cc)">
+     <use xlink:href="#mf75cdc378c" x="491.4" y="101.106" style="fill: #08777b; stroke: #08777b"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 8px; font-family: 'Yu Gothic', Meiryo, sans-serif; text-anchor: start; fill: #52636c" x="15.12" y="287.82" transform="rotate(-0 15.12 287.82)">Pickering, Hansen &amp; Sunahara (2026), Journal of Affective Disorders Reports, Table 5</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4c34c9a8cc">
+   <rect x="264.6" y="59.04" width="453.6" height="168.264"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,37 @@
+html[lang=ja]{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:normal}
+html[lang=ja] .tt-story{font-family:inherit;line-height:1.9}
+html[lang=ja] .tt-story h1{font-size:clamp(32px,4.4vw,54px);line-height:1.5;letter-spacing:.015em;max-width:1000px}
+html[lang=ja] .tt-story h2{font-size:clamp(24px,2.6vw,32px);line-height:1.6;letter-spacing:0}
+html[lang=ja] .tt-story h3{line-height:1.6;letter-spacing:0;font-size:22px}
+html[lang=ja] .tt-story p{line-height:1.95;margin-bottom:18px}
+html[lang=ja] .tt-story .s-kicker{letter-spacing:.08em;font-size:13px;margin-bottom:16px}
+html[lang=ja] .s-intro{font-size:19px;line-height:2;max-width:880px}
+html[lang=ja] .s-card h2{font-size:23px}.ja-hero{max-width:900px;padding:15px 0 35px}.ja-hero h1 strong{color:var(--s-teal)}
+.ja-actions{display:flex;gap:16px 24px;flex-wrap:wrap;align-items:center;margin:26px 0}.ja-button{display:inline-flex;align-items:center;min-height:48px;padding:11px 22px;background:#08646a;color:#fff!important;border-radius:7px;font-weight:650}
+.ja-search{margin:28px 0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}.ja-search label{font-size:15px}.ja-search input,.ja-search select{margin:8px 0 0;width:100%}
+.ja-meta{font-size:13px;color:var(--s-muted);margin:10px 0!important}.ja-empty{padding:24px;background:var(--s-soft)}.ja-cover{width:100%;max-height:540px;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:24px 0}
+.ja-sdg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}.ja-sdg img{width:36px;height:36px}.ja-sdg .oa-cites{margin-left:auto;font-size:14px}.ja-citation{font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+html[lang=ja] .tt-story .s-card{margin:0}html[lang=ja] .tt-story .s-card-body{gap:6px}html[lang=ja] .tt-story .s-card p{font-size:16px}
+.ja-person{display:grid;grid-template-columns:85px minmax(0,1fr);gap:18px}.ja-person img{width:85px;height:100px;object-fit:cover;border-radius:8px}.ja-person h3{font-size:19px!important}.ja-person p{font-size:14px!important}
+.ja-contact{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px}.ja-contact img{width:150px;height:188px;object-fit:cover;border-radius:8px}.ja-contact a{overflow-wrap:anywhere}.ja-chart svg text{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif!important}
+.ja-chart .s-plot{background:#fff}.ja-subnav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:16px 0 32px}.ja-subnav a{min-height:44px;display:inline-flex;align-items:center}
+html[lang=ja] .tt-desktop-nav{gap:16px;padding-left:20px!important;padding-right:20px!important}html[lang=ja] .tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important}html[lang=ja] .tt-story [hidden]{display:none!important}
+@media(max-width:800px){.ja-contact{grid-template-columns:110px minmax(0,1fr)}.ja-contact img{width:110px;height:138px}}
+@media(max-width:650px){html[lang=ja] .tt-story h1{font-size:32px}.ja-search{grid-template-columns:1fr}.ja-hero{padding-top:0}.ja-contact{grid-template-columns:85px minmax(0,1fr);gap:16px}.ja-contact img{width:85px;height:107px}.ja-chart .s-plot svg{min-width:580px}.ja-person{grid-template-columns:70px minmax(0,1fr)}.ja-person img{width:70px;height:83px}}
+@media(prefers-color-scheme:dark){.ja-button{background:#8fd1cb;color:#132f36!important}}
+
+html[lang=ja] .s-two>section:has(>.ja-record[hidden]){display:none}
+
+.ja-player{margin:18px 0}.ja-player iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:10px}.ja-player-audio iframe{aspect-ratio:auto;height:185px}.ja-review-pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}.ja-review-pair [lang=en]{font-family:system-ui,sans-serif;line-height:1.75}.ja-review-pair h3{font-size:18px!important}.ja-review-index{columns:2;font-size:15px}.ja-review-entry{scroll-margin-top:24px}.ja-review-links{font-size:14px;display:flex;gap:18px;flex-wrap:wrap}.ja-event-programme{list-style:none;padding:0}.ja-event-programme li{border-bottom:1px solid var(--s-line);padding:16px 0}.ja-event-programme strong{display:block}.ja-event-programme span{display:block;font-size:15px;color:var(--s-muted);margin-top:6px}@media(max-width:750px){.ja-review-pair{grid-template-columns:1fr}.ja-review-index{columns:1}}
+
+.ja-narrative::after{content:"";display:block;clear:both}.ja-metrics{float:right;width:280px;max-width:44%;margin:0 0 22px 24px;padding:0 0 12px 18px;border-left:1px solid var(--s-line)}.ja-metrics small{display:block;font-size:13px;color:var(--s-muted);margin-bottom:10px}.tt-story .ja-metrics .altmetric-embed{float:none;text-align:left;background:transparent!important}.ja-metrics .oa-cites{display:block;font-size:15px;margin-top:12px}@media(max-width:700px){.ja-metrics{float:none;width:auto;max-width:none;margin:0 0 22px;padding:0 0 16px;border-left:0;border-bottom:1px solid var(--s-line)}}
+
+/* Match the English homepage composition and image framing. */
+html[lang=ja] .ja-home .ja-home-hero{grid-template-columns:1.05fr 1fr;gap:52px}
+html[lang=ja] .ja-home .ja-home-lead{transform:rotate(1deg);border-radius:16px;box-shadow:0 8px 26px #122f3510}
+html[lang=ja] .ja-home .ja-home-lead>img{height:245px;aspect-ratio:auto;border-radius:0;object-fit:cover}
+html[lang=ja] .ja-home-project{display:grid;grid-template-columns:145px minmax(0,1fr);gap:22px;align-items:start;margin:0;padding:0;background:transparent;box-shadow:none;border:0}
+html[lang=ja] .ja-home-project>img{width:145px;height:175px;object-fit:cover;border-radius:10px}
+html[lang=ja] .ja-home-project h3{font-size:23px}html[lang=ja] .ja-home-project p{font-size:16px}
+@media(max-width:900px){html[lang=ja] .ja-home .ja-home-hero{gap:28px}html[lang=ja] .ja-home .ja-home-lead>img{height:210px}html[lang=ja] .ja-home-project{grid-template-columns:100px minmax(0,1fr);gap:16px}html[lang=ja] .ja-home-project>img{width:100px;height:150px}}
+@media(max-width:650px){html[lang=ja] .ja-home .ja-home-hero{grid-template-columns:1fr;gap:32px}html[lang=ja] .ja-home .ja-home-lead{transform:none}html[lang=ja] .ja-home .ja-home-lead>img{height:200px}}

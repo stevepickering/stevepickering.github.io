@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="auto">
+<head>
+
+
+<style>
+  .altmetric-embed { float: right; text-align: right; }
+
+  /* Fade-in for appended items */
+  .tt-fade { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .tt-fade.tt-in { opacity: 1; transform: none; }
+
+  /* Infinite feed layout under the main tile */
+  .tt-feed { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tt-sentinel { height: 40px; }
+
+  /* Make sure nested research boxes don't double shadows (if you use inner shadows elsewhere) */
+  .research-box.no-inner-shadow { box-shadow: none !important; }
+  
+/* Intro text */
+.sdg-intro {
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Container */
+.sdg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Badge itself */
+.sdg-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Icon image only */
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border-radius: 0;   /* removes any rounding or blue box */
+  box-shadow: none;
+}
+
+/* Hide tooltip bubble + text span entirely */
+.sdg-badge .tip {
+  display: none;
+}
+
+/* Force SDG badges to display inline on one line */
+.sdg-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sdg-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+
+
+
+</style>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script>
+  // Defensive: if Altmetric loaded before DOM ready, try a gentle init.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (typeof window._altmetric_embed_init === 'function') {
+      try { window._altmetric_embed_init(); } catch(e){}
+    }
+  });
+</script>
+
+<style>
+/* Some versions of the condensed legend omit the text inset for Mendeley.
+   Only apply the measured correction to the text, not the colour swatch. */
+.altmetric-embed .tt-altmetric-label-inset {
+  display: inline-block;
+  margin-left: var(--tt-altmetric-inset, 0px) !important;
+  white-space: nowrap;
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function textRect(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  }
+  function alignMendeley(badge) {
+    if (badge.querySelector('.tt-altmetric-label-inset')) return;
+    var walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+    var labels = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue.trim();
+      if (!/^(?:News|Blogs?|X|Twitter|Reddit|Bluesky|Facebook|Wikipedia|Policy|Video|Mendeley|LinkedIn|F1000|Peer review|Patents?|Research highlights|Weibo|Threads)(?:\s*\(|\s*$)/i.test(text)) continue;
+      var rect = textRect(node);
+      if (rect.width && rect.height) labels.push({node:node, text:text, rect:rect});
+    }
+    var target = labels.find(function (item) {return /^Mendeley\b/i.test(item.text);});
+    if (!target) return;
+    // Compare with the neighbouring visible legend labels, rather than assuming
+    // a specific vendor-generated class name, font size or swatch width.
+    var peers = labels.filter(function (item) {
+      return item !== target && Math.abs(item.rect.top - target.rect.top) > 2
+        && Math.abs(item.rect.left - target.rect.left) <= 48;
+    }).sort(function (a,b) {
+      return Math.abs(a.rect.top-target.rect.top)-Math.abs(b.rect.top-target.rect.top);
+    });
+    if (!peers.length) return;
+    var delta = peers[0].rect.left - target.rect.left;
+    if (delta < 3 || delta > 40) return;
+    var span = document.createElement('span');
+    span.className = 'tt-altmetric-label-inset';
+    span.style.setProperty('--tt-altmetric-inset', Math.ceil(delta) + 'px');
+    var text = target.node;
+    text.parentNode.insertBefore(span,text);
+    span.appendChild(text);
+  }
+  function start() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        document.querySelectorAll('.altmetric-embed').forEach(alignMendeley);
+      });
+    }
+    // The provider injects the badges asynchronously; also handle new tiles.
+    new MutationObserver(function (records) {
+      if (records.some(function (record) {
+        var el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (el && el.closest('.altmetric-embed')) return true;
+        return Array.from(record.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.altmetric-embed') || n.querySelector('.altmetric-embed'));
+        });
+      })) schedule();
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('load',schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+}());
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sdpick">
+    <meta name="twitter:title" content="メディアと社会への貢献 | TrustTracker">
+    <meta name="twitter:description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta name="twitter:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta name="description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="メディアと社会への貢献 | TrustTracker">
+    <meta property="og:description" content="日本と英国の比較から、社会のさまざまな場面における信頼を研究する国際共同研究です。">
+    <meta property="og:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta property="og:url" content="https://trusttracker.org/ja/media_main.php">
+    <meta property="og:site_name" content="TrustTracker">
+    <link rel="canonical" href="https://trusttracker.org/ja/media_main.php">
+    <link rel="stylesheet" href="/trusttracker/pico.min.css">
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/media_main.php"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/media_main.php"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/media_main.php"><link rel="stylesheet" href="/trusttracker/inc/editorial.css"><link rel="stylesheet" href="/trusttracker/ja/site.css">    <title>メディアと社会への貢献 | TrustTracker</title>
+<style>
+:root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
+body a{color:var(--link)}body a:hover{color:var(--link-hover)}
+@media(prefers-color-scheme:dark){:root{--page-bg:#10191e;--text:#e6edf3;--card-bg:#182b32;--card-border:#365057;--muted:#b6c6cd;--link:#8fd1cb;--link-hover:#b6e8e1;--primary:#8fd1cb;--primary-hover:#b6e8e1}html,body{background:#10191e;color:#e6edf3}}
+</style>
+	
+ 
+
+<link rel="icon" type="image/x-icon" href="/trusttracker/favicon.ico">
+
+<!-- Analytics disabled on parallel preview; production source is unchanged. -->
+
+
+<style>
+  .responsive-iframe {
+    float: right; /* Floats the iframe to the right */
+    width: 50%; /* Sets the width to 50% of the container */
+    margin: 20px; /* Adds space around the iframe */
+    height: auto; /* Adjust the height automatically */
+    aspect-ratio: 16 / 9; /* Maintains a 16:9 aspect ratio */
+  }
+
+
+</style>
+
+<style>
+  /* OpenAlex citation pill — stacked neatly below Altmetric donut */
+  .oa-cites {
+    display: block;          /* force new line */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+	margin-left: 8px;
+    float: right;            /* align right edge */
+    clear: right;            /* push below Altmetric donut */
+    text-align: right;
+    white-space: nowrap;
+  }
+  .oa-cites a { text-decoration: none; }
+</style>
+
+<script>
+(function () {
+  const MAILTO = "s.d.pickering@uva.nl";       // <- set this
+  const MAX_RPS = 8;                         // under OpenAlex limit
+  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;  // 24h
+
+  // --- utils ---
+  const norm = s => String(s||"").trim().toLowerCase();
+  const key  = doi => "oa:" + doi;
+  const getCache = doi => {
+    try {
+      const j = localStorage.getItem(key(doi));
+      if (!j) return null;
+      const { t, v } = JSON.parse(j);
+      return (Date.now() - t < CACHE_TTL_MS) ? v : null;
+    } catch { return null; }
+  };
+  const setCache = (doi, v) => {
+    try { localStorage.setItem(key(doi), JSON.stringify({ t: Date.now(), v })); } catch {}
+  };
+
+  // --- throttle (token bucket) ---
+  let tokens = MAX_RPS;
+  setInterval(() => { tokens = MAX_RPS; }, 1000);
+  const throttle = fn =>
+    new Promise((resolve, reject) => {
+      (function tick(){
+        if (tokens > 0) { tokens--; fn().then(resolve, reject); }
+        else setTimeout(tick, 120);
+      })();
+    });
+
+  async function fetchOpenAlex(doi) {
+    const url = `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,cited_by_count${MAILTO?`&mailto=${encodeURIComponent(MAILTO)}`:''}`;
+    let delay = 400;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await throttle(() => fetch(url, { mode: "cors" }));
+        if (r.status === 404) return null;                         // not in OpenAlex
+        if (r.status === 429 || r.status === 503) {                // backoff + retry
+          const ra = parseInt(r.headers.get("Retry-After")||"0",10);
+          await new Promise(res => setTimeout(res, ra ? ra*1000 : delay));
+          delay *= 2; continue;
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      } catch {
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+    throw new Error("OpenAlex failed after retries");
+  }
+
+  function paint(el, n, id) {
+    if (n == null) { el.textContent = "被引用数: —"; return; }
+    if (id) {
+      const a = document.createElement("a");
+      a.href = id; a.target = "_blank"; a.rel = "noopener";
+      a.title = "Citations via OpenAlex";
+      a.textContent = "被引用数: " + n;
+      el.replaceChildren(a);
+    } else {
+      el.textContent = "被引用数: " + n;
+    }
+  }
+
+  async function loadDoi(doi, targets) {
+    // cache first
+    const cached = getCache(doi);
+    if (cached) {
+      targets.forEach(t => paint(t, cached.cited_by_count, cached.id));
+      return;
+    }
+    try {
+      const data = await fetchOpenAlex(doi);
+      if (!data) { targets.forEach(t => t.textContent = "被引用数: —"); return; }
+      const val = { id: data.id || null, cited_by_count: (typeof data.cited_by_count === "number" ? data.cited_by_count : null) };
+      setCache(doi, val);
+      targets.forEach(t => paint(t, val.cited_by_count, val.id));
+    } catch {
+      targets.forEach(t => t.textContent = "被引用数: —");
+    }
+  }
+
+  function init() {
+    // gather nodes once; set placeholders
+    const nodes = Array.from(document.querySelectorAll('[data-openalex-doi]:not([data-oa-processed])'));
+    if (!nodes.length) return;
+
+    // mark processed + placeholder
+    nodes.forEach(el => { el.setAttribute("data-oa-processed", "1"); el.textContent = "被引用数: …"; });
+
+    // group by DOI to de-dupe
+    const groups = new Map();
+    for (const el of nodes) {
+      const doi = norm(el.getAttribute("data-openalex-doi"));
+      if (!doi) { el.textContent = "被引用数: —"; continue; }
+      if (!groups.has(doi)) groups.set(doi, []);
+      groups.get(doi).push(el);
+    }
+
+    // kick off lookups (throttled internally)
+    groups.forEach((targets, doi) => loadDoi(doi, targets));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style>
+  /* ===== Off-canvas navigation (scoped to tt-*) ===== */
+
+  /* Burger button (fixed, top-right) */
+  .tt-burger{
+    position: fixed; top: 14px; right: 14px;
+    z-index: 1100;
+    width: 52px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px;
+    background: #0f172a; color: #fff; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  /* --- Burger transparency & hover --- */
+.tt-burger {
+  background: rgba(15, 23, 42, 0.2);   /* same colour, 80% opacity */
+  backdrop-filter: blur(1px);          /* optional: softens what’s behind */
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tt-burger:hover,
+.tt-burger:focus {
+  background: rgba(15, 23, 42, 1.0);   /* fully opaque when hovered/focused */
+  box-shadow: 0 2px 14px rgba(0,0,0,.25);
+}
+
+  .tt-burger:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-burger svg{ width: 22px; height: 22px; }
+
+  /* Optional tiny brand (doesn't occupy a row) */
+  .tt-brand{
+    position: fixed; left: 16px; top: 18px; z-index: 1090;
+    font-weight: 800; color: #0f172a; text-decoration: none;
+    background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 8px;
+  }
+
+  /* Backdrop */
+  .tt-overlay{
+    position: fixed; inset: 0; background: rgba(15,23,42,.45);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .tt-overlay.is-open{ opacity: 1; visibility: visible; }
+
+  /* Panel */
+  .tt-offcanvas{
+    position: fixed; top: 0; right: 0;
+    height: 100vh; width: min(86vw, 240px);
+    background: #fff; color: #0f172a;
+    box-shadow: -12px 0 24px rgba(0,0,0,.18);
+    transform: translateX(100%); transition: transform .28s ease-in-out;
+    z-index: 1010; display: flex; flex-direction: column;
+  }
+  .tt-offcanvas.is-open{ transform: translateX(0); }
+  .tt-offcanvas:focus{ outline: none; } /* don’t show a big blue box on the panel */
+
+  .tt-offcanvas header{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  }
+
+  .tt-close{
+    border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px;
+  }
+  .tt-close:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-close svg{ width: 22px; height: 22px; }
+
+  .tt-nav{ padding: 10px 6px 10px 6px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .tt-nav ul{ list-style: none; margin: 0; padding: 0;
+              display: flex; flex-direction: column; }    /* force vertical */
+  .tt-nav li{ margin: 4px 0; display: block; }           /* defeat global inline rules */
+  .tt-nav a{
+    display: block; padding: 12px; border-radius: 10px;
+    text-decoration: none; color: #0f172a;
+  }
+  .tt-nav a:hover{ background: #f3f4f6; }
+  /* --- Off-canvas nav tidy-up --- */
+
+/* Give the panel a consistent inner gutter */
+.tt-nav{ padding: 1px 1px 1px 10px; }
+
+/* Links: square corners + balanced padding */
+.tt-nav a{
+  display: block;
+  padding: 10px 12px;       /* even left/right */
+  border-radius: 4px;       /* lose the big pill look */
+}
+
+/* Hover: subtle grey, not blue */
+.tt-nav a:hover{ background: #f5f5f5; }
+
+/* Kill Pico's filled focus/active pill */
+.tt-nav a:focus,
+.tt-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2563eb33; /* faint blue inner ring */
+  background: #f9fafb;                   /* light neutral instead of white */
+  border-radius: 14px;
+}
+
+/* If you ever mark current page: don't fill it either */
+.tt-nav a[aria-current],
+.tt-nav a.active{
+  background: transparent;
+  font-weight: 600;              /* optional: small emphasis */
+  box-shadow: none;
+}
+
+
+  /* Lock scroll when open */
+  body.tt-lock{ overflow: hidden; }
+
+  /* Mobile-only burger & panel */
+  @media (min-width: 1024px){
+    .tt-burger, .tt-overlay, .tt-offcanvas, .tt-brand { display: none !important; }
+  }
+/* === OVERRIDES: fill to bottom & remove white gap === */
+.tt-offcanvas{
+  background: #f3f4f6 !important;  /* match panel grey, not white */
+  bottom: 0;                        /* pin to bottom edge */
+  height: 100vh;                    /* ensure full viewport height */
+}
+
+.tt-offcanvas{ display: flex; flex-direction: column; } /* ensure a column layout */
+.tt-offcanvas header{ flex: 0 0 auto; }
+.tt-nav{ flex: 1 1 auto; overflow-y: auto; }            /* nav fills column; scrolls if long */
+/* === Make off-canvas fit its content (no full-height) === */
+.tt-offcanvas{
+  height: auto !important;                 /* shrink to content */
+  max-height: calc(100vh - 24px);          /* still safe on tiny screens */
+  bottom: auto !important;                 /* undo any bottom:0 pin */
+  background: #f3f4f6 !important;          /* keep your grey */
+  overflow-y: auto;                         /* scroll only if it exceeds max-height */
+  margin-top: 12px;                         /* small gap from top (optional) */
+  box-shadow: -12px 0 24px rgba(0,0,0,.18);
+}
+
+/* Stop the nav from stretching to fill vertical space */
+.tt-nav{
+  flex: 0 0 auto !important;               /* was flex: 1 1 auto; */
+}
+
+/* Header stays natural height */
+.tt-offcanvas header{
+  flex: 0 0 auto;
+}
+
+
+/* === Rounded edges for the whole off-canvas menu === */
+.tt-offcanvas {
+  border-radius: 14px 0 0 18px; /* rounds top-left and bottom-left corners */
+  overflow: hidden;             /* prevents background peeking through corners */
+  background: #f3f4f6 !important; /* keep your current grey background */
+}
+
+/* Optional: add a subtle border so the curve stands out */
+.tt-offcanvas {
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* === TrustTracker unified card style (light & dark) === */
+:root{
+  --tt-card-radius: 14px;
+  --tt-card-bg: #ffffff;
+  --tt-card-border: rgba(0,0,0,.10);
+  --tt-card-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --tt-card-bg: #2a2a2a;                 /* your dark tile colour */
+    --tt-card-border: rgba(255,255,255,.14);
+    --tt-card-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* Apply to: carousel slides, featured-media tiles, and generic research boxes */
+
+.feature-grid article.feature-card,
+.research-box{
+  background-color: var(--tt-card-bg) !important;
+  border: 1px solid var(--tt-card-border) !important;
+  border-radius: var(--tt-card-radius) !important;
+  box-shadow: var(--tt-card-shadow) !important;
+  overflow: hidden; /* clip hero images to the rounded corners */
+}
+
+/* Ensure inner wrappers don't “reset” the background */
+
+.feature-grid article.feature-card .feature-inner{
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Optional: a tiny hover lift on pointer devices */
+@media (hover:hover){
+  .carousel .slide:hover,
+  .feature-grid article.feature-card:hover,
+  .research-box:hover{
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  }
+}
+
+/* Keep overlay focus ring readable on dark */
+.feature-grid article.feature-card > .stretched-link:focus,
+.carousel .slide > .stretched-link:focus{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: var(--tt-card-radius);
+}
+
+</style>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "TrustTracker",
+  "alternateName": "UK–Japan TrustTracker",
+  "url": "https://trusttracker.org",
+  "description": "The UK–Japan TrustTracker programme monitors how public trust underpins progress toward the UN Sustainable Development Goals, focusing on governance, science, AI, and social cohesion.",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven D. Pickering",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/p/i/s.d.pickering/s.d.pickering.html"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1357-2994",
+      "https://www.linkedin.com/in/stevepickering/",
+      "https://twitter.com/sdpick"
+    ]
+  },
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "AISSR",
+      "url": "https://aissr.uva.nl/"
+    },
+    {
+      "@type": "Organization",
+      "name": "ESRC",
+      "url": "https://www.ukri.org/councils/esrc/"
+    },
+    {
+      "@type": "Organization",
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/"
+    }
+  ],
+  "keywords": ["trust", "public opinion", "UK", "Japan", "AI", "governance", "science", "comparative politics"],
+  "sameAs": [
+    "https://trusttracker.org",
+    "https://twitter.com/sdpick",
+    "https://www.linkedin.com/in/stevepickering/"
+  ]
+}
+</script>
+
+
+
+<style>
+.tt-skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-180%);background:#173b43;color:white!important;padding:12px 18px;border-radius:6px;font-weight:700}.tt-skip-link:focus{transform:none}
+:where(a,button,input,select,summary):focus-visible{outline:3px solid #8b63b6!important;outline-offset:3px}
+#ttOffcanvas[hidden],#ttOverlay[hidden],#ttMenuToggle[hidden]{display:none!important}
+.tt-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:24px;background:#e5e9e8;padding:10px 24px!important;font-size:16px;line-height:1.3;box-shadow:none}
+.tt-desktop-brand{font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#243b45!important;text-decoration:none}
+.tt-desktop-nav ul{display:flex!important;align-items:center;gap:1px;flex-wrap:wrap;list-style:none;width:auto;margin:0;padding:0;justify-content:center}.tt-desktop-nav ul li{display:block;width:auto;margin:0;padding:0}.tt-desktop-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:10px!important;margin:0!important;color:#08646a;text-decoration:none}.tt-desktop-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:7px}
+.tt-burger{display:none!important;background:#173b43;color:white;border:1px solid #ffffff70;box-shadow:0 2px 10px #122f3520}
+.tt-offcanvas{width:min(90vw,300px);max-height:calc(100dvh - 24px);height:auto!important;border-radius:14px;right:12px;margin-top:12px;bottom:auto!important;background:#f3f6f5!important;overflow-y:auto!important;display:flex;transition:none}
+.tt-offcanvas header{position:sticky;top:0;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px}.tt-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:10px;color:#173b43;border:1px solid #c7d3d2;background:transparent}.tt-close svg{width:22px;height:22px}
+.tt-offcanvas .tt-nav{background:transparent;padding:4px 12px 12px;overflow:visible}.tt-offcanvas .tt-nav ul{display:flex!important;flex-direction:column;margin:0;padding:0;list-style:none;gap:0}.tt-offcanvas .tt-nav li{display:block;margin:0;width:100%;padding:0}.tt-offcanvas .tt-nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:10px 12px;color:#173b43;border-radius:5px}.tt-offcanvas .tt-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:5px}.tt-offcanvas .tt-nav a:hover{background:#e0eae7}
+.tt-story nav{background:transparent;justify-content:flex-start}.tt-story .s-nav{gap:12px 26px}.tt-story .s-nav a,.tt-story .s-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.tt-story .s-plot:focus-visible{outline:3px solid #8b63b6;outline-offset:4px}
+.sdg-badges{flex-wrap:wrap!important}main{min-width:0}main :is(input,select){min-width:0}main :is(h1,h2,h3,p,a){overflow-wrap:break-word}main summary{min-height:44px;align-content:center}
+@media(max-width:1199px){.tt-desktop-nav{flex-wrap:wrap;gap:4px 12px;padding:10px 18px!important}.tt-desktop-nav ul{gap:0}.tt-desktop-nav ul a{padding:10px 8px!important}.tt-js .tt-desktop-nav{display:none!important}.tt-js .tt-burger:not([hidden]){display:inline-flex!important}.tt-offcanvas:not([hidden]){display:flex!important}.tt-overlay:not([hidden]){display:block!important}.tt-js main{padding-top:86px!important}}
+@media(min-width:1200px){.tt-offcanvas,.tt-overlay{display:none!important}.tt-burger{display:none!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32}.tt-desktop-brand,.tt-desktop-nav ul a{color:#b6e8e1!important}.tt-offcanvas{background:#182b32!important;color:#e6edf3;border-color:#365057}.tt-close{color:#e6edf3;border-color:#52656d}.tt-offcanvas .tt-nav a{color:#e6edf3}.tt-offcanvas .tt-nav a:hover,.tt-offcanvas .tt-nav a:focus{background:#24434a}.tt-story .s-card{background:var(--s-paper)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>.tt-support .research-box{padding:24px}.tt-support h2{font-size:1.4rem}.tt-support p{font-size:.85rem}.tt-support img{width:100%;max-width:600px;height:auto}.tt-support figure{margin-bottom:0}</style>
+<style>
+/* A stationary research identity; the existing menu behaviour is retained. */
+.tt-desktop-nav{justify-content:space-between;gap:28px;padding:14px max(24px,calc((100vw - 1200px)/2))!important;background:#f3f5f4;border-bottom:1px solid #d5e0de}
+.tt-desktop-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.15;min-height:48px}
+.tt-desktop-brand span{font-size:22px;letter-spacing:-.035em;font-weight:800}
+.tt-desktop-brand small{font-size:12px;font-weight:500;letter-spacing:.035em;color:#52656d}
+.tt-desktop-nav ul{flex-wrap:wrap;gap:0}.tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important;white-space:nowrap}
+@media(max-width:1199px){.tt-desktop-nav,.tt-js .tt-desktop-nav{display:flex!important;justify-content:flex-start;flex-wrap:wrap;padding:16px 20px!important;gap:12px}.tt-js .tt-desktop-nav ul{display:none!important}.tt-desktop-nav ul{flex-wrap:wrap}.tt-desktop-brand{margin-right:64px}.tt-burger{top:16px;right:20px}.tt-js main{padding-top:36px!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32;border-color:#365057}.tt-desktop-brand small{color:#b6c6cd}}
+
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<a class="tt-skip-link" href="#main-content">本文へ移動</a>
+<button id="ttMenuToggle" class="tt-burger" aria-controls="ttOffcanvas" aria-expanded="false" aria-label="メニューを開く" hidden>
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ttOverlay" class="tt-overlay" hidden></div>
+<aside id="ttOffcanvas" class="tt-offcanvas" role="dialog" aria-modal="true" aria-label="サイトメニュー" aria-hidden="true" tabindex="-1" hidden inert>
+ <header><strong>TrustTracker</strong><button id="ttMenuClose" class="tt-close" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <nav class="tt-nav" aria-label="サイトのメニュー"><ul><li><a href="/trusttracker/ja/index.html">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html" aria-current="page">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/media_main.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+</aside>
+<nav class="container-fluid tt-desktop-nav" aria-label="サイトのメニュー"><a class="tt-desktop-brand" href="/trusttracker/ja/index.html"><span>TrustTracker</span><small>社会の信頼を研究する</small></a><ul><li><a href="/trusttracker/ja/index.html">ホーム</a></li><li><a href="/trusttracker/ja/research.html">研究テーマ</a></li><li><a href="/trusttracker/ja/publications.html">研究論文</a></li><li><a href="/trusttracker/ja/in_progress.html">進行中の研究</a></li><li><a href="/trusttracker/ja/updates.html">新着情報</a></li><li><a href="/trusttracker/ja/media_main.html" aria-current="page">メディア</a></li><li><a href="/trusttracker/ja/impact.html">社会への貢献</a></li><li><a href="/trusttracker/ja/archive.html">調査アーカイブ</a></li><li><a href="/trusttracker/ja/data.html">データ</a></li><li><a href="/trusttracker/ja/about.html">プロジェクト</a></li><li><a href="/trusttracker/ja/events.html">過去のイベント</a></li><li><a href="/trusttracker/ja/contact.html">お問い合わせ</a></li><li><a href="/trusttracker/media_main.html" data-tt-language lang="en" hreflang="en">English</a></li></ul></nav>
+<main class="tt-story" id="main-content" tabindex="-1">
+<p class="s-kicker">TrustTracker / メディアと社会への貢献</p>
+<h1>メディアと社会への貢献</h1><p class="s-intro">報道、解説、インタビュー、政策に関するエビデンスの提供を通じて、研究成果を社会と共有しています。</p><p><a href="/trusttracker/ja/impact.html">研究が活用された事例と出典 →</a></p><div class="ja-search" hidden id="ja-tools"><label>掲載記事・番組を検索<input id="ja-search" type="search" placeholder="日本語・英語のキーワード"></label><p class="ja-meta" id="ja-status" role="status" aria-live="polite"></p></div><p id="ja-empty" class="ja-empty" hidden>該当する項目がありません。別のキーワードでお試しください。</p><div class="s-grid"><article class="s-card ja-record" data-search="BBCの受信料は全世帯負担へ――本当にすべての人のための公共放送になれるのか？ 英国の世論調査と実験から、BBCへの信頼や財源をめぐる意見は分かれていても、公平・中立な報道への期待には政治的立場を超えた共通点が見られました。 Everyone will have to pay for the BBC, but can it really become a broadcaster for all?  News &amp; democracy The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/bbc-conversation-2026-12-16.webp" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：<a href="https://www.shutterstock.com/image-photo/london-united-kingdom-september-20-2025-2680893927">Dain Rhys Evans/Shutterstock</a></p><div class="s-card-body"><p class="ja-meta">The Conversation · 2026年12月16日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_universal_fee_2026-e3859c2c.html">BBCの受信料は全世帯負担へ――本当にすべての人のための公共放送になれるのか？</a></h2><p>英国の世論調査と実験から、BBCへの信頼や財源をめぐる意見は分かれていても、公平・中立な報道への期待には政治的立場を超えた共通点が見られました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_universal_fee_2026-e3859c2c.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBC受信料の負担軽減制度はどうなるのか、誰が対象になるのか スティーブ・ピカリングが、ドイツと日本の公共放送受信料の免除制度を紹介し、給付金の受給資格に基づく免除と、家計の状況に応じた段階的な負担のあり方についてコメントしました。 What a BBC licence fee ‘hardship fund’ may look like – and who could be eligible  News &amp; democracy The i Paper"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/ipaper-bbc-breakfast.webp" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Danny Lawson/PA Wire · The i Paper</p><div class="s-card-body"><p class="ja-meta">The i Paper · 2026年12月7日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_hardship_2026-dd461142.html">BBC受信料の負担軽減制度はどうなるのか、誰が対象になるのか</a></h2><p>スティーブ・ピカリングが、ドイツと日本の公共放送受信料の免除制度を紹介し、給付金の受給資格に基づく免除と、家計の状況に応じた段階的な負担のあり方についてコメントしました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_hardship_2026-dd461142.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="AIと労働の未来に関する英国下院への意見書 ピカリング、ハンセン、砂原の3名が、AIに対する市民の意識について英国下院に書面で意見を提出しました。 AI, business and the future of the workforce (AIB0017)  AI &amp; technology House of Commons Business and Trade Committee"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/c/cd/Typing_hands.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Typing_hands.jpg/960px-Typing_hands.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Medea7 · <a href="https://commons.wikimedia.org/wiki/File:Typing_hands.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><div class="s-card-body"><p class="ja-meta">House of Commons Business and Trade Committee · 2026年7月14日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_07-70c87e0b.html">AIと労働の未来に関する英国下院への意見書</a></h2><p>ピカリング、ハンセン、砂原の3名が、AIに対する市民の意識について英国下院に書面で意見を提出しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_07-70c87e0b.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="有機食品の購入と消費者の信頼 有機食品と消費者の信頼についての解説のスペイン語訳です。 Pagar más por alimentos ecológicos depende más de la confianza que del precio  Food &amp; sustainability Diario Nutrición"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/c/c6/Gemuese-auswahl-quer.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Gemuese-auswahl-quer.jpg/960px-Gemuese-auswahl-quer.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Cossacks · <a href="https://commons.wikimedia.org/wiki/File:Gemuese-auswahl-quer.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">Diario Nutrición · 2026年4月17日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_24-faae94fc.html">有機食品の購入と消費者の信頼</a></h2><p>有機食品と消費者の信頼についての解説のスペイン語訳です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_24-faae94fc.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="有機JAS認証と消費者の信頼 日英比較の結果を日本の有機JAS認証との関連で紹介しています。 Organic certification and consumer trust in Japan  Food &amp; sustainability Agriture"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/5/57/Kamakura_Renbai_Vegetables.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Kamakura_Renbai_Vegetables.jpg/960px-Kamakura_Renbai_Vegetables.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：KQuhen · <a href="https://commons.wikimedia.org/wiki/File:Kamakura_Renbai_Vegetables.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">Agriture · 2026年4月15日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_16-e0dd8d4d.html">有機JAS認証と消費者の信頼</a></h2><p>日英比較の結果を日本の有機JAS認証との関連で紹介しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_16-e0dd8d4d.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="有機食品の普及と公的認証への信頼 砂原庸介によるコメントを通じて、制度への信頼や認証が、日本と英国の有機食品への選好にどう関わるかを紹介しています。 In Japan, strong state-led certification key to boosting organic food uptake  Food &amp; sustainability The Japan Times"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/532570.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Japan Times · 2026年4月1日</p><h2><a href="/trusttracker/ja/media_main--media-media_organic_food_jp-4a34d5c2.html">有機食品の普及と公的認証への信頼</a></h2><p>砂原庸介によるコメントを通じて、制度への信頼や認証が、日本と英国の有機食品への選好にどう関わるかを紹介しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_organic_food_jp-4a34d5c2.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="有機食品を選ぶ際の信頼の重要性 行政への信頼やリスクを取る姿勢と、有機食品の選択との関係を取り上げたデンマークの報道です。 Trust is more crucial than taste when choosing to buy organic  Food &amp; sustainability Økologisk Nu"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/Indkob-kunder-butik--Foto-Moment-Studio.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">Økologisk Nu · 2026年3月26日</p><h2><a href="/trusttracker/ja/media_main--media-media_organic_food_dk-883841ed.html">有機食品を選ぶ際の信頼の重要性</a></h2><p>行政への信頼やリスクを取る姿勢と、有機食品の選択との関係を取り上げたデンマークの報道です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_organic_food_dk-883841ed.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="有機食品に高い価格を払う理由と信頼 有機食品に追加の価格を支払うかどうかを判断する際、信頼がなぜ重要なのかを解説します。 Choosing to buy organic food depends more on trust than taste – what our new study in the UK and Japan shows  Food &amp; sustainability The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/media_organic_food_article.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2026年3月5日</p><h2><a href="/trusttracker/ja/media_main--media-media_organic_food-376c59b1.html">有機食品に高い価格を払う理由と信頼</a></h2><p>有機食品に追加の価格を支払うかどうかを判断する際、信頼がなぜ重要なのかを解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_organic_food-376c59b1.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="宗教とワクチン接種の研究が公的なエビデンスレビューに引用 宗教とワクチン接種に関する研究が、英国健康安全保障庁の予防接種に関する健康格差監査で引用されています。 Research on religion and vaccination informs national health equity audit  Health &amp; wellbeing UK Health Security Agency"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/4/43/COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/4/43/COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：US Census Bureau · <a href="https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></p><div class="s-card-body"><p class="ja-meta">UK Health Security Agency · 2026年3月5日</p><h2><a href="/trusttracker/ja/media_main--media-media_vaccination-5a90b9aa.html">宗教とワクチン接種の研究が公的なエビデンスレビューに引用</a></h2><p>宗教とワクチン接種に関する研究が、英国健康安全保障庁の予防接種に関する健康格差監査で引用されています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_vaccination-5a90b9aa.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="AIへの期待と労働者の利用経験 Eric Margolisによる記事が、TrustTrackerの研究をもとに、日本のAIへの期待と労働者の利用経験の隔たりを取り上げています。 Japan is betting big on AI. Few workers have used it  AI &amp; technology The Japan Times"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/japan_times_ai.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Japan Times · 2026年3月2日</p><h2><a href="/trusttracker/ja/media_main--media-media_japan_times_ai-30a80e59.html">AIへの期待と労働者の利用経験</a></h2><p>Eric Margolisによる記事が、TrustTrackerの研究をもとに、日本のAIへの期待と労働者の利用経験の隔たりを取り上げています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_japan_times_ai-30a80e59.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="学問の自由への支持と政治的立場 政治的立場や専門知への信頼が、学問の自由への支持にどう関連するかを解説します。 Political leanings affect views on academic freedom – new research  Politics &amp; institutions The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/media_academic_freedom_article.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2026年1月26日</p><h2><a href="/trusttracker/ja/media_main--media-media_academic_freedom-11cb8378.html">学問の自由への支持と政治的立場</a></h2><p>政治的立場や専門知への信頼が、学問の自由への支持にどう関連するかを解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_academic_freedom-11cb8378.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCの特許状見直しに関する意見書 英国下院にBBCの特許状見直しに関する意見書を提出しました。 BBC Royal Charter Review (BBC0010)  Media &amp; information House of Commons"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：UK Parliament · <a href="https://commons.wikimedia.org/wiki/File:UK_Commons_Chamber_2012.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">House of Commons · 2026年</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_045-312a56b4.html">BBCの特許状見直しに関する意見書</a></h2><p>英国下院にBBCの特許状見直しに関する意見書を提出しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_045-312a56b4.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="AIへの信頼をめぐる日英比較研究の中国語要旨 Book学术は、AIへの信頼に関する日英比較研究の要旨を簡体字中国語に機械翻訳し、原著論文の書誌情報とともに掲載しています。 机器之外：风险、恐惧、乐观以及公众对人工智能信任的基础  AI &amp; technology Book学术"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/c/cd/Typing_hands.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Typing_hands.jpg/960px-Typing_hands.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Medea7 · <a href="https://commons.wikimedia.org/wiki/File:Typing_hands.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><div class="s-card-body"><p class="ja-meta">Book学术 · 2026年</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_051-134d3bbb.html">AIへの信頼をめぐる日英比較研究の中国語要旨</a></h2><p>Book学术は、AIへの信頼に関する日英比較研究の要旨を簡体字中国語に機械翻訳し、原著論文の書誌情報とともに掲載しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_051-134d3bbb.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCへの信頼と政治的立場 政治的立場とBBCへの信頼についての解説のスペイン語訳です。 La confianza en la BBC está estrechamente ligada a la identidad política  Media &amp; information Forbes México"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/8/8c/BBC_TV_Centre.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BBC_TV_Centre.jpg/960px-BBC_TV_Centre.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Panhard · <a href="https://commons.wikimedia.org/wiki/File:BBC_TV_Centre.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">Forbes México · 2025年12月7日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_21-5900286c.html">BBCへの信頼と政治的立場</a></h2><p>政治的立場とBBCへの信頼についての解説のスペイン語訳です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_21-5900286c.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="企業広報の動向と視聴者の信頼 19ページで視聴者の信頼度の違いに関する研究を引用しています。 Corporate Affairs Trends for 2026  Media &amp; information FleishmanHillard"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/3/3f/Insideobvan.JPG" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Insideobvan.JPG" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Afgiansyah · <a href="https://commons.wikimedia.org/wiki/File:Insideobvan.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">FleishmanHillard · 2025年12月</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_19-45214924.html">企業広報の動向と視聴者の信頼</a></h2><p>19ページで視聴者の信頼度の違いに関する研究を引用しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_19-45214924.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="元木昌彦氏がBBCへの信頼をめぐる調査に応答 元木昌彦氏は、ニューズウィーク日本版に掲載されたピカリングの寄稿から、投票先別のBBCへの信頼度を紹介しました。そのうえで、BBCの今後については異なる見解を示し、リベラルな立場を守ってほしいと論じています。 Masahiko Motoki responds to the BBC trust findings in Newsweek Japan  Media &amp; information サイゾーオンライン · Cyzo"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/8/8c/BBC_TV_Centre.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/BBC_TV_Centre.jpg/960px-BBC_TV_Centre.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Panhard · <a href="https://commons.wikimedia.org/wiki/File:BBC_TV_Centre.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">サイゾーオンライン · Cyzo · 2025年11月25日</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_068-b6849d96.html">元木昌彦氏がBBCへの信頼をめぐる調査に応答</a></h2><p>元木昌彦氏は、ニューズウィーク日本版に掲載されたピカリングの寄稿から、投票先別のBBCへの信頼度を紹介しました。そのうえで、BBCの今後については異なる見解を示し、リベラルな立場を守ってほしいと論じています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_068-b6849d96.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCへの信頼をめぐるインタビュー Suzanne HillがSteve Pickeringに、BBCへの信頼と公共放送への示唆について聞いています。 Trust in the BBC  Media &amp; information ABC Nightlife"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/b/bd/Radio_Studio.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Radio_Studio.jpg/960px-Radio_Studio.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Limsj · <a href="https://commons.wikimedia.org/wiki/File:Radio_Studio.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">ABC Nightlife · 2025年11月23日</p><h2><a href="/trusttracker/ja/media_main--media-media_abc_nightlife-111cc7e1.html">BBCへの信頼をめぐるインタビュー</a></h2><p>Suzanne HillがSteve Pickeringに、BBCへの信頼と公共放送への示唆について聞いています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_abc_nightlife-111cc7e1.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCとNHKの違いから公共放送の正当性を考える Steve Pickeringが、BBCとNHKの比較を通じて、BBCの正当性をめぐる問題を論じています。 What the BBC Lacks: The Crucial Difference Between Britain’s Troubled Broadcaster and Japan’s NHK  Media &amp; information Newsweek Japan"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/bbc_newsweek.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">Newsweek Japan · 2025年11月18日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_newsweek-465cc4de.html">BBCとNHKの違いから公共放送の正当性を考える</a></h2><p>Steve Pickeringが、BBCとNHKの比較を通じて、BBCの正当性をめぐる問題を論じています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_newsweek-465cc4de.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="宗教を「回答したくない」人々と専門家への信頼 宗教、専門家への信頼、宗教について回答しない人々の特徴的な態度を検討します。 Why those who ‘prefer not to say’ trust experts the least: faith, science, and silence  Health &amp; wellbeing LSE Religion and Global Society"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/media_prefer_not_to_say_lse_article.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">LSE Religion and Global Society · 2025年11月14日</p><h2><a href="/trusttracker/ja/media_main--media-media_prefer_not_to_say_lse-cfa84988.html">宗教を「回答したくない」人々と専門家への信頼</a></h2><p>宗教、専門家への信頼、宗教について回答しない人々の特徴的な態度を検討します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_prefer_not_to_say_lse-cfa84988.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCへの信頼と政治的アイデンティティ Sabine Rennefanzが、本研究の知見を用いて、政治的アイデンティティ、信頼、BBCをめぐる論争を論じています。 Trust in the BBC - less moralising and outrage, please!  Media &amp; information Der Spiegel"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/trump_spiegel.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">Der Spiegel · 2025年11月13日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_spiegel-0d11e00f.html">BBCへの信頼と政治的アイデンティティ</a></h2><p>Sabine Rennefanzが、本研究の知見を用いて、政治的アイデンティティ、信頼、BBCをめぐる論争を論じています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_spiegel-0d11e00f.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="在宅勤務に関する英国貴族院の報告書への研究貢献 TrustTrackerの研究は、在宅勤務の実態と効果を検討した英国貴族院の調査にエビデンスを提供しています。 Working from home could get people back into work  Work &amp; wellbeing House of Lords"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/wfh_hol.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">House of Lords · 2025年11月13日</p><h2><a href="/trusttracker/ja/media_main--media-media_wfh_hol-7d59e2a3.html">在宅勤務に関する英国貴族院の報告書への研究貢献</a></h2><p>TrustTrackerの研究は、在宅勤務の実態と効果を検討した英国貴族院の調査にエビデンスを提供しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_wfh_hol-7d59e2a3.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCと公平性をめぐるギリシャの論説 英国の支持政党別のBBCへの信頼度を紹介したギリシャの論説です。 Το BBC, ο Τραμπ και η ώρα για αμεροληψία  Media &amp; information Liberal.gr"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/9/90/BBC_TV_Studio.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/BBC_TV_Studio.jpg/960px-BBC_TV_Studio.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Anniyaparveen · <a href="https://commons.wikimedia.org/wiki/File:BBC_TV_Studio.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">Liberal.gr · 2025年11月11日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_16-f3959a68.html">BBCと公平性をめぐるギリシャの論説</a></h2><p>英国の支持政党別のBBCへの信頼度を紹介したギリシャの論説です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_16-f3959a68.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="BBCへの信頼は政治的立場と強く結びつく BBCへの信頼と政治的アイデンティティの強い関連について解説します。 Trust in the BBC is heavily tied to political identity  Media &amp; information The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/media_bbc_trust_article.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2025年11月10日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_trust-8ae0dded.html">BBCへの信頼は政治的立場と強く結びつく</a></h2><p>BBCへの信頼と政治的アイデンティティの強い関連について解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_trust-8ae0dded.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="政治家によるAI利用を、人々はどこまで認めるか AIによる政治家の支援と、政治家に代わる意思決定に対して、世論がどのような線引きをしているかを紹介します。 Is it ok for politicians to use AI? Survey shows where the public draws the line  AI &amp; technology The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/ai_parliament_conversation.png" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2025年11月4日</p><h2><a href="/trusttracker/ja/media_main--media-media_ai_parliament-c20e6ad9.html">政治家によるAI利用を、人々はどこまで認めるか</a></h2><p>AIによる政治家の支援と、政治家に代わる意思決定に対して、世論がどのような線引きをしているかを紹介します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_ai_parliament-c20e6ad9.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="なぜBBCは政治的対立の焦点になるのか：NHKとの比較 BBCとNHKの比較から、公共放送が政治的争点となる仕組みを検討します。 The BBC is a partisan battleground – why does Japan’s public broadcaster escape the same fate?  Media &amp; information The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/media_bbc_nhk_article.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2025年10月16日</p><h2><a href="/trusttracker/ja/media_main--media-media_bbc_nhk-2fab3c6f.html">なぜBBCは政治的対立の焦点になるのか：NHKとの比較</a></h2><p>BBCとNHKの比較から、公共放送が政治的争点となる仕組みを検討します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_bbc_nhk-2fab3c6f.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="海藻をめぐる食文化の違い 台湾の食品専門誌が海藻の消費に関する日英比較研究を紹介しました。 為何日本人愛海藻、西方卻排斥？研究揭飲食文化隔閡  Food &amp; sustainability 食力 foodNEXT"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/0e/Wakame_salad.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Wakame_salad.jpg/960px-Wakame_salad.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Douglas Perkins · <a href="https://commons.wikimedia.org/wiki/File:Wakame_salad.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p><div class="s-card-body"><p class="ja-meta">食力 foodNEXT · 2025年9月27日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_13-c13ddb95.html">海藻をめぐる食文化の違い</a></h2><p>台湾の食品専門誌が海藻の消費に関する日英比較研究を紹介しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_13-c13ddb95.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="警察への信頼の研究がSutton Trustの報告書に引用 警察への信頼と社会的不平等に関する研究が、Elitist Britain 2025で引用されています。 Research on police trust cited in Elitist Britain 2025  Policing &amp; inequality The Sutton Trust"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/0c/Met-officers.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Met-officers.jpg/960px-Met-officers.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Filippof · <a href="https://commons.wikimedia.org/wiki/File:Met-officers.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">The Sutton Trust · 2025年9月18日</p><h2><a href="/trusttracker/ja/media_main--media-media_sutton_trust-0f3dbbd7.html">警察への信頼の研究がSutton Trustの報告書に引用</a></h2><p>警察への信頼と社会的不平等に関する研究が、Elitist Britain 2025で引用されています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_sutton_trust-0f3dbbd7.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="なぜ西洋人は海藻をあまり食べないのか？日本とイギリスを比較した研究が発表される 日本と英国で海藻を食べることへの抵抗感が異なる理由を紹介しています。 なぜ西洋人は海藻をあまり食べないのか？日本とイギリスを比較した研究が発表される  Food &amp; sustainability GIGAZINE"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/b/be/Nori.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/b/be/Nori.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Alice Wiegand (Lyzzy) · <a href="https://commons.wikimedia.org/wiki/File:Nori.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">GIGAZINE · 2025年9月14日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_12-37b76bed.html">なぜ西洋人は海藻をあまり食べないのか？日本とイギリスを比較した研究が発表される</a></h2><p>日本と英国で海藻を食べることへの抵抗感が異なる理由を紹介しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_12-37b76bed.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="欧米で海藻があまり食べられない理由 海藻の消費についての解説のフランス語訳です。 Ces facteurs psychologiques et culturels qui poussent les Occidentaux à se priver des bienfaits nutritifs des algues  Food &amp; sustainability Atlantico"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/d/d0/KelpforestI2500ppx.JPG" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/KelpforestI2500ppx.JPG/960px-KelpforestI2500ppx.JPG" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：FASTILY · <a href="https://commons.wikimedia.org/wiki/File:KelpforestI2500ppx.JPG">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">Atlantico · 2025年8月20日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_12-dc1f4812.html">欧米で海藻があまり食べられない理由</a></h2><p>海藻の消費についての解説のフランス語訳です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_12-dc1f4812.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="なぜ欧米では海藻をあまり食べないのか 日本とイングランドで、海藻を食べる際の文化的、社会的、心理的な障壁について解説します。 Why don’t westerners eat more seaweed?  Food &amp; sustainability The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/seaweed_conversation.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2025年8月14日</p><h2><a href="/trusttracker/ja/media_main--media-media_seaweed-917fd05a.html">なぜ欧米では海藻をあまり食べないのか</a></h2><p>日本とイングランドで、海藻を食べる際の文化的、社会的、心理的な障壁について解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_seaweed-917fd05a.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国議会の市民参加と信頼に関するブリーフィング TrustTrackerの調査結果が、信頼と市民参加を扱う英国議会のPOSTbrief 66で取り上げられています。 Trust, public engagement and UK Parliament  Politics &amp; institutions UK Parliament"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/b/b3/Palace_of_Westminster_at_sunset.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Palace_of_Westminster_at_sunset.jpg/960px-Palace_of_Westminster_at_sunset.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：lorentey · <a href="https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_at_sunset.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p><div class="s-card-body"><p class="ja-meta">UK Parliament · 2025年5月21日</p><h2><a href="/trusttracker/ja/media_main--media-media_trust_parliament-b5851a2c.html">英国議会の市民参加と信頼に関するブリーフィング</a></h2><p>TrustTrackerの調査結果が、信頼と市民参加を扱う英国議会のPOSTbrief 66で取り上げられています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_trust_parliament-b5851a2c.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="在宅勤務について英国貴族院で証言 Steve Pickeringが、在宅勤務と不平等について英国貴族院の委員会で証言しました。 Steve Pickering gives evidence on remote working  Work &amp; wellbeing House of Lords"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/hbwc.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">House of Lords · 2025年5月19日</p><h2><a href="/trusttracker/ja/media_main--media-lords-remote-working-bddb1a98.html">在宅勤務について英国貴族院で証言</a></h2><p>Steve Pickeringが、在宅勤務と不平等について英国貴族院の委員会で証言しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-lords-remote-working-bddb1a98.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="ロンドンの大麻政策に関する報告書 脚注638でロンドンの警察への信頼に関する研究を引用しています。 The Cannabis Conundrum  Policing &amp; inequality London Drugs Commission"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/a/a1/London_Skyline_purple_sunset.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：flapcats · <a href="https://commons.wikimedia.org/wiki/File:London_Skyline_purple_sunset.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">London Drugs Commission · 2025年5月</p><h2><a href="/trusttracker/ja/media_main--media-media_search_00-346143d4.html">ロンドンの大麻政策に関する報告書</a></h2><p>脚注638でロンドンの警察への信頼に関する研究を引用しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_00-346143d4.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国の警察への信頼と男女差 図10（17ページ）で、性別と居住地別の警察への信頼の予測値を再掲しています。 Policing in Peril  Policing &amp; inequality Onward"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Canley · <a href="https://commons.wikimedia.org/wiki/File:Met_Police_Blue_Lamp.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></p><div class="s-card-body"><p class="ja-meta">Onward · 2025年3月29日</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_041-ec63c127.html">英国の警察への信頼と男女差</a></h2><p>図10（17ページ）で、性別と居住地別の警察への信頼の予測値を再掲しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_041-ec63c127.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="犯罪・警察法案の下院第2読会向け資料 JUSTICEは下院議員向け資料で警察の説明責任と市民の信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（第55段落、注48）。 Crime and Policing Bill · House of Commons second reading  Policing &amp; inequality JUSTICE"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/0/00/UK_Commons_Chamber_2012.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：UK Parliament · <a href="https://commons.wikimedia.org/wiki/File:UK_Commons_Chamber_2012.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">JUSTICE · 2025年3月</p><h2><a href="/trusttracker/ja/media_main--media-media_search_04-b08a894f.html">犯罪・警察法案の下院第2読会向け資料</a></h2><p>JUSTICEは下院議員向け資料で警察の説明責任と市民の信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（第55段落、注48）。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_04-b08a894f.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="女性と少女への暴力を半減させるために 女性への暴力の根絶を目指す英国の連合団体は、年次報告書で警察への信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（注148）。 No Small Change: Making Halving VAWG a Reality  Policing &amp; inequality End Violence Against Women Coalition"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Canley · <a href="https://commons.wikimedia.org/wiki/File:Met_Police_Blue_Lamp.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></p><div class="s-card-body"><p class="ja-meta">End Violence Against Women Coalition · 2025年3月</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_056-8c2694e9.html">女性と少女への暴力を半減させるために</a></h2><p>女性への暴力の根絶を目指す英国の連合団体は、年次報告書で警察への信頼を論じ、調査を報じたガーディアン紙の記事を引用しています（注148）。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_056-8c2694e9.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国の警察活動の実情 A・V・デルカチョフは、ガーディアン紙のヴィクラム・ドッド記者が報じたロンドンの調査結果を基に、ロンドン警視庁への信頼を論じています（文献2）。 Профессиональные реалии деятельности полиции Великобритании  Policing &amp; inequality Молодёжь и наука"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/9/92/New_Scotland_Yard_sign.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/New_Scotland_Yard_sign.jpg/960px-New_Scotland_Yard_sign.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Matt Brown · <a href="https://commons.wikimedia.org/wiki/File:New_Scotland_Yard_sign.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p><div class="s-card-body"><p class="ja-meta">Молодёжь и наука · 2025年</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_052-50b52225.html">英国の警察活動の実情</a></h2><p>A・V・デルカチョフは、ガーディアン紙のヴィクラム・ドッド記者が報じたロンドンの調査結果を基に、ロンドン警視庁への信頼を論じています（文献2）。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_052-50b52225.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="マンチェスターの地域防犯会議での調査結果の紹介 ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。 Solutions-focused policing at the Crime and Community Conference  Policing &amp; inequality Neighbourhood Watch Network"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/a/a1/London_Skyline_purple_sunset.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/London_Skyline_purple_sunset.jpg/960px-London_Skyline_purple_sunset.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：flapcats · <a href="https://commons.wikimedia.org/wiki/File:London_Skyline_purple_sunset.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">Neighbourhood Watch Network · 2024年9月23日</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_057-09bd4bd4.html">マンチェスターの地域防犯会議での調査結果の紹介</a></h2><p>ルワン・ウドゥウェラゲ＝ペレラは、ガーディアン紙の報道を基に、イングランドの警察への信頼とロンドンの男女差を紹介しました（スライド3）。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_057-09bd4bd4.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="人由来の肥料と持続可能な農業 人由来の肥料に対する意識についての解説のスペイン語訳です。 El estiércol humano como fertilizante: una alternativa sostenible  Food &amp; sustainability Mundo Agropecuario"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/e/ee/Tractor_plowing_the_field.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tractor_plowing_the_field.jpg/960px-Tractor_plowing_the_field.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Sally V · <a href="https://commons.wikimedia.org/wiki/File:Tractor_plowing_the_field.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p><div class="s-card-body"><p class="ja-meta">Mundo Agropecuario · 2024年8月25日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_08-5a4a7519.html">人由来の肥料と持続可能な農業</a></h2><p>人由来の肥料に対する意識についての解説のスペイン語訳です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_08-5a4a7519.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="人由来の肥料についての解説（ポルトガル語） 人由来の肥料についての解説のポルトガル語訳です。 Fezes humanas são um ótimo fertilizante para as plantações  Food &amp; sustainability Sustenare"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/3/3b/HandsInSoil.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/HandsInSoil.jpg/960px-HandsInSoil.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：M Tullottes · <a href="https://commons.wikimedia.org/wiki/File:HandsInSoil.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></p><div class="s-card-body"><p class="ja-meta">Sustenare · 2024年8月24日</p><h2><a href="/trusttracker/ja/media_main--media-media_audit_07-547b97cc.html">人由来の肥料についての解説（ポルトガル語）</a></h2><p>人由来の肥料についての解説のポルトガル語訳です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_audit_07-547b97cc.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="し尿由来の肥料で育てた作物を人々はどう見るか し尿由来の肥料に対する受容を、イングランドと日本で比較して解説します。 Human manure or ‘nightsoil’ makes great crop fertiliser – but attitudes to poo-grown produce differ drastically  Food &amp; sustainability The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/muck_spreading_1000.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2024年8月20日</p><h2><a href="/trusttracker/ja/media_main--media-conversation-human-manure-8760d670.html">し尿由来の肥料で育てた作物を人々はどう見るか</a></h2><p>し尿由来の肥料に対する受容を、イングランドと日本で比較して解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-conversation-human-manure-8760d670.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国の公共サービス改革と警察への信頼 第4章の注10で、警察への信頼の男女差がロンドンでは逆転するという結果を紹介しています。 Fixing public services: Priorities for the new Labour government  Policing &amp; inequality Institute for Government"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/b/b3/Whitehall_Street_Traffic.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Whitehall_Street_Traffic.jpg/960px-Whitehall_Street_Traffic.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Joseph Plotz · <a href="https://commons.wikimedia.org/wiki/File:Whitehall_Street_Traffic.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">Institute for Government · 2024年7月22日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_01-70853321.html">英国の公共サービス改革と警察への信頼</a></h2><p>第4章の注10で、警察への信頼の男女差がロンドンでは逆転するという結果を紹介しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_01-70853321.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="警察への信頼と地域住民の参加 警察の人種差別対策を監視する独立委員会は、年次報告書で地域住民の参加の重要性を論じ、イングランドの警察への信頼に関する研究を引用しています（32ページ、注26）。 Public trust and community engagement in policing  Policing &amp; inequality Police Race Action Plan Independent Scrutiny &amp; Oversight Board"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/0c/Met-officers.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Met-officers.jpg/960px-Met-officers.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Filippof · <a href="https://commons.wikimedia.org/wiki/File:Met-officers.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">Police Race Action Plan Independent Scrutiny &amp; Oversight Board · 2024年7月15日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_02-e4de8ecd.html">警察への信頼と地域住民の参加</a></h2><p>警察の人種差別対策を監視する独立委員会は、年次報告書で地域住民の参加の重要性を論じ、イングランドの警察への信頼に関する研究を引用しています（32ページ、注26）。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_02-e4de8ecd.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="NHSの待機リストと医療への信頼 Oli DugmoreがThomas Scottoに、NHSの待機リストと医療への信頼について聞いています。 NHS waiting lists  Health &amp; wellbeing LBC"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/c/c6/Ambulances_Leicester_Royal_Hospital.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Ambulances_Leicester_Royal_Hospital.jpg/960px-Ambulances_Leicester_Royal_Hospital.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Victuallers · <a href="https://commons.wikimedia.org/wiki/File:Ambulances_Leicester_Royal_Hospital.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">LBC · 2024年6月2日</p><h2><a href="/trusttracker/ja/media_main--media-lbc-waiting-lists-01209d57.html">NHSの待機リストと医療への信頼</a></h2><p>Oli DugmoreがThomas Scottoに、NHSの待機リストと医療への信頼について聞いています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-lbc-waiting-lists-01209d57.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="ロンドン警視庁への女性の信頼 ロンドンの警察に対する信頼の男女差について、ピカリングのコメントを掲載しています。 Women’s trust in the Metropolitan Police  Policing &amp; inequality South West Londoner"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/9/92/New_Scotland_Yard_sign.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/New_Scotland_Yard_sign.jpg/960px-New_Scotland_Yard_sign.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Matt Brown · <a href="https://commons.wikimedia.org/wiki/File:New_Scotland_Yard_sign.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></p><div class="s-card-body"><p class="ja-meta">South West Londoner · 2024年5月30日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_08-08f62bf4.html">ロンドン警視庁への女性の信頼</a></h2><p>ロンドンの警察に対する信頼の男女差について、ピカリングのコメントを掲載しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_08-08f62bf4.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="ロンドン市民と職務質問・所持品検査 警察に対する市民の意識を調べた研究の調査方法を比較しています。 Why do Londoners back stop and search?  Policing &amp; inequality StopWatch"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/e/ed/Met_Police_BMW_5_Series.jpeg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Met_Police_BMW_5_Series.jpeg/960px-Met_Police_BMW_5_Series.jpeg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Callum Darragh · <a href="https://commons.wikimedia.org/wiki/File:Met_Police_BMW_5_Series.jpeg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark</a></p><div class="s-card-body"><p class="ja-meta">StopWatch · 2024年4月26日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_09-594ab456.html">ロンドン市民と職務質問・所持品検査</a></h2><p>警察に対する市民の意識を調べた研究の調査方法を比較しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_09-594ab456.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="宗教による新型コロナワクチン接種の違い イングランドにおける宗教的帰属とワクチン接種の違いについて解説します。 Religion and COVID-19: methodists and Church of England followers more likely to have been vaccinated than Muslims and Pentecostals  Health &amp; wellbeing The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/covid_vaccine_church.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2024年4月24日</p><h2><a href="/trusttracker/ja/media_main--media-conversation-religion-covid-6e226f5c.html">宗教による新型コロナワクチン接種の違い</a></h2><p>イングランドにおける宗教的帰属とワクチン接種の違いについて解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-conversation-religion-covid-6e226f5c.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国のNHSへの信頼 NHSの待ち時間と医療への信頼に関する研究を取り上げた報道です。 Sorry, Sunak, Britain still trusts the NHS  Health &amp; wellbeing The New European"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/ne_snhs.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The New European · 2024年4月21日</p><h2><a href="/trusttracker/ja/media_main--media-new-european-nhs-trust-1dcee419.html">英国のNHSへの信頼</a></h2><p>NHSの待ち時間と医療への信頼に関する研究を取り上げた報道です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-new-european-nhs-trust-1dcee419.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="イングランドで警察への信頼が低下 グラスゴー大学が、8,000人以上を対象とした調査と、ロンドン警視庁への信頼に見られる男女差を紹介しました。 Trust levels in the police are falling in England  Policing &amp; inequality University of Glasgow"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/0/0c/Met-officers.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Met-officers.jpg/960px-Met-officers.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Filippof · <a href="https://commons.wikimedia.org/wiki/File:Met-officers.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><div class="s-card-body"><p class="ja-meta">University of Glasgow · 2024年4月19日</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_059-407763bf.html">イングランドで警察への信頼が低下</a></h2><p>グラスゴー大学が、8,000人以上を対象とした調査と、ロンドン警視庁への信頼に見られる男女差を紹介しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_059-407763bf.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="長い待ち時間はNHSへの不信に直結するか 長い待ち時間が必ずしもNHSへの信頼低下につながらない理由について解説します。 Sky-high waiting times don’t make people trust the NHS any less – why that’s potentially bad news for Rishi Sunak  Health &amp; wellbeing The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/nurses_nhs.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2024年4月18日</p><h2><a href="/trusttracker/ja/media_main--media-conversation-waiting-times-b106044c.html">長い待ち時間はNHSへの不信に直結するか</a></h2><p>長い待ち時間が必ずしもNHSへの信頼低下につながらない理由について解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-conversation-waiting-times-b106044c.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国で警察への信頼は失われているか イングランドの警察への信頼、とくにジェンダーによる違いについて取り上げたWIONの報道です。 Is the UK losing trust in its police force?  Policing &amp; inequality WION (World Is One News) India"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/c/cb/London_Underground_Symbol.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/London_Underground_Symbol.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Ed g2s · <a href="https://commons.wikimedia.org/wiki/File:London_Underground_Symbol.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><div class="s-card-body"><p class="ja-meta">WION (World Is One News) India · 2024年4月18日</p><h2><a href="/trusttracker/ja/media_main--media-wion-police-trust-2edf1c6e.html">英国で警察への信頼は失われているか</a></h2><p>イングランドの警察への信頼、とくにジェンダーによる違いについて取り上げたWIONの報道です。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-wion-police-trust-2edf1c6e.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="女性から見たロンドン警視庁への信頼 Jon Bradyが、女性のロンドン警視庁への信頼に関する本研究の知見を紹介しています。 Revealed: The Met is the least trusted police force in England by women  Policing &amp; inequality The Daily Mail"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/police_daily_mail.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Daily Mail · 2024年4月18日</p><h2><a href="/trusttracker/ja/media_main--media-daily-mail-met-trust-04291beb.html">女性から見たロンドン警視庁への信頼</a></h2><p>Jon Bradyが、女性のロンドン警視庁への信頼に関する本研究の知見を紹介しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-daily-mail-met-trust-04291beb.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="イングランドの警察への信頼と地域差 Vikram Doddが、ロンドンに注目しながら、イングランドの警察への信頼の違いを報じています。 Only 40% of people in England trust their police force, research reveals  Policing &amp; inequality The Guardian"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/police_guardian.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Guardian · 2024年4月18日</p><h2><a href="/trusttracker/ja/media_main--media-guardian-police-trust-8ee966d8.html">イングランドの警察への信頼と地域差</a></h2><p>Vikram Doddが、ロンドンに注目しながら、イングランドの警察への信頼の違いを報じています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-guardian-police-trust-8ee966d8.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="スコットランドとイングランドの警察への信頼 ガーディアン紙が報じたイングランドの調査結果を、記事の執筆者がスコットランドの別の調査と比較しています。 Comparing trust in the police in Scotland and England  Policing &amp; inequality Talking-up Scotland"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/e/ed/Met_Police_BMW_5_Series.jpeg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Met_Police_BMW_5_Series.jpeg/960px-Met_Police_BMW_5_Series.jpeg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Callum Darragh · <a href="https://commons.wikimedia.org/wiki/File:Met_Police_BMW_5_Series.jpeg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark</a></p><div class="s-card-body"><p class="ja-meta">Talking-up Scotland · 2024年4月18日</p><h2><a href="/trusttracker/ja/media_main--media-media_eng_058-0746bde8.html">スコットランドとイングランドの警察への信頼</a></h2><p>ガーディアン紙が報じたイングランドの調査結果を、記事の執筆者がスコットランドの別の調査と比較しています。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_eng_058-0746bde8.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="ロンドン警視庁への女性の信頼に関する研究発表 Phys.orgが、イングランドの警察への信頼に見られる地域差と男女差について、出版元のテイラー＆フランシスの発表を掲載しました。 Mind the gender gap: Study finds London police least trusted by women  Policing &amp; inequality Phys.org · Taylor &amp; Francis"><img referrerpolicy="no-referrer" data-original="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Met_Police_Blue_Lamp.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><p class="ja-meta" style="padding:6px 12px;margin:0">写真：Canley · <a href="https://commons.wikimedia.org/wiki/File:Met_Police_Blue_Lamp.jpg">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></p><div class="s-card-body"><p class="ja-meta">Phys.org · Taylor &amp; Francis · 2024年4月17日</p><h2><a href="/trusttracker/ja/media_main--media-media_search_10-f9c210a1.html">ロンドン警視庁への女性の信頼に関する研究発表</a></h2><p>Phys.orgが、イングランドの警察への信頼に見られる地域差と男女差について、出版元のテイラー＆フランシスの発表を掲載しました。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-media_search_10-f9c210a1.html">概要と関連研究 →</a></div></div></article><article class="s-card ja-record" data-search="英国のエネルギー価格上限と人々の理解 エネルギー価格上限制度をめぐる誤解が、政治的立場とどのように関連しているかを解説します。 Britain&#039;s energy price cap left many people confused – especially Conservative voters  Politics &amp; institutions The Conversation"><img referrerpolicy="no-referrer" data-original="" onerror="this.onerror=null;if(this.dataset.original)this.src=this.dataset.original" src="/trusttracker/p/gas_coins.jpg" alt="" width="800" height="450" loading="lazy" style="object-position:center"><div class="s-card-body"><p class="ja-meta">The Conversation · 2022年11月14日</p><h2><a href="/trusttracker/ja/media_main--media-conversation-energy-price-cap-da95b527.html">英国のエネルギー価格上限と人々の理解</a></h2><p>エネルギー価格上限制度をめぐる誤解が、政治的立場とどのように関連しているかを解説します。</p><div class="s-links"><a href="/trusttracker/ja/media_main--media-conversation-energy-price-cap-da95b527.html">概要と関連研究 →</a></div></div></article></div></main>
+<script>
+document.querySelectorAll('[data-ja-embed]').forEach(button=>{button.hidden=false;button.addEventListener('click',()=>{const target=document.getElementById(button.getAttribute('aria-controls'));if(target.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.src=button.dataset.jaEmbed;frame.title=button.dataset.playerTitle;frame.loading='lazy';frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;target.append(frame);target.hidden=false;button.setAttribute('aria-expanded','true');button.hidden=true;});});
+
+(()=>{let input=document.getElementById('ja-search');if(!input)return;let cards=[...document.querySelectorAll('.ja-record')],status=document.getElementById('ja-status'),empty=document.getElementById('ja-empty');document.getElementById('ja-tools').hidden=false;function filter(){let q=input.value.normalize('NFKC').toLocaleLowerCase('ja').trim().split(/\s+/).filter(Boolean),n=0;cards.forEach(c=>{let hay=c.dataset.search.normalize('NFKC').toLocaleLowerCase('ja');c.hidden=!q.every(w=>hay.includes(w));if(!c.hidden)n++;});status.textContent=n+'件を表示';empty.hidden=n!==0;}input.addEventListener('input',filter);filter();})();
+</script>
+    <section class="container tt-support"> 
+        <div class="research-box">
+            
+                    <style>
+      @media (prefers-color-scheme: dark) {
+        .research-box h2 {
+          color: #ffffff !important;
+        }
+      }
+    </style>
+                    <h2 class="minSpace">研究助成</h2>
+                
+                <p>本研究の当初の研究プログラムは、<a href="https://www.jsps.go.jp/j-bottom/03_i_jyoukyou.html">日本学術振興会（JSPS、課題番号 JPJSJRP 20211704）</a>と、<a href="https://www.ukri.org/news/uk-japanese-collaboration-to-address-covid-19-challenges/">英国UKRIの経済社会研究会議（ESRC、課題番号 ES/W011913/1）</a>の助成を受けました。</p>                <div class="grid">
+                    <figure>
+					<picture>
+  <!-- dark mode version -->
+  <source srcset="/trusttracker/p/joint_logo_inv.png" media="(prefers-color-scheme: dark)">
+  <!-- default (light mode) -->
+  <img src="/trusttracker/p/joint_logo.png" alt="JSPS and UKRI/ ESRC logos">
+</picture>
+                    </figure>
+                </div>
+            
+        </div>
+    </section>
+    <footer class="container">
+        <small><a href="/trusttracker/ja/updates.html">信頼を考える</a> · <a href="/trusttracker/feed.xml">RSS（英語）</a> · <a href="/trusttracker/privacy.html">プライバシーポリシー（英語）</a></small>    </footer>
+	
+	<script>
+document.querySelectorAll("[data-tt-language]").forEach(a=>{if(location.hash)a.hash=location.hash;});
+(()=>{
+ const toggle=document.getElementById('ttMenuToggle'),close=document.getElementById('ttMenuClose'),panel=document.getElementById('ttOffcanvas'),overlay=document.getElementById('ttOverlay');
+ if(!toggle||!close||!panel||!overlay)return;
+ let previous=null,background=[];
+ const focusable=()=>[...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+ function openMenu(){
+  if(!panel.hidden)return;previous=document.activeElement;panel.hidden=false;panel.inert=false;overlay.hidden=false;panel.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('tt-lock');toggle.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');
+  background=[...document.body.children].filter(el=>el!==panel&&el!==overlay&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);background.forEach(([el])=>el.inert=true);close.focus();
+ }
+ function closeMenu(restore=true){
+  if(panel.hidden)return;background.forEach(([el,value])=>el.inert=value);background=[];panel.classList.remove('is-open');overlay.classList.remove('is-open');panel.hidden=true;panel.inert=true;overlay.hidden=true;document.body.classList.remove('tt-lock');toggle.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');if(restore&&previous&&previous.isConnected)previous.focus();
+ }
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',()=>closeMenu());overlay.addEventListener('click',()=>closeMenu());
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}if(e.key==='Tab'){const items=focusable(),first=items[0],last=items[items.length-1];if(!items.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target))close.focus()});
+ window.matchMedia('(min-width:1200px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
+ toggle.hidden=false;document.documentElement.classList.add('tt-js');
+})();
+</script>
+
+</body>
+</html>

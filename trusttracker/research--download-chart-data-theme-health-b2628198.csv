@@ -1,0 +1,5 @@
+Sector,"Adjusted odds ratio","95% CI lower","95% CI upper","Model observations"
+"Other sectors",1.05,0.91,1.2,11271
+"Health & welfare services",2.25,1.49,3.41,1651
+Source,"Pickering, Hansen & Sunahara (2026), Journal of Affective Disorders Reports, Table 5",https://doi.org/10.1016/j.jadr.2026.101215
+Notes,"Japan, 16 monthly surveys, September 2022–December 2023. Points are adjusted odds ratios; lines show 95% confidence intervals. Complete-case models: other sectors n=11,271; health and welfare services n=1,651. Severe distress: K6 ≥13 (0–24 scoring). The dashed line at 1 indicates no association. These observational associations do not establish that home working caused distress."

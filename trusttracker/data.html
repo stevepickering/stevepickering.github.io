@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+
+
+<style>
+  .altmetric-embed { float: right; text-align: right; }
+
+  /* Fade-in for appended items */
+  .tt-fade { opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+  .tt-fade.tt-in { opacity: 1; transform: none; }
+
+  /* Infinite feed layout under the main tile */
+  .tt-feed { margin-top: 1.25rem; display: grid; gap: 1rem; }
+  .tt-sentinel { height: 40px; }
+
+  /* Make sure nested research boxes don't double shadows (if you use inner shadows elsewhere) */
+  .research-box.no-inner-shadow { box-shadow: none !important; }
+  
+/* Intro text */
+.sdg-intro {
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+/* Container */
+.sdg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Badge itself */
+.sdg-badge {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Icon image only */
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border-radius: 0;   /* removes any rounding or blue box */
+  box-shadow: none;
+}
+
+/* Hide tooltip bubble + text span entirely */
+.sdg-badge .tip {
+  display: none;
+}
+
+/* Force SDG badges to display inline on one line */
+.sdg-badges {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sdg-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: default;
+}
+
+.sdg-badge img {
+  width: 75px;
+  height: 75px;
+  display: block;
+  border: none;
+  box-shadow: none;
+}
+
+
+
+</style>
+
+<script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+<script>
+  // Defensive: if Altmetric loaded before DOM ready, try a gentle init.
+  document.addEventListener('DOMContentLoaded', function(){
+    if (typeof window._altmetric_embed_init === 'function') {
+      try { window._altmetric_embed_init(); } catch(e){}
+    }
+  });
+</script>
+
+<style>
+/* Some versions of the condensed legend omit the text inset for Mendeley.
+   Only apply the measured correction to the text, not the colour swatch. */
+.altmetric-embed .tt-altmetric-label-inset {
+  display: inline-block;
+  margin-left: var(--tt-altmetric-inset, 0px) !important;
+  white-space: nowrap;
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function textRect(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect();
+  }
+  function alignMendeley(badge) {
+    if (badge.querySelector('.tt-altmetric-label-inset')) return;
+    var walker = document.createTreeWalker(badge, NodeFilter.SHOW_TEXT);
+    var labels = [], node;
+    while ((node = walker.nextNode())) {
+      var text = node.nodeValue.trim();
+      if (!/^(?:News|Blogs?|X|Twitter|Reddit|Bluesky|Facebook|Wikipedia|Policy|Video|Mendeley|LinkedIn|F1000|Peer review|Patents?|Research highlights|Weibo|Threads)(?:\s*\(|\s*$)/i.test(text)) continue;
+      var rect = textRect(node);
+      if (rect.width && rect.height) labels.push({node:node, text:text, rect:rect});
+    }
+    var target = labels.find(function (item) {return /^Mendeley\b/i.test(item.text);});
+    if (!target) return;
+    // Compare with the neighbouring visible legend labels, rather than assuming
+    // a specific vendor-generated class name, font size or swatch width.
+    var peers = labels.filter(function (item) {
+      return item !== target && Math.abs(item.rect.top - target.rect.top) > 2
+        && Math.abs(item.rect.left - target.rect.left) <= 48;
+    }).sort(function (a,b) {
+      return Math.abs(a.rect.top-target.rect.top)-Math.abs(b.rect.top-target.rect.top);
+    });
+    if (!peers.length) return;
+    var delta = peers[0].rect.left - target.rect.left;
+    if (delta < 3 || delta > 40) return;
+    var span = document.createElement('span');
+    span.className = 'tt-altmetric-label-inset';
+    span.style.setProperty('--tt-altmetric-inset', Math.ceil(delta) + 'px');
+    var text = target.node;
+    text.parentNode.insertBefore(span,text);
+    span.appendChild(text);
+  }
+  function start() {
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        document.querySelectorAll('.altmetric-embed').forEach(alignMendeley);
+      });
+    }
+    // The provider injects the badges asynchronously; also handle new tiles.
+    new MutationObserver(function (records) {
+      if (records.some(function (record) {
+        var el = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (el && el.closest('.altmetric-embed')) return true;
+        return Array.from(record.addedNodes).some(function (n) {
+          return n.nodeType === 1 && (n.matches('.altmetric-embed') || n.querySelector('.altmetric-embed'));
+        });
+      })) schedule();
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+    window.addEventListener('load',schedule);
+    schedule();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
+  else start();
+}());
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sdpick">
+    <meta name="twitter:title" content="Open data &amp; code | TrustTracker">
+    <meta name="twitter:description" content="An international collaboration looking at trust across society">
+    <meta name="twitter:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta name="description" content="An international collaboration looking at trust across society">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Open data &amp; code | TrustTracker">
+    <meta property="og:description" content="An international collaboration looking at trust across society">
+    <meta property="og:image" content="https://trusttracker.org/p/montage.jpg">
+        <meta property="og:url" content="https://trusttracker.org/data.php">
+    <meta property="og:site_name" content="TrustTracker">
+    <link rel="canonical" href="https://trusttracker.org/data.php">
+    <link rel="stylesheet" href="/trusttracker/pico.min.css">
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/data.php"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/data.php"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/data.php">    <title>Open data &amp; code | TrustTracker</title>
+<style>
+:root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
+body a{color:var(--link)}body a:hover{color:var(--link-hover)}
+@media(prefers-color-scheme:dark){:root{--page-bg:#10191e;--text:#e6edf3;--card-bg:#182b32;--card-border:#365057;--muted:#b6c6cd;--link:#8fd1cb;--link-hover:#b6e8e1;--primary:#8fd1cb;--primary-hover:#b6e8e1}html,body{background:#10191e;color:#e6edf3}}
+</style>
+	
+ 
+
+<link rel="icon" type="image/x-icon" href="/trusttracker/favicon.ico">
+
+<!-- Analytics disabled on parallel preview; production source is unchanged. -->
+
+
+<style>
+  .responsive-iframe {
+    float: right; /* Floats the iframe to the right */
+    width: 50%; /* Sets the width to 50% of the container */
+    margin: 20px; /* Adds space around the iframe */
+    height: auto; /* Adjust the height automatically */
+    aspect-ratio: 16 / 9; /* Maintains a 16:9 aspect ratio */
+  }
+
+
+</style>
+
+<style>
+  /* OpenAlex citation pill — stacked neatly below Altmetric donut */
+  .oa-cites {
+    display: block;          /* force new line */
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    border: 1px solid #ddd;
+    margin-top: 8px;
+	margin-left: 8px;
+    float: right;            /* align right edge */
+    clear: right;            /* push below Altmetric donut */
+    text-align: right;
+    white-space: nowrap;
+  }
+  .oa-cites a { text-decoration: none; }
+</style>
+
+<script>
+(function () {
+  const MAILTO = "s.d.pickering@uva.nl";       // <- set this
+  const MAX_RPS = 8;                         // under OpenAlex limit
+  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;  // 24h
+
+  // --- utils ---
+  const norm = s => String(s||"").trim().toLowerCase();
+  const key  = doi => "oa:" + doi;
+  const getCache = doi => {
+    try {
+      const j = localStorage.getItem(key(doi));
+      if (!j) return null;
+      const { t, v } = JSON.parse(j);
+      return (Date.now() - t < CACHE_TTL_MS) ? v : null;
+    } catch { return null; }
+  };
+  const setCache = (doi, v) => {
+    try { localStorage.setItem(key(doi), JSON.stringify({ t: Date.now(), v })); } catch {}
+  };
+
+  // --- throttle (token bucket) ---
+  let tokens = MAX_RPS;
+  setInterval(() => { tokens = MAX_RPS; }, 1000);
+  const throttle = fn =>
+    new Promise((resolve, reject) => {
+      (function tick(){
+        if (tokens > 0) { tokens--; fn().then(resolve, reject); }
+        else setTimeout(tick, 120);
+      })();
+    });
+
+  async function fetchOpenAlex(doi) {
+    const url = `https://api.openalex.org/works/doi:${encodeURIComponent(doi)}?select=id,cited_by_count${MAILTO?`&mailto=${encodeURIComponent(MAILTO)}`:''}`;
+    let delay = 400;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      try {
+        const r = await throttle(() => fetch(url, { mode: "cors" }));
+        if (r.status === 404) return null;                         // not in OpenAlex
+        if (r.status === 429 || r.status === 503) {                // backoff + retry
+          const ra = parseInt(r.headers.get("Retry-After")||"0",10);
+          await new Promise(res => setTimeout(res, ra ? ra*1000 : delay));
+          delay *= 2; continue;
+        }
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      } catch {
+        await new Promise(res => setTimeout(res, delay));
+        delay *= 2;
+      }
+    }
+    throw new Error("OpenAlex failed after retries");
+  }
+
+  function paint(el, n, id) {
+    if (n == null) { el.textContent = "Citations: —"; return; }
+    if (id) {
+      const a = document.createElement("a");
+      a.href = id; a.target = "_blank"; a.rel = "noopener";
+      a.title = "Citations via OpenAlex";
+      a.textContent = "Citations: " + n;
+      el.replaceChildren(a);
+    } else {
+      el.textContent = "Citations: " + n;
+    }
+  }
+
+  async function loadDoi(doi, targets) {
+    // cache first
+    const cached = getCache(doi);
+    if (cached) {
+      targets.forEach(t => paint(t, cached.cited_by_count, cached.id));
+      return;
+    }
+    try {
+      const data = await fetchOpenAlex(doi);
+      if (!data) { targets.forEach(t => t.textContent = "Citations: —"); return; }
+      const val = { id: data.id || null, cited_by_count: (typeof data.cited_by_count === "number" ? data.cited_by_count : null) };
+      setCache(doi, val);
+      targets.forEach(t => paint(t, val.cited_by_count, val.id));
+    } catch {
+      targets.forEach(t => t.textContent = "Citations: —");
+    }
+  }
+
+  function init() {
+    // gather nodes once; set placeholders
+    const nodes = Array.from(document.querySelectorAll('[data-openalex-doi]:not([data-oa-processed])'));
+    if (!nodes.length) return;
+
+    // mark processed + placeholder
+    nodes.forEach(el => { el.setAttribute("data-oa-processed", "1"); el.textContent = "Citations: …"; });
+
+    // group by DOI to de-dupe
+    const groups = new Map();
+    for (const el of nodes) {
+      const doi = norm(el.getAttribute("data-openalex-doi"));
+      if (!doi) { el.textContent = "Citations: —"; continue; }
+      if (!groups.has(doi)) groups.set(doi, []);
+      groups.get(doi).push(el);
+    }
+
+    // kick off lookups (throttled internally)
+    groups.forEach((targets, doi) => loadDoi(doi, targets));
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+
+<style>
+  /* ===== Off-canvas navigation (scoped to tt-*) ===== */
+
+  /* Burger button (fixed, top-right) */
+  .tt-burger{
+    position: fixed; top: 14px; right: 14px;
+    z-index: 1100;
+    width: 52px; height: 52px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-radius: 10px;
+    background: #0f172a; color: #fff; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  }
+  /* --- Burger transparency & hover --- */
+.tt-burger {
+  background: rgba(15, 23, 42, 0.2);   /* same colour, 80% opacity */
+  backdrop-filter: blur(1px);          /* optional: softens what’s behind */
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tt-burger:hover,
+.tt-burger:focus {
+  background: rgba(15, 23, 42, 1.0);   /* fully opaque when hovered/focused */
+  box-shadow: 0 2px 14px rgba(0,0,0,.25);
+}
+
+  .tt-burger:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-burger svg{ width: 22px; height: 22px; }
+
+  /* Optional tiny brand (doesn't occupy a row) */
+  .tt-brand{
+    position: fixed; left: 16px; top: 18px; z-index: 1090;
+    font-weight: 800; color: #0f172a; text-decoration: none;
+    background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 8px;
+  }
+
+  /* Backdrop */
+  .tt-overlay{
+    position: fixed; inset: 0; background: rgba(15,23,42,.45);
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+    opacity: 0; visibility: hidden; transition: opacity .25s ease;
+    z-index: 1000;
+  }
+  .tt-overlay.is-open{ opacity: 1; visibility: visible; }
+
+  /* Panel */
+  .tt-offcanvas{
+    position: fixed; top: 0; right: 0;
+    height: 100vh; width: min(86vw, 240px);
+    background: #fff; color: #0f172a;
+    box-shadow: -12px 0 24px rgba(0,0,0,.18);
+    transform: translateX(100%); transition: transform .28s ease-in-out;
+    z-index: 1010; display: flex; flex-direction: column;
+  }
+  .tt-offcanvas.is-open{ transform: translateX(0); }
+  .tt-offcanvas:focus{ outline: none; } /* don’t show a big blue box on the panel */
+
+  .tt-offcanvas header{
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; border-bottom: 1px solid #e5e7eb;
+  }
+
+  .tt-close{
+    border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px;
+  }
+  .tt-close:focus{ outline: 2px solid #2563eb; outline-offset: 2px; }
+  .tt-close svg{ width: 22px; height: 22px; }
+
+  .tt-nav{ padding: 10px 6px 10px 6px; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .tt-nav ul{ list-style: none; margin: 0; padding: 0;
+              display: flex; flex-direction: column; }    /* force vertical */
+  .tt-nav li{ margin: 4px 0; display: block; }           /* defeat global inline rules */
+  .tt-nav a{
+    display: block; padding: 12px; border-radius: 10px;
+    text-decoration: none; color: #0f172a;
+  }
+  .tt-nav a:hover{ background: #f3f4f6; }
+  /* --- Off-canvas nav tidy-up --- */
+
+/* Give the panel a consistent inner gutter */
+.tt-nav{ padding: 1px 1px 1px 10px; }
+
+/* Links: square corners + balanced padding */
+.tt-nav a{
+  display: block;
+  padding: 10px 12px;       /* even left/right */
+  border-radius: 4px;       /* lose the big pill look */
+}
+
+/* Hover: subtle grey, not blue */
+.tt-nav a:hover{ background: #f5f5f5; }
+
+/* Kill Pico's filled focus/active pill */
+.tt-nav a:focus,
+.tt-nav a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #2563eb33; /* faint blue inner ring */
+  background: #f9fafb;                   /* light neutral instead of white */
+  border-radius: 14px;
+}
+
+/* If you ever mark current page: don't fill it either */
+.tt-nav a[aria-current],
+.tt-nav a.active{
+  background: transparent;
+  font-weight: 600;              /* optional: small emphasis */
+  box-shadow: none;
+}
+
+
+  /* Lock scroll when open */
+  body.tt-lock{ overflow: hidden; }
+
+  /* Mobile-only burger & panel */
+  @media (min-width: 1024px){
+    .tt-burger, .tt-overlay, .tt-offcanvas, .tt-brand { display: none !important; }
+  }
+/* === OVERRIDES: fill to bottom & remove white gap === */
+.tt-offcanvas{
+  background: #f3f4f6 !important;  /* match panel grey, not white */
+  bottom: 0;                        /* pin to bottom edge */
+  height: 100vh;                    /* ensure full viewport height */
+}
+
+.tt-offcanvas{ display: flex; flex-direction: column; } /* ensure a column layout */
+.tt-offcanvas header{ flex: 0 0 auto; }
+.tt-nav{ flex: 1 1 auto; overflow-y: auto; }            /* nav fills column; scrolls if long */
+/* === Make off-canvas fit its content (no full-height) === */
+.tt-offcanvas{
+  height: auto !important;                 /* shrink to content */
+  max-height: calc(100vh - 24px);          /* still safe on tiny screens */
+  bottom: auto !important;                 /* undo any bottom:0 pin */
+  background: #f3f4f6 !important;          /* keep your grey */
+  overflow-y: auto;                         /* scroll only if it exceeds max-height */
+  margin-top: 12px;                         /* small gap from top (optional) */
+  box-shadow: -12px 0 24px rgba(0,0,0,.18);
+}
+
+/* Stop the nav from stretching to fill vertical space */
+.tt-nav{
+  flex: 0 0 auto !important;               /* was flex: 1 1 auto; */
+}
+
+/* Header stays natural height */
+.tt-offcanvas header{
+  flex: 0 0 auto;
+}
+
+
+/* === Rounded edges for the whole off-canvas menu === */
+.tt-offcanvas {
+  border-radius: 14px 0 0 18px; /* rounds top-left and bottom-left corners */
+  overflow: hidden;             /* prevents background peeking through corners */
+  background: #f3f4f6 !important; /* keep your current grey background */
+}
+
+/* Optional: add a subtle border so the curve stands out */
+.tt-offcanvas {
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* === TrustTracker unified card style (light & dark) === */
+:root{
+  --tt-card-radius: 14px;
+  --tt-card-bg: #ffffff;
+  --tt-card-border: rgba(0,0,0,.10);
+  --tt-card-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --tt-card-bg: #2a2a2a;                 /* your dark tile colour */
+    --tt-card-border: rgba(255,255,255,.14);
+    --tt-card-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+}
+
+/* Apply to: carousel slides, featured-media tiles, and generic research boxes */
+
+.feature-grid article.feature-card,
+.research-box{
+  background-color: var(--tt-card-bg) !important;
+  border: 1px solid var(--tt-card-border) !important;
+  border-radius: var(--tt-card-radius) !important;
+  box-shadow: var(--tt-card-shadow) !important;
+  overflow: hidden; /* clip hero images to the rounded corners */
+}
+
+/* Ensure inner wrappers don't “reset” the background */
+
+.feature-grid article.feature-card .feature-inner{
+  background-color: transparent !important;
+  color: inherit;
+}
+
+/* Optional: a tiny hover lift on pointer devices */
+@media (hover:hover){
+  .carousel .slide:hover,
+  .feature-grid article.feature-card:hover,
+  .research-box:hover{
+    box-shadow: 0 4px 18px rgba(0,0,0,.12);
+  }
+}
+
+/* Keep overlay focus ring readable on dark */
+.feature-grid article.feature-card > .stretched-link:focus,
+.carousel .slide > .stretched-link:focus{
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: var(--tt-card-radius);
+}
+
+</style>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ResearchProject",
+  "name": "TrustTracker",
+  "alternateName": "UK–Japan TrustTracker",
+  "url": "https://trusttracker.org",
+  "description": "The UK–Japan TrustTracker programme monitors how public trust underpins progress toward the UN Sustainable Development Goals, focusing on governance, science, AI, and social cohesion.",
+  "creator": {
+    "@type": "Person",
+    "name": "Steven D. Pickering",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "University of Amsterdam",
+      "url": "https://www.uva.nl/en/profile/p/i/s.d.pickering/s.d.pickering.html"
+    },
+    "sameAs": [
+      "https://orcid.org/0000-0002-1357-2994",
+      "https://www.linkedin.com/in/stevepickering/",
+      "https://twitter.com/sdpick"
+    ]
+  },
+  "funder": [
+    {
+      "@type": "Organization",
+      "name": "AISSR",
+      "url": "https://aissr.uva.nl/"
+    },
+    {
+      "@type": "Organization",
+      "name": "ESRC",
+      "url": "https://www.ukri.org/councils/esrc/"
+    },
+    {
+      "@type": "Organization",
+      "name": "JSPS",
+      "url": "https://www.jsps.go.jp/"
+    }
+  ],
+  "keywords": ["trust", "public opinion", "UK", "Japan", "AI", "governance", "science", "comparative politics"],
+  "sameAs": [
+    "https://trusttracker.org",
+    "https://twitter.com/sdpick",
+    "https://www.linkedin.com/in/stevepickering/"
+  ]
+}
+</script>
+
+
+
+<style>
+.tt-skip-link{position:fixed;left:16px;top:12px;z-index:2000;transform:translateY(-180%);background:#173b43;color:white!important;padding:12px 18px;border-radius:6px;font-weight:700}.tt-skip-link:focus{transform:none}
+:where(a,button,input,select,summary):focus-visible{outline:3px solid #8b63b6!important;outline-offset:3px}
+#ttOffcanvas[hidden],#ttOverlay[hidden],#ttMenuToggle[hidden]{display:none!important}
+.tt-desktop-nav{display:flex!important;align-items:center;justify-content:center;gap:24px;background:#e5e9e8;padding:10px 24px!important;font-size:16px;line-height:1.3;box-shadow:none}
+.tt-desktop-brand{font-weight:750;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;color:#243b45!important;text-decoration:none}
+.tt-desktop-nav ul{display:flex!important;align-items:center;gap:1px;flex-wrap:wrap;list-style:none;width:auto;margin:0;padding:0;justify-content:center}.tt-desktop-nav ul li{display:block;width:auto;margin:0;padding:0}.tt-desktop-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:10px!important;margin:0!important;color:#08646a;text-decoration:none}.tt-desktop-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:7px}
+.tt-burger{display:none!important;background:#173b43;color:white;border:1px solid #ffffff70;box-shadow:0 2px 10px #122f3520}
+.tt-offcanvas{width:min(90vw,300px);max-height:calc(100dvh - 24px);height:auto!important;border-radius:14px;right:12px;margin-top:12px;bottom:auto!important;background:#f3f6f5!important;overflow-y:auto!important;display:flex;transition:none}
+.tt-offcanvas header{position:sticky;top:0;background:inherit;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px}.tt-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:10px;color:#173b43;border:1px solid #c7d3d2;background:transparent}.tt-close svg{width:22px;height:22px}
+.tt-offcanvas .tt-nav{background:transparent;padding:4px 12px 12px;overflow:visible}.tt-offcanvas .tt-nav ul{display:flex!important;flex-direction:column;margin:0;padding:0;list-style:none;gap:0}.tt-offcanvas .tt-nav li{display:block;margin:0;width:100%;padding:0}.tt-offcanvas .tt-nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:10px 12px;color:#173b43;border-radius:5px}.tt-offcanvas .tt-nav a[aria-current=page]{font-weight:750;text-decoration:underline;text-underline-offset:5px}.tt-offcanvas .tt-nav a:hover{background:#e0eae7}
+.tt-story nav{background:transparent;justify-content:flex-start}.tt-story .s-nav{gap:12px 26px}.tt-story .s-nav a,.tt-story .s-breadcrumb a{display:inline-flex;align-items:center;min-height:44px}.tt-story .s-plot:focus-visible{outline:3px solid #8b63b6;outline-offset:4px}
+.sdg-badges{flex-wrap:wrap!important}main{min-width:0}main :is(input,select){min-width:0}main :is(h1,h2,h3,p,a){overflow-wrap:break-word}main summary{min-height:44px;align-content:center}
+@media(max-width:1199px){.tt-desktop-nav{flex-wrap:wrap;gap:4px 12px;padding:10px 18px!important}.tt-desktop-nav ul{gap:0}.tt-desktop-nav ul a{padding:10px 8px!important}.tt-js .tt-desktop-nav{display:none!important}.tt-js .tt-burger:not([hidden]){display:inline-flex!important}.tt-offcanvas:not([hidden]){display:flex!important}.tt-overlay:not([hidden]){display:block!important}.tt-js main{padding-top:86px!important}}
+@media(min-width:1200px){.tt-offcanvas,.tt-overlay{display:none!important}.tt-burger{display:none!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32}.tt-desktop-brand,.tt-desktop-nav ul a{color:#b6e8e1!important}.tt-offcanvas{background:#182b32!important;color:#e6edf3;border-color:#365057}.tt-close{color:#e6edf3;border-color:#52656d}.tt-offcanvas .tt-nav a{color:#e6edf3}.tt-offcanvas .tt-nav a:hover,.tt-offcanvas .tt-nav a:focus{background:#24434a}.tt-story .s-card{background:var(--s-paper)!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>.tt-support .research-box{padding:24px}.tt-support h2{font-size:1.4rem}.tt-support p{font-size:.85rem}.tt-support img{width:100%;max-width:600px;height:auto}.tt-support figure{margin-bottom:0}</style>
+<style>
+/* A stationary research identity; the existing menu behaviour is retained. */
+.tt-desktop-nav{justify-content:space-between;gap:28px;padding:14px max(24px,calc((100vw - 1200px)/2))!important;background:#f3f5f4;border-bottom:1px solid #d5e0de}
+.tt-desktop-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.15;min-height:48px}
+.tt-desktop-brand span{font-size:22px;letter-spacing:-.035em;font-weight:800}
+.tt-desktop-brand small{font-size:12px;font-weight:500;letter-spacing:.035em;color:#52656d}
+.tt-desktop-nav ul{flex-wrap:wrap;gap:0}.tt-desktop-nav ul a{font-size:14px;padding:10px 7px!important;white-space:nowrap}
+@media(max-width:1199px){.tt-desktop-nav,.tt-js .tt-desktop-nav{display:flex!important;justify-content:flex-start;flex-wrap:wrap;padding:16px 20px!important;gap:12px}.tt-js .tt-desktop-nav ul{display:none!important}.tt-desktop-nav ul{flex-wrap:wrap}.tt-desktop-brand{margin-right:64px}.tt-burger{top:16px;right:20px}.tt-js main{padding-top:36px!important}}
+@media(prefers-color-scheme:dark){.tt-desktop-nav{background:#182b32;border-color:#365057}.tt-desktop-brand small{color:#b6c6cd}}
+
+</style>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<a class="tt-skip-link" href="#main-content">Skip to main content</a>
+<button id="ttMenuToggle" class="tt-burger" aria-controls="ttOffcanvas" aria-expanded="false" aria-label="Open site menu" hidden>
+ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div id="ttOverlay" class="tt-overlay" hidden></div>
+<aside id="ttOffcanvas" class="tt-offcanvas" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true" tabindex="-1" hidden inert>
+ <header><strong>TrustTracker</strong><button id="ttMenuClose" class="tt-close" aria-label="Close site menu"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <nav class="tt-nav" aria-label="Primary site navigation"><ul><li><a href="/trusttracker/index.html">Home</a></li><li><a href="/trusttracker/research.html">Research</a></li><li><a href="/trusttracker/publications.html">Publications</a></li><li><a href="/trusttracker/in_progress.html">In progress</a></li><li><a href="/trusttracker/updates.html">Updates</a></li><li><a href="/trusttracker/media_main.html">Media</a></li><li><a href="/trusttracker/impact.html">Impact</a></li><li><a href="/trusttracker/archive.html">Survey archive</a></li><li><a href="/trusttracker/data.html" aria-current="page">Data</a></li><li><a href="/trusttracker/about.html">About</a></li><li><a href="/trusttracker/events.html">Events</a></li><li><a href="/trusttracker/contact.html">Contact</a></li><li><a href="/trusttracker/ja/data.html" data-tt-language lang="ja" hreflang="ja">日本語</a></li></ul></nav>
+</aside>
+<nav class="container-fluid tt-desktop-nav" aria-label="Primary site navigation"><a class="tt-desktop-brand" href="/trusttracker/index.html"><span>TrustTracker</span><small>Public trust research</small></a><ul><li><a href="/trusttracker/index.html">Home</a></li><li><a href="/trusttracker/research.html">Research</a></li><li><a href="/trusttracker/publications.html">Publications</a></li><li><a href="/trusttracker/in_progress.html">In progress</a></li><li><a href="/trusttracker/updates.html">Updates</a></li><li><a href="/trusttracker/media_main.html">Media</a></li><li><a href="/trusttracker/impact.html">Impact</a></li><li><a href="/trusttracker/archive.html">Survey archive</a></li><li><a href="/trusttracker/data.html" aria-current="page">Data</a></li><li><a href="/trusttracker/about.html">About</a></li><li><a href="/trusttracker/events.html">Events</a></li><li><a href="/trusttracker/contact.html">Contact</a></li><li><a href="/trusttracker/ja/data.html" data-tt-language lang="ja" hreflang="ja">日本語</a></li></ul></nav>
+<style>
+.tt-data { --data-accent:#087985; --data-muted:#526071; padding-top:2rem; }
+.tt-data .data-eyebrow { text-transform:uppercase; letter-spacing:.13em; font-size:.75rem; font-weight:700; color:var(--data-accent); margin-bottom:.5rem; }
+.tt-data h1 {font-size:clamp(42px,5vw,64px);line-height:1.06;letter-spacing:-.04em;margin:22px 0;}
+.tt-data .data-intro { max-width:48rem; }
+.tt-data .data-actions { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin:1.4rem 0 2.5rem; }
+.tt-data .data-primary { display:inline-block; background:var(--data-accent); color:white; border-radius:7px; padding:.65rem 1rem; text-decoration:none; font-weight:600; }
+.tt-data .data-section-heading { margin-bottom:.5rem; }
+.tt-data .data-tools { display:grid; grid-template-columns:minmax(0,1fr) 11rem 11rem; gap:1rem; margin:1.25rem 0 .5rem; }
+.tt-data label { font-size:.85rem; font-weight:600; }
+.tt-data input,.tt-data select { margin-top:.3rem; margin-bottom:0; }
+.tt-data .data-count { font-size:.85rem; color:var(--data-muted); margin:.6rem 0 1.2rem; }
+.tt-data .data-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.tt-data .data-entry { display:flex; flex-direction:column; min-width:0; border:1px solid var(--tt-card-border); border-radius:12px; padding:1.3rem; background:var(--tt-card-bg); box-shadow:var(--tt-card-shadow); }
+.tt-data .data-meta { font-size:.75rem; color:var(--data-muted); margin:0 0 .6rem; }
+.tt-data .data-entry h3 { font-size:1.08rem; line-height:1.4; margin:0 0 .7rem; }
+.tt-data .data-entry h3 a { color:inherit; text-decoration:none; }
+.tt-data .data-description { font-size:.86rem; margin:0 0 1rem; }
+.tt-data .data-entry-bottom { margin-top:auto; }
+.tt-data .data-doi { display:block; font-size:.73rem; overflow-wrap:anywhere; color:var(--data-muted); margin-bottom:.7rem; }
+.tt-data .data-links { display:flex; flex-wrap:wrap; gap:.65rem 1rem; align-items:center; font-size:.85rem; }
+.tt-data .data-links a { font-weight:600; }
+.tt-data .data-links button { width:auto; padding:0; margin:0; border:0; background:transparent; color:var(--data-accent); font:inherit; font-weight:600; box-shadow:none; text-decoration:underline; }
+.tt-data .data-guidance { margin:2.5rem 0; padding-top:1.5rem; border-top:1px solid var(--tt-card-border); display:grid; grid-template-columns:1fr 1fr; gap:2rem; }
+.tt-data .data-guidance h2 { font-size:1.2rem; }
+.tt-data .data-guidance p { font-size:.9rem; }
+.tt-data [hidden] { display:none !important; }
+.tt-data :is(a,button,input,select):focus-visible { outline:3px solid #8861c4; outline-offset:3px; }
+@media (max-width:767px) { .tt-data .data-tools,.tt-data .data-grid,.tt-data .data-guidance { grid-template-columns:1fr; } .tt-data {padding-top:4rem;} .tt-data .data-tools {gap:.65rem;} }
+@media (prefers-color-scheme:dark) { .tt-data {--data-accent:#73d5df;--data-muted:#b4bfcd;} .tt-data .data-primary {background:#087985;color:#fff;} }
+.tt-data .data-explorer{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center;padding:30px;border:1px solid #d5e0de;border-radius:14px;background:#e8f0ed;margin:0 0 42px;scroll-margin-top:24px}.tt-data .data-explorer h2{font-size:28px;line-height:1.2;margin:10px 0 16px;letter-spacing:-.025em}.tt-data .data-explorer p{margin:0 0 14px}.tt-data .data-explorer .explorer-credit,.tt-data .data-explorer .explorer-note{font-size:14px;color:#52656d;line-height:1.6}.tt-data .data-explorer .explorer-note{margin-top:18px}.tt-data .data-explorer .data-primary{margin:0}@media(max-width:700px){.tt-data .data-explorer{grid-template-columns:1fr;gap:14px;padding:24px}}@media(prefers-color-scheme:dark){.tt-data .data-explorer{background:#18353a;border-color:#365057}.tt-data .data-explorer .explorer-credit,.tt-data .data-explorer .explorer-note{color:#b6c6cd}}
+</style>
+<main id="main-content" tabindex="-1" class="container tt-data">
+<p class="data-eyebrow">TrustTracker / Open research</p>
+<h1>Data &amp; code.</h1>
+<p class="data-intro">Explore the data behind our research on trust, politics, health and society. Our Harvard Dataverse collection brings together datasets and replication materials, with documentation and citation details for each deposit.</p>
+<div class="data-actions"><a class="data-primary" href="https://dataverse.harvard.edu/dataverse/trusttracker">Browse our Harvard Dataverse &rarr;</a><a href="#using-data">Using our data</a></div>
+<section class="data-explorer" id="survey-explorer" aria-labelledby="explorer-title">
+<div><p class="data-eyebrow">Interactive surveys / Shiny</p><h2 id="explorer-title">Explore the survey responses</h2><p>Select a survey wave, examine response distributions, or use the app’s tools for comparisons across waves and variables.</p><p class="explorer-credit">Developed by Yosuke Sunahara and students.</p></div><div><a class="data-primary" href="/trusttracker/shiny.html">Open the survey explorer &rarr;</a><p class="explorer-note">The explorer opens on shinyapps.io. For the data and code used in a particular paper, use the replication deposits below.</p></div>
+</section>
+
+<h2 class="data-section-heading" id="find-data">Find data and replication materials</h2>
+<p>Browse our published deposits, or search for a topic or study.</p>
+<div class="data-tools" id="data-tools" hidden>
+<label for="data-search">Search the collection<input id="data-search" type="search" placeholder="Try BBC, vaccination or working from home"></label>
+<label for="data-year">Deposit year<select id="data-year"><option value="">All years</option></select></label>
+<label for="data-sort">Sort by<select id="data-sort"><option value="newest">Newest deposits</option><option value="title">Title A–Z</option></select></label>
+</div>
+<p class="data-count" id="data-count" role="status" aria-live="polite">27 published deposits</p>
+<div class="data-grid" id="data-grid">
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2026 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/FWICSU">Increased working from home and severe psychological distress in Japan: A comparison of health and welfare service-sector workers and workers in other sectors</a></h3>
+<p class="data-description">Replication data and code for the manuscript, &quot;Flexible but Fragile? Exploring the Mental Health Consequences of Pandemic-Era Home-Working in Japan&quot;.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/FWICSU</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/FWICSU">Data &amp; materials &rarr;</a> <a href="https://doi.org/10.1016/j.jadr.2026.101215">Publication</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2026 &middot; 4 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/75AK75">Beyond the Machine: Risk, Fear, Optimism and the Foundations of Public Trust in AI</a></h3>
+<p class="data-description">Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/75AK75</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/75AK75">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2026 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/TBWSLQ">Populist Party Support, Medical Trust and COVID-19 Vaccine Uptake in Japan</a></h3>
+<p class="data-description">Survey data carried out in Japan, plus replication code</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/TBWSLQ</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/TBWSLQ">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2026 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/RXNSMD">Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting</a></h3>
+<p class="data-description">Replication data and R scripts to reproduce the figures and tables in Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/RXNSMD</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/RXNSMD">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2026 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/Q8KOW8">Trust, risk and organic food: Evidence from the UK and Japan</a></h3>
+<p class="data-description">Replication data on organic food for Japan and the UK, looking at trust in government, trust in people, and willingness to take risks.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/Q8KOW8</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/Q8KOW8">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/SYXK30">Academic Freedom as a Contested Public Good: Ideology, Trust, and Public Attitudes in the UK and Japan</a></h3>
+<p class="data-description">Replication code and data for the surveys conducted in the UK and Japan.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/SYXK30</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/SYXK30">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/EUP0IL">Is Brexit Really Done? Trust, Identity and the Politics of Democratic Closure</a></h3>
+<p class="data-description">Replication data and code based on YouGov surveys conducted in England from December 2022 to December 2023.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/EUP0IL</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/EUP0IL">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/UKYKIQ">Tracks of Solidarity: Public Opinion and Railway Worker Strikes</a></h3>
+<p class="data-description">Replication code and data on railway worker strikes</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/UKYKIQ</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/UKYKIQ">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/XKSZCU">Peacekeeping by any other name: A conjoint experiment evaluating support for peacekeeping, diplomatic and humanitarian missions in Japan and the UK</a></h3>
+<p class="data-description">Replication code and data from the UK and Japan surveys.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/XKSZCU</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/XKSZCU">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 4 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/D7OETJ">Democracy by Algorithm? Public Attitudes Towards AI in Parliamentary Decision-Making in the UK and Japan</a></h3>
+<p class="data-description">Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/D7OETJ</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/D7OETJ">Data &amp; materials &rarr;</a> <a href="https://doi.org/10.1093/pa/gsaf050">Publication</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 6 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/2GMCMX">Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan</a></h3>
+<p class="data-description">Replication data and R scripts to reproduce the Figures presented in Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/2GMCMX</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/2GMCMX">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 4 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/LXCCIG">Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom</a></h3>
+<p class="data-description">Replication data and code for the article, &quot;Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom&quot;</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/LXCCIG</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/LXCCIG">Data &amp; materials &rarr;</a> <a href="https://doi.org/10.1016/j.foodqual.2025.105650">Publication</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/JHBJ5M">Trust, Ideology, and Public Opinion on the Russo-Ukrainian War: Evidence from the UK and Japan</a></h3>
+<p class="data-description">Replication data and code for research on UK and Japan public opinion toward Ukraine in July 2022 and June 2024.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/JHBJ5M</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/JHBJ5M">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/URCTMX">Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan’s Okinawa Prefecture</a></h3>
+<p class="data-description">Replication data and code for Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan’s Okinawa Prefecture. Data are stored in CSV format, while the code is in the R language.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/URCTMX</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/URCTMX">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2025 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/Z7A1GC">Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender</a></h3>
+<p class="data-description">Replication data and R code for the article Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender. Data are based on a survey of 11,173 respondents in England looking at levels of trust in medical doctors and scientists working …</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/Z7A1GC</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/Z7A1GC">Data &amp; materials &rarr;</a> <a href="https://doi.org/10.1177/09636625251386562">Publication</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/ATFEAM">Global trust, local context: Public trust in international organisations in the UK and Japan</a></h3>
+<p class="data-description">Replication data and code for Global trust, local context: Public trust in international organisations in the UK and Japan.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/ATFEAM</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/ATFEAM">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 4 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/ZI4PBD">Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK</a></h3>
+<p class="data-description">Replication data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/ZI4PBD</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/ZI4PBD">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/AUE81C">Examining Trust in Public Service News Providers: A comparison of the BBC and NHK</a></h3>
+<p class="data-description">Survey data from 19 months studying levels of trust in NHK (Japan) and the BBC (England).</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/AUE81C</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/AUE81C">Data &amp; materials &rarr;</a> <a href="https://doi.org/10.1515/commun-2024-0184">Publication</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/KMSYIN">Assessing Public Opinion towards Strikes in the English Education Sector</a></h3>
+<p class="data-description">Analysis of survey data on public opinion in England regarding strikes by school teachers and university lecturers.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/KMSYIN</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/KMSYIN">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/U099DY">Ethnic Disparities in Healthcare Trust and Satisfaction: An Analysis of Public Perceptions of the NHS in England</a></h3>
+<p class="data-description">Survey data on ethnicity and the National Health Service (NHS) in England.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/U099DY</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/U099DY">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/TRBY0P">I disapprove of what you say, and I won’t defend your right to say it. Comparing attitudes towards freedom of expression in the UK and Japan</a></h3>
+<p class="data-description">UK and Japan based survey questions on support for: - freedom of expression - free speech supporting Israel - free speech supporting Hamas</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/TRBY0P</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/TRBY0P">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/CHZ7EB">The Price of Trust: Deciphering How Inflation and Interest Rates Influence Trust in Government</a></h3>
+<p class="data-description">Replication data based on 17 waves of survey in England.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/CHZ7EB</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/CHZ7EB">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 3 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/VGA0BK">The role of religion on COVID-19 vaccine uptake in England</a></h3>
+<p class="data-description">Survey responses from 19 monthly surveys conducted by YouGov in England, over the period July 2022 to January 2024. Data capture the religion of respondents, and the number of times they have been vaccinated against COVID-19.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/VGA0BK</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/VGA0BK">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2024 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/SZJSOF">From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS</a></h3>
+<p class="data-description">R code and csv file for replication for From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS.</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/SZJSOF</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/SZJSOF">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2023 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/0VNQPP">Public Perceptions of Human Excretion-Based Fertilizer in England and Japan</a></h3>
+<p class="data-description">Replication code and data for the article Public Perceptions of Human Excretion-Based Fertilizer in England and Japan</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/0VNQPP</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/0VNQPP">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2023 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/AQYYNK">Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England</a></h3>
+<p class="data-description">The replication data (in CSV format) and R code to recreate the Tables and Figures in Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England. Data are from 13 survey waves …</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/AQYYNK</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/AQYYNK">Data &amp; materials &rarr;</a></div></div>
+</div>
+<div class="data-entry">
+<p class="data-meta">Published deposit &middot; 2023 &middot; 2 files</p>
+<h3><a href="https://doi.org/10.7910/DVN/2XLCM0">London, you have a problem with women: Trust towards the police in England</a></h3>
+<p class="data-description">Replication data and R scripts to reproduce the Tables and Figures presented in London, you have a problem with women: Trust towards the police in England</p>
+<div class="data-entry-bottom"><span class="data-doi">DOI: 10.7910/DVN/2XLCM0</span><div class="data-links"><a href="https://doi.org/10.7910/DVN/2XLCM0">Data &amp; materials &rarr;</a></div></div>
+</div>
+<script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"DataCatalog","name":"TrustTracker data and code","url":"https:\/\/trusttracker.org\/data.php","dataset":[{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/FWICSU","name":"Replication Data for: Increased working from home and severe psychological distress in Japan: A comparison of health and welfare service-sector workers and workers in other sectors","url":"https:\/\/doi.org\/10.7910\/DVN\/FWICSU","description":"Replication data and code for the manuscript, \u0022Flexible but Fragile? Exploring the Mental Health Consequences of Pandemic-Era Home-Working in Japan\u0022.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/75AK75","name":"Replication Data for: Beyond the Machine: Risk, Fear, Optimism and the Foundations of Public Trust in AI","url":"https:\/\/doi.org\/10.7910\/DVN\/75AK75","description":"Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/TBWSLQ","name":"Replication Data for: Populist Party Support, Medical Trust and COVID-19 Vaccine Uptake in Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/TBWSLQ","description":"Survey data carried out in Japan, plus replication code","creator":[{"@type":"Person","name":"Pickering, Steve"},{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/RXNSMD","name":"Replication Data for: Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting","url":"https:\/\/doi.org\/10.7910\/DVN\/RXNSMD","description":"Replication data and R scripts to reproduce the figures and tables in Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting","creator":[{"@type":"Person","name":"Sunahara, Yosuke"},{"@type":"Person","name":"Sunahara, Yosuke"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/Q8KOW8","name":"Replication Data for: Trust, risk and organic food: Evidence from the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/Q8KOW8","description":"Replication data on organic food for Japan and the UK, looking at trust in government, trust in people, and willingness to take risks.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/SYXK30","name":"Replication Data for: Academic Freedom as a Contested Public Good: Ideology, Trust, and Public Attitudes in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/SYXK30","description":"Replication code and data for the surveys conducted in the UK and Japan.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/EUP0IL","name":"Replication Data for: Is Brexit Really Done? Trust, Identity and the Politics of Democratic Closure","url":"https:\/\/doi.org\/10.7910\/DVN\/EUP0IL","description":"Replication data and code based on YouGov surveys conducted in England from December 2022 to December 2023.","creator":[{"@type":"Person","name":"Pickering, Steve"},{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/UKYKIQ","name":"Replication Data for: Tracks of Solidarity: Public Opinion and Railway Worker Strikes","url":"https:\/\/doi.org\/10.7910\/DVN\/UKYKIQ","description":"Replication code and data on railway worker strikes","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/XKSZCU","name":"Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for peacekeeping, diplomatic and humanitarian missions in Japan and the UK","url":"https:\/\/doi.org\/10.7910\/DVN\/XKSZCU","description":"Replication code and data from the UK and Japan surveys.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/D7OETJ","name":"Replication Data for: Democracy by Algorithm? Public Attitudes Towards AI in Parliamentary Decision-Making in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/D7OETJ","description":"Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/2GMCMX","name":"Replication Data for: Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/2GMCMX","description":"Replication data and R scripts to reproduce the Figures presented in Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan","creator":[{"@type":"Person","name":"Sunahara, Yosuke"},{"@type":"Person","name":"Sunahara, Yosuke"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/LXCCIG","name":"Replication Data for: Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom","url":"https:\/\/doi.org\/10.7910\/DVN\/LXCCIG","description":"Replication data and code for the article, \u0022Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom\u0022","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/JHBJ5M","name":"Replication Data for: Trust, Ideology, and Public Opinion on the Russo-Ukrainian War: Evidence from the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/JHBJ5M","description":"Replication data and code for research on UK and Japan public opinion toward Ukraine in July 2022 and June 2024.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/URCTMX","name":"Replication Data for: Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture","url":"https:\/\/doi.org\/10.7910\/DVN\/URCTMX","description":"Replication data and code for Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture. Data are stored in CSV format, while the code is in the R language.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/Z7A1GC","name":"Replication Data for: Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender","url":"https:\/\/doi.org\/10.7910\/DVN\/Z7A1GC","description":"Replication data and R code for the article Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender. Data are based on a survey of 11,173 respondents in England looking at levels of trust in medical doctors and scientists working at universities. Dependent variables include religion, ethnicity and other measures of trust.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/ATFEAM","name":"Replication Data for: Global trust, local context: Public trust in international organisations in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/ATFEAM","description":"Replication data and code for Global trust, local context: Public trust in international organisations in the UK and Japan.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/ZI4PBD","name":"Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK","url":"https:\/\/doi.org\/10.7910\/DVN\/ZI4PBD","description":"Replication data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/AUE81C","name":"Replication Data for: Examining Trust in Public Service News Providers: A comparison of the BBC and NHK","url":"https:\/\/doi.org\/10.7910\/DVN\/AUE81C","description":"Survey data from 19 months studying levels of trust in NHK (Japan) and the BBC (England).","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/KMSYIN","name":"Replication Data for: Assessing Public Opinion towards Strikes in the English Education Sector","url":"https:\/\/doi.org\/10.7910\/DVN\/KMSYIN","description":"Analysis of survey data on public opinion in England regarding strikes by school teachers and university lecturers.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/U099DY","name":"Replication Data for: Ethnic Disparities in Healthcare Trust and Satisfaction: An Analysis of Public Perceptions of the NHS in England","url":"https:\/\/doi.org\/10.7910\/DVN\/U099DY","description":"Survey data on ethnicity and the National Health Service (NHS) in England.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/TRBY0P","name":"Replication Data for: I disapprove of what you say, and I won\u2019t defend your right to say it. Comparing attitudes towards freedom of expression in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/TRBY0P","description":"UK and Japan based survey questions on support for: - freedom of expression - free speech supporting Israel - free speech supporting Hamas","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/CHZ7EB","name":"Replication Data for: The Price of Trust: Deciphering How Inflation and Interest Rates Influence Trust in Government","url":"https:\/\/doi.org\/10.7910\/DVN\/CHZ7EB","description":"Replication data based on 17 waves of survey in England.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/VGA0BK","name":"Replication Data for: The role of religion on COVID-19 vaccine uptake in England","url":"https:\/\/doi.org\/10.7910\/DVN\/VGA0BK","description":"Survey responses from 19 monthly surveys conducted by YouGov in England, over the period July 2022 to January 2024. Data capture the religion of respondents, and the number of times they have been vaccinated against COVID-19.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/SZJSOF","name":"Replication Data for: From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS","url":"https:\/\/doi.org\/10.7910\/DVN\/SZJSOF","description":"R code and csv file for replication for From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS.","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/0VNQPP","name":"Replication Data for: Public Perceptions of Human Excretion-Based Fertilizer in England and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/0VNQPP","description":"Replication code and data for the article Public Perceptions of Human Excretion-Based Fertilizer in England and Japan","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/AQYYNK","name":"Replication Data for: Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England","url":"https:\/\/doi.org\/10.7910\/DVN\/AQYYNK","description":"The replication data (in CSV format) and R code to recreate the Tables and Figures in Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England. Data are from 13 survey waves conducted by YouGov in England, from July 2022 to July 2023. The parliamentary constituency, NHS Integrated Care Board (ICB) and ICB sub-unit of all respondents was identified based on respondents\u0027 postcode-halves (the outcode).","creator":[{"@type":"Person","name":"Pickering, Steve"}]},{"@type":"Dataset","@id":"https:\/\/doi.org\/10.7910\/DVN\/2XLCM0","name":"Replication Data for: London, you have a problem with women: Trust towards the police in England","url":"https:\/\/doi.org\/10.7910\/DVN\/2XLCM0","description":"Replication data and R scripts to reproduce the Tables and Figures presented in London, you have a problem with women: Trust towards the police in England","creator":[{"@type":"Person","name":"Pickering, Steve"}]}]}</script></div>
+<p id="data-empty" hidden>No deposits match your search. Try a broader term or another year.</p>
+<noscript><p>All deposits are listed above. Search and filtering are available with JavaScript enabled.</p></noscript>
+<div class="data-guidance" id="using-data">
+<div><h2>Using and citing the data</h2><p>Each deposit includes its own citation, version information and terms of use. Please cite the dataset version you use and the associated publication where applicable. Check the licence and documentation on the deposit page before reusing materials.</p></div>
+<div><h2>Looking for something else?</h2><p>Read about the findings on our <a href="/trusttracker/publications.html">Publications page</a>. If you need help finding data, documentation or replication code, <a href="/trusttracker/contact.html">get in touch with the team</a>.</p></div>
+</div>
+</main>
+<script>
+(() => {
+'use strict';
+const publications = {"FWICSU":"10.1016\/j.jadr.2026.101215","AUE81C":"10.1515\/commun-2024-0184","LXCCIG":"10.1016\/j.foodqual.2025.105650","D7OETJ":"10.1093\/pa\/gsaf050","Z7A1GC":"10.1177\/09636625251386562"};
+let datasets = [{"name":"Replication Data for: Increased working from home and severe psychological distress in Japan: A comparison of health and welfare service-sector workers and workers in other sectors","url":"https:\/\/doi.org\/10.7910\/DVN\/FWICSU","description":"Replication data and code for the manuscript, \u0022Flexible but Fragile? Exploring the Mental Health Consequences of Pandemic-Era Home-Working in Japan\u0022.","published_at":"2026-11-13T01:34:21Z","citation":"Pickering, Steve, 2026, \u0022Replication Data for: Increased working from home and severe psychological distress in Japan: A comparison of health and welfare service-sector workers and workers in other sectors\u0022, https:\/\/doi.org\/10.7910\/DVN\/FWICSU, Harvard Dataverse, V1, UNF:6:kg+9tt+Mf5bmdH\/gYUcZRw== [fileUNF]","authors":["Pickering, Steve"],"keywords":null,"fileCount":2,"global_id":"doi:10.7910\/DVN\/FWICSU"},{"name":"Replication Data for: Beyond the Machine: Risk, Fear, Optimism and the Foundations of Public Trust in AI","url":"https:\/\/doi.org\/10.7910\/DVN\/75AK75","description":"Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).","published_at":"2026-08-26T18:04:13Z","citation":"Pickering, Steve, 2026, \u0022Replication Data for: Beyond the Machine: Risk, Fear, Optimism and the Foundations of Public Trust in AI\u0022, https:\/\/doi.org\/10.7910\/DVN\/75AK75, Harvard Dataverse, V1, UNF:6:Di\/OvXuW2mN\/8p+bRRnKkg== [fileUNF]","authors":["Pickering, Steve"],"keywords":["AI","Artificial Intelligence","Trust","Japan","United Kingdom","Risk","Fear","Optimism"],"fileCount":4,"global_id":"doi:10.7910\/DVN\/75AK75"},{"name":"Replication Data for: Populist Party Support, Medical Trust and COVID-19 Vaccine Uptake in Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/TBWSLQ","description":"Survey data carried out in Japan, plus replication code","published_at":"2026-07-31T13:02:16Z","citation":"Pickering, Steve, 2026, \u0022Replication Data for: Populist Party Support, Medical Trust and COVID-19 Vaccine Uptake in Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/TBWSLQ, Harvard Dataverse, V1, UNF:6:Q0iH2aZIKwL4CQYUkxCVfg== [fileUNF]","authors":["Pickering, Steve","Pickering, Steve"],"keywords":["Populism","Trust","Vaccination","COVID-19"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/TBWSLQ"},{"name":"Replication Data for: Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting","url":"https:\/\/doi.org\/10.7910\/DVN\/RXNSMD","description":"Replication data and R scripts to reproduce the figures and tables in Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting","published_at":"2026-06-26T03:16:39Z","citation":"Sunahara, Yosuke, 2026, \u0022Replication Data for: Beyond Winners and Losers: Trust and the Occurrence of Elections in a Quasi-Experimental Setting\u0022, https:\/\/doi.org\/10.7910\/DVN\/RXNSMD, Harvard Dataverse, V1, UNF:6:5I94eeTdsEvwWu\/eVCQCnA== [fileUNF]","authors":["Sunahara, Yosuke","Sunahara, Yosuke"],"keywords":null,"fileCount":3,"global_id":"doi:10.7910\/DVN\/RXNSMD"},{"name":"Replication Data for: Trust, risk and organic food: Evidence from the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/Q8KOW8","description":"Replication data on organic food for Japan and the UK, looking at trust in government, trust in people, and willingness to take risks.","published_at":"2026-02-05T14:50:49Z","citation":"Pickering, Steve, 2026, \u0022Replication Data for: Trust, risk and organic food: Evidence from the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/Q8KOW8, Harvard Dataverse, V1, UNF:6:F\/Tl\/+Z4rK8hE3Q0dl6FoA== [fileUNF]","authors":["Pickering, Steve"],"keywords":["organic","trust","UK","Japan"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/Q8KOW8"},{"name":"Replication Data for: Academic Freedom as a Contested Public Good: Ideology, Trust, and Public Attitudes in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/SYXK30","description":"Replication code and data for the surveys conducted in the UK and Japan.","published_at":"2025-12-18T08:37:06Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Academic Freedom as a Contested Public Good: Ideology, Trust, and Public Attitudes in the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/SYXK30, Harvard Dataverse, V1, UNF:6:SwcvRSUNMP8482HMNopf1g== [fileUNF]","authors":["Pickering, Steve"],"keywords":["Academic freedom","Free speech"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/SYXK30"},{"name":"Replication Data for: Is Brexit Really Done? Trust, Identity and the Politics of Democratic Closure","url":"https:\/\/doi.org\/10.7910\/DVN\/EUP0IL","description":"Replication data and code based on YouGov surveys conducted in England from December 2022 to December 2023.","published_at":"2025-11-25T15:32:41Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Is Brexit Really Done? Trust, Identity and the Politics of Democratic Closure\u0022, https:\/\/doi.org\/10.7910\/DVN\/EUP0IL, Harvard Dataverse, V1, UNF:6:fDMFPlNXgp2dkrvnOXEJPw== [fileUNF]","authors":["Pickering, Steve","Pickering, Steve"],"keywords":["Brexit"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/EUP0IL"},{"name":"Replication Data for: Tracks of Solidarity: Public Opinion and Railway Worker Strikes","url":"https:\/\/doi.org\/10.7910\/DVN\/UKYKIQ","description":"Replication code and data on railway worker strikes","published_at":"2025-11-08T07:22:29Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Tracks of Solidarity: Public Opinion and Railway Worker Strikes\u0022, https:\/\/doi.org\/10.7910\/DVN\/UKYKIQ, Harvard Dataverse, V1, UNF:6:urCLFJvpEzf6Own9cYP1lQ== [fileUNF]","authors":["Pickering, Steve"],"keywords":null,"fileCount":3,"global_id":"doi:10.7910\/DVN\/UKYKIQ"},{"name":"Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for peacekeeping, diplomatic and humanitarian missions in Japan and the UK","url":"https:\/\/doi.org\/10.7910\/DVN\/XKSZCU","description":"Replication code and data from the UK and Japan surveys.","published_at":"2025-10-07T13:58:34Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for peacekeeping, diplomatic and humanitarian missions in Japan and the UK\u0022, https:\/\/doi.org\/10.7910\/DVN\/XKSZCU, Harvard Dataverse, V1, UNF:6:F9x59qhTaABNfz43Keq7QQ== [fileUNF]","authors":["Pickering, Steve"],"keywords":null,"fileCount":3,"global_id":"doi:10.7910\/DVN\/XKSZCU"},{"name":"Replication Data for: Democracy by Algorithm? Public Attitudes Towards AI in Parliamentary Decision-Making in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/D7OETJ","description":"Replication data and code based on the surveys conducted in Japan (Rakuten Insight) and the UK (YouGov).","published_at":"2025-09-19T17:33:04Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Democracy by Algorithm? Public Attitudes Towards AI in Parliamentary Decision-Making in the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/D7OETJ, Harvard Dataverse, V1, UNF:6:LtXSGrOCXb+dWqXyQp88Lg== [fileUNF]","authors":["Pickering, Steve"],"keywords":["AI","Trust","Parliament","Japan","United Kingdom"],"fileCount":4,"global_id":"doi:10.7910\/DVN\/D7OETJ"},{"name":"Replication Data for: Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/2GMCMX","description":"Replication data and R scripts to reproduce the Figures presented in Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan","published_at":"2025-08-04T22:43:58Z","citation":"Sunahara, Yosuke, 2025, \u0022Replication Data for: Who Gets In? A Conjoint Analysis of Labor Market Demand and Immigration Preferences in England and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/2GMCMX, Harvard Dataverse, V3, UNF:6:e8qH+tTc7XMCCte2KtnhQA== [fileUNF]","authors":["Sunahara, Yosuke","Sunahara, Yosuke"],"keywords":["Conjoint analysis","Immigration","Labor demand"],"fileCount":6,"global_id":"doi:10.7910\/DVN\/2GMCMX"},{"name":"Replication Data for: Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom","url":"https:\/\/doi.org\/10.7910\/DVN\/LXCCIG","description":"Replication data and code for the article, \u0022Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom\u0022","published_at":"2025-07-09T21:01:27Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Who eats seaweed? Barriers and motivations in Japan versus the United Kingdom\u0022, https:\/\/doi.org\/10.7910\/DVN\/LXCCIG, Harvard Dataverse, V1, UNF:6:XyDg7Qc\/A3cl9EREjs0Zeg== [fileUNF]","authors":["Pickering, Steve"],"keywords":["Seaweed","UK","Japan","Food","Sustainability","Health"],"fileCount":4,"global_id":"doi:10.7910\/DVN\/LXCCIG"},{"name":"Replication Data for: Trust, Ideology, and Public Opinion on the Russo-Ukrainian War: Evidence from the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/JHBJ5M","description":"Replication data and code for research on UK and Japan public opinion toward Ukraine in July 2022 and June 2024.","published_at":"2025-03-10T13:22:15Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Trust, Ideology, and Public Opinion on the Russo-Ukrainian War: Evidence from the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/JHBJ5M, Harvard Dataverse, V1, UNF:6:mkUZNF+JNusLyKXA7wbH2g== [fileUNF]","authors":["Pickering, Steve"],"keywords":["Ukraine","Russia","UK","Japan","Public opinion","Trust","Ideology"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/JHBJ5M"},{"name":"Replication Data for: Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture","url":"https:\/\/doi.org\/10.7910\/DVN\/URCTMX","description":"Replication data and code for Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture. Data are stored in CSV format, while the code is in the R language.","published_at":"2025-02-19T13:55:13Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Structural Drivers of Regional Disparities in COVID-19 Vaccination: Lessons from Japan\u2019s Okinawa Prefecture\u0022, https:\/\/doi.org\/10.7910\/DVN\/URCTMX, Harvard Dataverse, V1, UNF:6:55azhYcuZz\/OtuMlbzDs1g== [fileUNF]","authors":["Pickering, Steve"],"keywords":null,"fileCount":2,"global_id":"doi:10.7910\/DVN\/URCTMX"},{"name":"Replication Data for: Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender","url":"https:\/\/doi.org\/10.7910\/DVN\/Z7A1GC","description":"Replication data and R code for the article Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender. Data are based on a survey of 11,173 respondents in England looking at levels of trust in medical doctors and scientists working at universities. Dependent variables include religion, ethnicity and other measures of trust.","published_at":"2025-01-09T10:40:33Z","citation":"Pickering, Steve, 2025, \u0022Replication Data for: Trust in Scientists and Doctors: The Roles of Faith, Politics, Education and Gender\u0022, https:\/\/doi.org\/10.7910\/DVN\/Z7A1GC, Harvard Dataverse, V1, UNF:6:3HfKsq6\/aT3+0hQaZSwYow== [fileUNF]","authors":["Pickering, Steve"],"keywords":["trust","science","medical doctors","scientists","religion","ethnicity"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/Z7A1GC"},{"name":"Replication Data for: Global trust, local context: Public trust in international organisations in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/ATFEAM","description":"Replication data and code for Global trust, local context: Public trust in international organisations in the UK and Japan.","published_at":"2024-12-11T13:03:58Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: Global trust, local context: Public trust in international organisations in the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/ATFEAM, Harvard Dataverse, V1, UNF:6:FSnHJ257d\/wXHJWcIvcJvQ== [fileUNF]","authors":["Pickering, Steve"],"keywords":["UN","WHO"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/ATFEAM"},{"name":"Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK","url":"https:\/\/doi.org\/10.7910\/DVN\/ZI4PBD","description":"Replication data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK","published_at":"2024-08-07T08:52:38Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: Peacekeeping by any other name: A conjoint experiment evaluating support for contributions to missions in Japan and the UK\u0022, https:\/\/doi.org\/10.7910\/DVN\/ZI4PBD, Harvard Dataverse, V1, UNF:6:cWmd0JyPGoWVADxcMYbxpA== [fileUNF]","authors":["Pickering, Steve"],"keywords":["Peacekeeping"],"fileCount":4,"global_id":"doi:10.7910\/DVN\/ZI4PBD"},{"name":"Replication Data for: Examining Trust in Public Service News Providers: A comparison of the BBC and NHK","url":"https:\/\/doi.org\/10.7910\/DVN\/AUE81C","description":"Survey data from 19 months studying levels of trust in NHK (Japan) and the BBC (England).","published_at":"2024-08-05T12:34:50Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: Examining Trust in Public Service News Providers: A comparison of the BBC and NHK\u0022, https:\/\/doi.org\/10.7910\/DVN\/AUE81C, Harvard Dataverse, V1, UNF:6:h7OFBbraMPin7gmv0wcZkA== [fileUNF]","authors":["Pickering, Steve"],"keywords":["trust","BBC","NHK","UK","Japan"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/AUE81C"},{"name":"Replication Data for: Assessing Public Opinion towards Strikes in the English Education Sector","url":"https:\/\/doi.org\/10.7910\/DVN\/KMSYIN","description":"Analysis of survey data on public opinion in England regarding strikes by school teachers and university lecturers.","published_at":"2024-08-04T14:09:15Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: Assessing Public Opinion towards Strikes in the English Education Sector\u0022, https:\/\/doi.org\/10.7910\/DVN\/KMSYIN, Harvard Dataverse, V1, UNF:6:YM4Y8Obti0KvCPPfkqT76w== [fileUNF]","authors":["Pickering, Steve"],"keywords":["strikes","education","university","school","public opinion"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/KMSYIN"},{"name":"Replication Data for: Ethnic Disparities in Healthcare Trust and Satisfaction: An Analysis of Public Perceptions of the NHS in England","url":"https:\/\/doi.org\/10.7910\/DVN\/U099DY","description":"Survey data on ethnicity and the National Health Service (NHS) in England.","published_at":"2024-07-26T20:59:31Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: Ethnic Disparities in Healthcare Trust and Satisfaction: An Analysis of Public Perceptions of the NHS in England\u0022, https:\/\/doi.org\/10.7910\/DVN\/U099DY, Harvard Dataverse, V1, UNF:6:7jXDMViObcGA5ofRRT6pAA== [fileUNF]","authors":["Pickering, Steve"],"keywords":["health","ethnicity","trust"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/U099DY"},{"name":"Replication Data for: I disapprove of what you say, and I won\u2019t defend your right to say it. Comparing attitudes towards freedom of expression in the UK and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/TRBY0P","description":"UK and Japan based survey questions on support for: - freedom of expression - free speech supporting Israel - free speech supporting Hamas","published_at":"2024-07-01T12:03:36Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: I disapprove of what you say, and I won\u2019t defend your right to say it. Comparing attitudes towards freedom of expression in the UK and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/TRBY0P, Harvard Dataverse, V1, UNF:6:WOkR5pKQ\/wqIjSg1M\/Bm6A== [fileUNF]","authors":["Pickering, Steve"],"keywords":["free speech"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/TRBY0P"},{"name":"Replication Data for: The Price of Trust: Deciphering How Inflation and Interest Rates Influence Trust in Government","url":"https:\/\/doi.org\/10.7910\/DVN\/CHZ7EB","description":"Replication data based on 17 waves of survey in England.","published_at":"2024-06-12T13:12:44Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: The Price of Trust: Deciphering How Inflation and Interest Rates Influence Trust in Government\u0022, https:\/\/doi.org\/10.7910\/DVN\/CHZ7EB, Harvard Dataverse, V1, UNF:6:\/8t06KeGNPIPUUXIFiELGg== [fileUNF]","authors":["Pickering, Steve"],"keywords":["inflation","interest rates","trust"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/CHZ7EB"},{"name":"Replication Data for: The role of religion on COVID-19 vaccine uptake in England","url":"https:\/\/doi.org\/10.7910\/DVN\/VGA0BK","description":"Survey responses from 19 monthly surveys conducted by YouGov in England, over the period July 2022 to January 2024. Data capture the religion of respondents, and the number of times they have been vaccinated against COVID-19.","published_at":"2024-04-02T09:47:24Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: The role of religion on COVID-19 vaccine uptake in England\u0022, https:\/\/doi.org\/10.7910\/DVN\/VGA0BK, Harvard Dataverse, V2, UNF:6:PAqgsQsGhb5raiLYaGhdfw== [fileUNF]","authors":["Pickering, Steve"],"keywords":["COVID-19","religion","vaccines","vaccination"],"fileCount":3,"global_id":"doi:10.7910\/DVN\/VGA0BK"},{"name":"Replication Data for: From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS","url":"https:\/\/doi.org\/10.7910\/DVN\/SZJSOF","description":"R code and csv file for replication for From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS.","published_at":"2024-01-23T09:17:04Z","citation":"Pickering, Steve, 2024, \u0022Replication Data for: From Plaster Casts to Picket Lines: Public Support for Industrial Action in the NHS\u0022, https:\/\/doi.org\/10.7910\/DVN\/SZJSOF, Harvard Dataverse, V1, UNF:6:d\/6SZD8xEmFyPesLT7tJ3A== [fileUNF]","authors":["Pickering, Steve"],"keywords":["healthcare","nurses","junior doctors","strikes","NHS"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/SZJSOF"},{"name":"Replication Data for: Public Perceptions of Human Excretion-Based Fertilizer in England and Japan","url":"https:\/\/doi.org\/10.7910\/DVN\/0VNQPP","description":"Replication code and data for the article Public Perceptions of Human Excretion-Based Fertilizer in England and Japan","published_at":"2023-12-21T15:46:38Z","citation":"Pickering, Steve, 2023, \u0022Replication Data for: Public Perceptions of Human Excretion-Based Fertilizer in England and Japan\u0022, https:\/\/doi.org\/10.7910\/DVN\/0VNQPP, Harvard Dataverse, V1, UNF:6:Y44crqibBax6EYpiZemAYA== [fileUNF]","authors":["Pickering, Steve"],"keywords":["Human excretion based fertilizer"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/0VNQPP"},{"name":"Replication Data for: Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England","url":"https:\/\/doi.org\/10.7910\/DVN\/AQYYNK","description":"The replication data (in CSV format) and R code to recreate the Tables and Figures in Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England. Data are from 13 survey waves conducted by YouGov in England, from July 2022 to July 2023. The parliamentary constituency, NHS Integrated Care Board (ICB) and ICB sub-unit of all respondents was identified based on respondents\u0027 postcode-halves (the outcode).","published_at":"2023-10-11T09:58:19Z","citation":"Pickering, Steve, 2023, \u0022Replication Data for: Influence of Waiting Times and Sociopolitical Variables on Public Trust in Healthcare: A Cross-Sectional Study of the NHS in England\u0022, https:\/\/doi.org\/10.7910\/DVN\/AQYYNK, Harvard Dataverse, V1, UNF:6:DIa7\/I10OKG+nufEVqJeSQ== [fileUNF]","authors":["Pickering, Steve"],"keywords":["trust"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/AQYYNK"},{"name":"Replication Data for: London, you have a problem with women: Trust towards the police in England","url":"https:\/\/doi.org\/10.7910\/DVN\/2XLCM0","description":"Replication data and R scripts to reproduce the Tables and Figures presented in London, you have a problem with women: Trust towards the police in England","published_at":"2023-09-28T13:26:35Z","citation":"Pickering, Steve, 2023, \u0022Replication Data for: London, you have a problem with women: Trust towards the police in England\u0022, https:\/\/doi.org\/10.7910\/DVN\/2XLCM0, Harvard Dataverse, V1, UNF:6:\/Fta+MMC0LvmDZJz1vfApg== [fileUNF]","authors":["Pickering, Steve"],"keywords":["police, trust, gender, London"],"fileCount":2,"global_id":"doi:10.7910\/DVN\/2XLCM0"}];
+const search = document.getElementById('data-search'), year = document.getElementById('data-year'), sort = document.getElementById('data-sort'), grid = document.getElementById('data-grid');
+const plain = value => { const doc = new DOMParser().parseFromString(String(value || ''), 'text/html'); return doc.body.textContent || ''; };
+const title = d => d.name.replace(/^Replication Data for:\s*/i, '');
+function element(tag, cls, value) { const el=document.createElement(tag); if(cls)el.className=cls; if(value != null)el.textContent=value; return el; }
+function link(label,url) { const a=element('a','',label); a.href=url; return a; }
+function render() {
+ const term=search.value.trim().toLocaleLowerCase();
+ const filtered=datasets.filter(d => (!year.value || String(d.published_at || '').slice(0,4)===year.value) && plain([d.name,d.description,...(d.authors || []),...(d.keywords || [])].join(' ')).toLocaleLowerCase().includes(term));
+ filtered.sort(sort.value==='title' ? (a,b)=>title(a).localeCompare(title(b)) : (a,b)=>String(b.published_at).localeCompare(String(a.published_at)));
+ const fragment=document.createDocumentFragment();
+ for(const d of filtered) {
+  const card=element('div','data-entry');
+  card.append(element('p','data-meta','Published deposit · '+String(d.published_at || '').slice(0,4)+(d.fileCount != null ? ' · '+d.fileCount+' files' : '')));
+  const heading=element('h3'); heading.append(link(title(d),d.url)); card.append(heading);
+  const description=plain(d.description); card.append(element('p','data-description',description.length>260?description.slice(0,257)+'…':description));
+  const bottom=element('div','data-entry-bottom'); bottom.append(element('span','data-doi','DOI: '+d.url.replace('https://doi.org/','')));
+  const links=element('div','data-links'); links.append(link('Data & materials →',d.url));
+  const article=publications[d.url.split('/').pop()]; if(article) links.append(link('Publication','https://doi.org/'+article));
+  if(d.citation && navigator.clipboard && window.isSecureContext) { const copy=element('button','','Copy citation'); copy.type='button'; copy.setAttribute('aria-label','Copy dataset citation for '+title(d)); copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d.citation);copy.textContent='Copied';}catch{copy.textContent='See citation in Dataverse';}}); links.append(copy); }
+  bottom.append(links);card.append(bottom);fragment.append(card);
+ }
+ grid.replaceChildren(fragment);
+ document.getElementById('data-count').textContent=filtered.length===datasets.length?datasets.length+' published deposits':filtered.length+' of '+datasets.length+' deposits';
+ document.getElementById('data-empty').hidden=filtered.length!==0;
+}
+function years() { const selected=year.value; year.replaceChildren(new Option('All years','')); [...new Set(datasets.map(d=>String(d.published_at || '').slice(0,4)).filter(Boolean))].sort().reverse().forEach(y=>year.add(new Option(y,y)));year.value=selected; }
+years();render();document.getElementById('data-tools').hidden=false;
+search.addEventListener('input',render);year.addEventListener('change',render);sort.addEventListener('change',render);
+const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
+fetch('/trusttracker/data--catalogue-1-f148ea23.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Catalogue unavailable');return r.json();}).then(rows=>{if(Array.isArray(rows)&&rows.length&&rows.every(d=>typeof d.name==='string'&&/^https:\/\/doi\.org\/10\.7910\/\S+$/i.test(d.url))){datasets=rows;years();render();}}).catch(()=>{}).finally(()=>clearTimeout(timeout));
+})();
+</script>
+    <section class="container tt-support"> 
+        <div class="research-box">
+            
+                    <style>
+      @media (prefers-color-scheme: dark) {
+        .research-box h2 {
+          color: #ffffff !important;
+        }
+      }
+    </style>
+                    <h2 class="minSpace">Research support</h2>
+                
+                <p>The original TrustTracker research programme was supported by the <a href="https://www.jsps.go.jp/j-bottom/03_i_jyoukyou.html" target="_jsps">Japan Society for the Promotion of Science (JSPS, grant reference JPJSJRP 20211704)</a> and the <a href="https://www.ukri.org/news/uk-japanese-collaboration-to-address-covid-19-challenges/" target="_ukri">UK Research and Innovation's Economic and Social Research Council (UKRI-ESRC, grant reference ES/W011913/1)</a>.</p>                <div class="grid">
+                    <figure>
+					<picture>
+  <!-- dark mode version -->
+  <source srcset="/trusttracker/p/joint_logo_inv.png" media="(prefers-color-scheme: dark)">
+  <!-- default (light mode) -->
+  <img src="/trusttracker/p/joint_logo.png" alt="JSPS and UKRI/ ESRC logos">
+</picture>
+                    </figure>
+                </div>
+            
+        </div>
+    </section>
+    <footer class="container">
+        <small><a href="/trusttracker/updates.html">A question of trust</a> · <a href="/trusttracker/feed.xml">Subscribe via RSS</a> · <a href="/trusttracker/privacy.html">Privacy Policy and GDPR Statement</a></small>    </footer>
+	
+	<script>
+document.querySelectorAll("[data-tt-language]").forEach(a=>{if(location.hash)a.hash=location.hash;});
+(()=>{
+ const toggle=document.getElementById('ttMenuToggle'),close=document.getElementById('ttMenuClose'),panel=document.getElementById('ttOffcanvas'),overlay=document.getElementById('ttOverlay');
+ if(!toggle||!close||!panel||!overlay)return;
+ let previous=null,background=[];
+ const focusable=()=>[...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);
+ function openMenu(){
+  if(!panel.hidden)return;previous=document.activeElement;panel.hidden=false;panel.inert=false;overlay.hidden=false;panel.classList.add('is-open');overlay.classList.add('is-open');document.body.classList.add('tt-lock');toggle.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');
+  background=[...document.body.children].filter(el=>el!==panel&&el!==overlay&&!['SCRIPT','STYLE'].includes(el.tagName)).map(el=>[el,el.inert]);background.forEach(([el])=>el.inert=true);close.focus();
+ }
+ function closeMenu(restore=true){
+  if(panel.hidden)return;background.forEach(([el,value])=>el.inert=value);background=[];panel.classList.remove('is-open');overlay.classList.remove('is-open');panel.hidden=true;panel.inert=true;overlay.hidden=true;document.body.classList.remove('tt-lock');toggle.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');if(restore&&previous&&previous.isConnected)previous.focus();
+ }
+ toggle.addEventListener('click',openMenu);close.addEventListener('click',()=>closeMenu());overlay.addEventListener('click',()=>closeMenu());
+ panel.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu(false)});
+ document.addEventListener('keydown',e=>{if(panel.hidden)return;if(e.key==='Escape'){e.preventDefault();closeMenu();return}if(e.key==='Tab'){const items=focusable(),first=items[0],last=items[items.length-1];if(!items.length){e.preventDefault();return}if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+ document.addEventListener('focusin',e=>{if(!panel.hidden&&!panel.contains(e.target))close.focus()});
+ window.matchMedia('(min-width:1200px)').addEventListener('change',e=>{if(e.matches)closeMenu(false)});
+ toggle.hidden=false;document.documentElement.classList.add('tt-js');
+})();
+</script>
+
+</body>
+</html>
