@@ -181,18 +181,18 @@
     <meta name="twitter:site" content="@sdpick">
     <meta name="twitter:title" content="Open data &amp; code | TrustTracker">
     <meta name="twitter:description" content="An international collaboration looking at trust across society">
-    <meta name="twitter:image" content="https://trusttracker.org/p/montage.jpg">
+    <meta name="twitter:image" content="/trusttracker/p/montage.jpg">
         <meta name="description" content="An international collaboration looking at trust across society">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Open data &amp; code | TrustTracker">
     <meta property="og:description" content="An international collaboration looking at trust across society">
-    <meta property="og:image" content="https://trusttracker.org/p/montage.jpg">
-        <meta property="og:url" content="https://trusttracker.org/data.php">
+    <meta property="og:image" content="/trusttracker/p/montage.jpg">
+        <meta property="og:url" content="https://trusttracker.org/data.html">
     <meta property="og:site_name" content="TrustTracker">
-    <link rel="canonical" href="https://trusttracker.org/data.php">
+    <link rel="canonical" href="https://trusttracker.org/data.html">
     <link rel="stylesheet" href="/trusttracker/pico.min.css">
-    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.php">
-    <link rel="alternate" hreflang="en" href="https://trusttracker.org/data.php"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/data.php"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/data.php">    <title>Open data &amp; code | TrustTracker</title>
+    <link rel="alternate" type="application/rss+xml" title="TrustTracker research updates" href="https://trusttracker.org/feed.xml">
+    <link rel="alternate" hreflang="en" href="https://trusttracker.org/data.html"><link rel="alternate" hreflang="ja" href="https://trusttracker.org/ja/data.html"><link rel="alternate" hreflang="x-default" href="https://trusttracker.org/data.html">    <title>Open data &amp; code | TrustTracker</title>
 <style>
 :root{--page-bg:#f6f7fb;--text:#20343e;--card-bg:#fff;--card-border:#d5e0de;--muted:#52656d;--link:#08646a;--link-hover:#05464b;--primary:#08646a;--primary-hover:#05464b;--primary-focus:#08646a33}
 body a{color:var(--link)}body a:hover{color:var(--link-hover)}
@@ -914,7 +914,7 @@ function years() { const selected=year.value; year.replaceChildren(new Option('A
 years();render();document.getElementById('data-tools').hidden=false;
 search.addEventListener('input',render);year.addEventListener('change',render);sort.addEventListener('change',render);
 const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
-fetch('/trusttracker/data--catalogue-1-f148ea23.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Catalogue unavailable');return r.json();}).then(rows=>{if(Array.isArray(rows)&&rows.length&&rows.every(d=>typeof d.name==='string'&&/^https:\/\/doi\.org\/10\.7910\/\S+$/i.test(d.url))){datasets=rows;years();render();}}).catch(()=>{}).finally(()=>clearTimeout(timeout));
+fetch('/trusttracker/catalogue.json',{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Catalogue unavailable');return r.json();}).then(rows=>{if(Array.isArray(rows)&&rows.length&&rows.every(d=>typeof d.name==='string'&&/^https:\/\/doi\.org\/10\.7910\/\S+$/i.test(d.url))){datasets=rows;years();render();}}).catch(()=>{}).finally(()=>clearTimeout(timeout));
 })();
 </script>
     <section class="container tt-support"> 
